@@ -196,5 +196,14 @@ gtag('config', 'G-FD4Q44883E');
     <small>© 2026 جميع الحقوق محفوظة</small>
   </div>
 </footer>
+<script>
+(function(){var els=document.querySelectorAll('.rv');
+function show(){for(var i=0;i<els.length;i++){els[i].classList.add('on');}}
+if(!('IntersectionObserver' in window)){show();return;}
+var io=new IntersectionObserver(function(en){for(var i=0;i<en.length;i++){if(en[i].isIntersecting){en[i].target.classList.add('on');io.unobserve(en[i].target);}}},{threshold:0.12});
+for(var j=0;j<els.length;j++){io.observe(els[j]);}
+setTimeout(show,2500);
+})();
+</script>
 </body>
 </html>
