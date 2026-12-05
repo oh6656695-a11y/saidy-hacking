@@ -589,6 +589,8 @@ if ('serviceWorker' in navigator) {
           '<p class="ph">السعر: ' + esc(c.price) + ' جنيه · المدة: ' + esc(c.duration) + ' · مناسب لـ: ' + esc(c.audience) + '</p>' +
           '<p><a class="btn sm" href="' + esc(link) + '">اعرف التفاصيل</a></p></article>';
       }).join('');
+      var rv = box.querySelectorAll('.rv');
+      for (var k = 0; k < rv.length; k++) { rv[k].classList.add('in'); rv[k].style.opacity = '1'; rv[k].style.transform = 'none'; }
     })
     .catch(function () {});
 })();
