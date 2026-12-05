@@ -184,6 +184,26 @@ function gtag(){dataLayer.push(arguments);}
 gtag('js', new Date());
 gtag('config', 'G-FD4Q44883E');
 </script>
+
+<!-- مشاركة السوشيال + الأيقونات + PWA -->
+<meta property="og:title" content="هل هاتفي مخترق؟ | El Saidy The Hack Me">
+<meta property="og:description" content="تقييم سريع من 10 أسئلة عن علامات اختراق الموبايل، مع خطوات عملية على حسب نتيجتك.">
+<meta property="og:image" content="https://oh6656695-a11y.github.io/saidy-hacking/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://oh6656695-a11y.github.io/saidy-hacking/check.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="El Saidy The Hack Me">
+<meta property="og:locale" content="ar_EG">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="هل هاتفي مخترق؟ | El Saidy The Hack Me">
+<meta name="twitter:description" content="تقييم سريع من 10 أسئلة عن علامات اختراق الموبايل، مع خطوات عملية على حسب نتيجتك.">
+<meta name="twitter:image" content="https://oh6656695-a11y.github.io/saidy-hacking/og.jpg">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#05080d">
 </head>
 <body id="top">
 
@@ -414,6 +434,9 @@ gtag('config', 'G-FD4Q44883E');
     <small>المحتوى للأغراض التعليمية والدفاعية فقط. استخدم ما تتعلمه في إطار القانون.</small>
     <small>© 2026 جميع الحقوق محفوظة</small>
   </div>
+
+    <div class="flinks"><a href="testimonials.html">آراء الطلاب</a> <span>·</span> <a href="faq.html">أسئلة شائعة</a> <span>·</span> <a href="articles.html">مقالات</a> <span>·</span> <a href="check.html">افحص هاتفك</a></div>
+    <style>.flinks{margin:10px 0 6px;font-size:.9rem;color:var(--muted)}.flinks a{color:var(--accent)}.flinks span{opacity:.4;margin:0 6px}</style>
 </footer>
 
 <script>
@@ -464,5 +487,28 @@ gtag('config', 'G-FD4Q44883E');
   });
 })();
 </script>
+
+<!-- واتساب عائم -->
+<a class="wafloat" href="https://wa.me/201153413619?text=%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B9%D8%B1%D9%81%20%D8%AA%D9%81%D8%A7%D8%B5%D9%8A%D9%84%20%D8%A7%D9%84%D9%83%D9%88%D8%B1%D8%B3" target="_blank" rel="noopener" aria-label="تواصل على واتساب">
+  <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16.04 3C9.9 3 4.92 7.98 4.92 14.12c0 2.17.63 4.19 1.72 5.9L5 29l9.2-1.6a11.06 11.06 0 0 0 1.84.16c6.14 0 11.12-4.98 11.12-11.12S22.18 3 16.04 3zm0 20.35c-.6 0-1.19-.08-1.76-.23l-.5-.14-5.46.95.94-5.32-.3-.5a8.7 8.7 0 0 1-1.36-4.65 8.72 8.72 0 1 1 8.72 8.72zm4.86-6.42c-.27-.14-1.62-.8-1.87-.89-.25-.09-.43-.14-.61.14-.18.27-.7.89-.86 1.07-.16.18-.32.2-.59.07-.27-.14-1.13-.42-2.15-1.33-.79-.71-1.33-1.58-1.49-1.85-.16-.27-.02-.42.12-.56.12-.12.27-.32.41-.48.14-.16.18-.27.27-.45.09-.18.05-.34-.02-.48-.07-.14-.61-1.49-.84-2.03-.22-.53-.45-.46-.61-.47h-.52c-.18 0-.48.07-.73.34-.25.27-.95.93-.95 2.27s.98 2.63 1.11 2.81c.14.18 1.9 2.9 4.6 3.96.64.28 1.14.44 1.53.57.64.2 1.23.17 1.69.1.51-.08 1.62-.66 1.85-1.3.23-.64.23-1.18.16-1.3-.07-.11-.25-.18-.52-.32z"/></svg>
+</a>
+<style>
+.wafloat{position:fixed;inset-inline-end:16px;bottom:16px;z-index:60;width:56px;height:56px;border-radius:50%;
+  background:#25d366;display:flex;align-items:center;justify-content:center;
+  box-shadow:0 8px 24px rgba(0,0,0,.5),0 0 0 2px rgba(255,255,255,.12);transition:transform .18s}
+.wafloat:hover{transform:scale(1.06)}
+.wafloat svg{width:32px;height:32px;fill:#fff}
+@media(max-width:520px){.wafloat{width:52px;height:52px;inset-inline-end:12px;bottom:12px}}
+body{padding-bottom:72px}
+</style>
+<script>
+/* تسجيل service worker (PWA) */
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('sw.js').catch(function () {});
+  });
+}
+</script>
+
 </body>
 </html>
