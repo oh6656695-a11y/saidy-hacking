@@ -203,54 +203,103 @@ gtag('config', 'G-FD4Q44883E');
 <div class="wrap">
   <span class="tag">// reviews</span>
   <h1>آراء <span>الطلاب</span></h1>
-  <p class="lead">الآراء هنا حقيقية وبإذن أصحابها. مفيش رأي مكتوب من عندنا.</p>
+  <p class="lead">الآراء هنا حقيقية وبإذن أصحابها. مفيش رأي مكتوب من عندنا، وكل رأي بينشر بعد ما نوافق عليه.</p>
 
-  <!-- ============================================================
-       إضافة رأي جديد: ضيف عنصر في المصفوفة دي بس (الاسم، الدفعة، النص)
-       والرأي هيظهر لوحده بدل الحالة الفاضية. سيب approved:false لحد
-       ما تاخد إذن صاحب الرأي، بعدها خليها true.
-       ============================================================ -->
-  <div id="revs" class="revs"></div>
+  <div id="revs" class="revs" hidden></div>
 
   <div id="rev-empty" class="rev-empty">
     <div class="re-icon">&gt;_</div>
     <h2>لسه مفيش آراء منشورة</h2>
-    <p>أول ما تخلص أول دفعة هتظهر آراء الطلاب هنا. لو خلصت الكورس وحابب تحكي تجربتك، ابعتلي على واتساب وهنشرها باسمك بعد إذنك.</p>
-    <a class="btn" href="https://wa.me/201153413619?text=%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B4%D8%A7%D8%B1%D9%83%20%D8%B1%D8%A3%D9%8A%D9%8A%20%D9%81%D9%8A%20%D8%A7%D9%84%D9%83%D9%88%D8%B1%D8%B3">ابعت رأيك على واتساب</a>
+    <p>أول ما تخلص أول دفعة هتظهر آراء الطلاب هنا. لو خلصت الكورس وحابب تحكي تجربتك، اكتبها في الفورم تحت وهننشرها بعد ما نوافق عليها.</p>
+  </div>
+
+  <div class="rev-form">
+    <h2>اكتب رأيك</h2>
+    <p class="hint">رأيك مش بيظهر على طول — بيراجع الأول وبعدها بينشر باسمك.</p>
+    <form id="revForm" novalidate>
+      <label>اسمك<input name="name" type="text" maxlength="60" required placeholder="الاسم اللي تحب يظهر"></label>
+      <label>رأيك<textarea name="text" rows="4" maxlength="600" required placeholder="إيه اللي استفدت منه؟ إيه اللي كان أحسن؟"></textarea></label>
+      <label>التقييم (اختياري)
+        <select name="rating">
+          <option value="">بدون تقييم</option>
+          <option value="5">5 — ممتاز</option>
+          <option value="4">4 — كويس جدًا</option>
+          <option value="3">3 — كويس</option>
+          <option value="2">2 — مقبول</option>
+          <option value="1">1 — ضعيف</option>
+        </select>
+      </label>
+      <button class="btn" type="submit">ابعت رأيك</button>
+      <div id="revMsg" class="msg" role="status"></div>
+    </form>
   </div>
 </div>
 </section>
 <style>
 .revs{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));margin:26px 0}
 .rev{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px}
-.rev p{color:var(--text);margin-bottom:12px}
+.rev p{color:var(--text);margin-bottom:10px}
+.rev .stars{color:var(--accent);font-family:var(--mono);margin-bottom:8px}
 .rev .who{font-family:var(--mono);color:var(--accent);font-size:.9rem}
 .rev .who small{color:var(--muted);font-family:var(--sans)}
-.rev-empty{background:var(--card);border:1px dashed var(--line);border-radius:16px;padding:38px 22px;text-align:center;margin-top:22px}
+.rev-empty{background:var(--card);border:1px dashed var(--line);border-radius:16px;padding:38px 22px;text-align:center;margin:22px 0}
 .rev-empty .re-icon{font-family:var(--mono);direction:ltr;font-size:2.2rem;color:var(--accent);opacity:.7}
 .rev-empty h2{margin:8px 0 10px;font-size:1.35rem}
-.rev-empty p{color:var(--muted);max-width:620px;margin:0 auto 18px}
+.rev-empty p{color:var(--muted);max-width:620px;margin:0 auto}
+.rev-form{margin-top:34px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px}
+.rev-form h2{font-size:1.25rem;margin-bottom:6px}
+.rev-form .hint{color:var(--muted);font-size:.92rem;margin-bottom:16px}
+.rev-form label{display:block;margin-bottom:14px;font-size:.95rem;color:var(--muted)}
+.rev-form input,.rev-form textarea,.rev-form select{display:block;width:100%;margin-top:6px;background:#070f14;border:1px solid var(--line);
+  border-radius:10px;padding:11px 12px;color:var(--text);font-family:var(--sans);font-size:1rem}
+.rev-form input:focus,.rev-form textarea:focus,.rev-form select:focus{outline:none;border-color:var(--accent)}
+.rev-form .msg{margin-top:12px;font-size:.95rem;min-height:1.2em}
+.rev-form .msg.ok{color:var(--accent)}
+.rev-form .msg.err{color:#ff6b6b}
 </style>
 <script>
-/* مصدر الآراء — ضيف هنا بس */
-const REVIEWS = [
-  // { name: "اسم الطالب", batch: "الدفعة الأولى", text: "نص الرأي", approved: false }
-];
-
 (function () {
-  const list = REVIEWS.filter(r => r.approved);
-  const box = document.getElementById('revs');
-  const empty = document.getElementById('rev-empty');
-  if (!list.length) { if (box) box.remove(); return; }
-  if (empty) empty.remove();
-  list.forEach(r => {
-    const d = document.createElement('div');
-    d.className = 'rev';
-    const p = document.createElement('p'); p.textContent = '«' + r.text + '»';
-    const who = document.createElement('div'); who.className = 'who';
-    who.textContent = r.name;
-    if (r.batch) { const s = document.createElement('small'); s.textContent = ' — ' + r.batch; who.appendChild(s); }
-    d.appendChild(p); d.appendChild(who); box.appendChild(d);
+  var EXEC = 'https://script.google.com/macros/s/AKfycbwBoVG11VJ0kIlghoILBu3ERi_lyq4rqvHDU4-m29Z0SX7oz_Fl3yso8OS7Yz2HeJ-L/exec';
+  var box = document.getElementById('revs');
+  var empty = document.getElementById('rev-empty');
+  function esc(s) { var d = document.createElement('div'); d.textContent = s; return d.innerHTML; }
+  function render(list) {
+    if (!list || !list.length) { box.hidden = true; empty.hidden = false; return; }
+    box.innerHTML = list.map(function (r) {
+      var stars = r.rating ? '<div class="stars">' + '★'.repeat(Number(r.rating)) + '</div>' : '';
+      var when = r.date ? '<small> — ' + esc(r.date) + '</small>' : '';
+      return '<div class="rev">' + stars + '<p>«' + esc(r.text) + '»</p><div class="who">' + esc(r.name) + when + '</div></div>';
+    }).join('');
+    box.hidden = false; empty.hidden = true;
+  }
+  fetch(EXEC + '?t=' + Date.now())
+    .then(function (r) { return r.json(); })
+    .then(function (d) { render((d && d.reviews) || []); })
+    .catch(function () { box.hidden = true; empty.hidden = false; });
+
+  var form = document.getElementById('revForm');
+  var msg = document.getElementById('revMsg');
+  function say(text, cls) { msg.textContent = text; msg.className = 'msg ' + (cls || ''); }
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var name = form.name.value.trim();
+    var text = form.text.value.trim();
+    if (name.length < 2) { say('اكتب اسمك من فضلك.', 'err'); form.name.focus(); return; }
+    if (text.length < 10) { say('اكتب رأيك في سطرين على الأقل.', 'err'); form.text.focus(); return; }
+    var btn = form.querySelector('button[type=submit]');
+    btn.disabled = true; say('بنبعت...', '');
+    fetch(EXEC, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify({ type: 'review', name: name, text: text, rating: form.rating.value, page: 'testimonials.html' })
+    })
+      .then(function (r) { return r.json(); })
+      .then(function (d) {
+        if (d && d.ok) { say('وصل رأيك، شكرًا! هيظهر بعد المراجعة.', 'ok'); form.reset(); }
+        else { say('حصلت مشكلة، جرب تاني أو ابعتلي على واتساب.', 'err'); }
+      })
+      .catch(function () { say('مش عارفين نبعت دلوقتي. جرب تاني أو ابعتلي على واتساب.', 'err'); })
+      .then(function () { btn.disabled = false; });
   });
 })();
 </script>
