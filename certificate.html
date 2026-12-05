@@ -229,7 +229,7 @@ details.q .a{padding:0 18px 16px;color:var(--muted);line-height:1.95;font-size:.
     e.preventDefault();
     var missEls = form.querySelectorAll('.qmiss');
     for (var m=0;m<missEls.length;m++) missEls[m].classList.remove('qmiss');
-    box.className = 'certbox'; box.innerHTML = '';
+    box.className = 'certbox';
     var KEY = [2,3,1,2,1,2,3,1,2,3,1,3,2,2,3];
     var score = 0, missing = [];
     for (var i=1;i<=15;i++){
@@ -252,7 +252,7 @@ details.q .a{padding:0 18px 16px;color:var(--muted);line-height:1.95;font-size:.
     var name = document.getElementById('certName').value.trim();
     if (name.length < 3) { say('اكتب اسمك زي ما تحب يظهر على الشهادة.', 'err'); document.getElementById('certName').focus(); return; }
     if (score < 12) {
-      box.className = 'certbox'; box.innerHTML = '';
+      box.className = 'certbox';
       say('نتيجتك ' + score + ' من 15. النجاح محتاج 12 صح على الأقل. راجع المنهج وجرب تاني.', 'err');
       return;
     }
