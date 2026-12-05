@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>إزاي أعرف إن هاتفي مخترق؟ 10 علامات حقيقية | El Saidy The Hack Me</title>
+<meta name="description" content="علامات حقيقية لاختراق الموبايل، وعلامات مبالغ فيها، وخطوات عملية تعملها لو شكيت.">
+<style>
+/* ===== الألوان: غيّر القيم هنا عشان تغيّر شكل الموقع كله ===== */
+:root{
+  --bg:#05080d;
+  --bg2:#0a1118;
+  --card:#0d1620;
+  --line:#16303a;
+  --accent:#00ff9c;      /* اللون الأساسي (أخضر نيون) */
+  --accent2:#00d4ff;     /* لون ثانوي (سماوي) */
+  --text:#d8e6ee;
+  --muted:#8aa0ad;
+  --mono:"Cascadia Mono",Consolas,"SF Mono",Menlo,"Courier New",monospace;
+  --sans:"Segoe UI",Tahoma,"Noto Sans Arabic","Noto Kufi Arabic",Arial,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:var(--sans);background:var(--bg);color:var(--text);line-height:1.9;
+  font-size:17px;overflow-x:hidden;
+  background-image:
+    linear-gradient(rgba(0,255,156,.045) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(0,255,156,.045) 1px,transparent 1px);
+  background-size:44px 44px;
+}
+/* خطوط الشاشة (scanlines) */
+body::after{
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:50;
+  background:repeating-linear-gradient(0deg,rgba(0,0,0,.18) 0 1px,transparent 1px 3px);
+  opacity:.35;
+}
+a{color:inherit;text-decoration:none}
+.wrap{width:min(1100px,92%);margin-inline:auto}
+section{padding:72px 0;position:relative}
+.tag{font-family:var(--mono);color:var(--accent);font-size:.85rem;direction:ltr;display:block;text-align:right;margin-bottom:6px;letter-spacing:.5px}
+h2{font-size:clamp(1.6rem,5vw,2.3rem);line-height:1.4;margin-bottom:12px}
+h2 span{color:var(--accent)}
+.lead{color:var(--muted);max-width:640px;margin-bottom:36px}
+
+/* ===== شريط التنقل ===== */
+header{position:sticky;top:0;z-index:40;background:rgba(5,8,13,.88);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:60px}
+.logo{font-family:var(--mono);font-weight:700;color:var(--accent);direction:ltr;font-size:1rem}
+.logo i{font-style:normal;color:var(--accent2)}
+nav ul{display:none;list-style:none;gap:24px;font-size:.95rem;color:var(--muted)}
+nav a:hover{color:var(--accent)}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 26px;border:1px solid var(--accent);color:var(--accent);
+  border-radius:6px;font-weight:700;font-family:var(--sans);cursor:pointer;background:transparent;transition:.25s;font-size:1rem}
+.btn:hover{background:var(--accent);color:#03130c;box-shadow:0 0 24px rgba(0,255,156,.45)}
+.btn.solid{background:var(--accent);color:#03130c;box-shadow:0 0 20px rgba(0,255,156,.3)}
+.btn.solid:hover{box-shadow:0 0 34px rgba(0,255,156,.6)}
+.btn.sm{padding:7px 16px;font-size:.9rem}
+@media(min-width:800px){nav ul{display:flex}}
+
+/* ===== الواجهة الرئيسية ===== */
+.hero{padding:56px 0 72px;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:-20% -10% auto auto;width:480px;height:480px;border-radius:50%;
+  background:radial-gradient(circle,rgba(0,212,255,.16),transparent 65%);pointer-events:none}
+.hero-grid{display:grid;gap:36px;align-items:center}
+.badge{display:inline-block;font-family:var(--mono);font-size:.8rem;color:var(--accent2);border:1px solid rgba(0,212,255,.4);
+  padding:3px 12px;border-radius:99px;margin-bottom:18px;direction:ltr}
+h1{font-size:clamp(2rem,8vw,3.4rem);line-height:1.35;margin-bottom:14px}
+h1 .en{font-family:var(--mono);direction:ltr;display:block;color:var(--accent);text-shadow:0 0 22px rgba(0,255,156,.45);font-size:.82em}
+.hero p.sub{color:var(--muted);font-size:1.1rem;margin-bottom:28px;max-width:520px}
+.cta-row{display:flex;flex-wrap:wrap;gap:12px}
+.term{direction:ltr;text-align:left;background:#060b10;border:1px solid var(--line);border-radius:10px;
+  box-shadow:0 0 40px rgba(0,255,156,.08);font-family:var(--mono);font-size:.88rem;overflow:hidden}
+.term-bar{display:flex;gap:7px;align-items:center;padding:10px 14px;background:#0b141c;border-bottom:1px solid var(--line);color:var(--muted);font-size:.78rem}
+.term-bar b{width:11px;height:11px;border-radius:50%;display:inline-block}
+.term-bar b:nth-child(1){background:#ff5f57}.term-bar b:nth-child(2){background:#febc2e}.term-bar b:nth-child(3){background:#28c840}
+.term-bar span{margin-left:auto}
+.term-body{padding:16px 16px 20px;min-height:250px;white-space:pre-wrap;word-break:break-word;color:#b6f5d8}
+.term-body .p{color:var(--accent)}.term-body .c{color:var(--accent2)}.term-body .d{color:var(--muted)}
+.cursor{display:inline-block;width:9px;height:1em;background:var(--accent);vertical-align:text-bottom;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+@media(min-width:900px){.hero-grid{grid-template-columns:1.05fr 1fr}.hero{padding:90px 0 100px}}
+
+/* ===== بطاقات ===== */
+.cards{display:grid;gap:16px;grid-template-columns:1fr}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:24px;transition:.25s;position:relative}
+.card:hover{border-color:var(--accent);transform:translateY(-3px);box-shadow:0 8px 30px rgba(0,255,156,.08)}
+.card .ic{font-family:var(--mono);color:var(--accent);font-size:1.25rem;direction:ltr;display:block;text-align:right;margin-bottom:10px}
+.card h3{font-size:1.15rem;margin-bottom:6px}
+.card p{color:var(--muted);font-size:.96rem;line-height:1.8}
+@media(min-width:620px){.cards{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:960px){.cards{grid-template-columns:repeat(4,1fr)}}
+.cards.three{grid-template-columns:1fr}
+@media(min-width:760px){.cards.three{grid-template-columns:repeat(3,1fr)}}
+
+.ph{margin-top:10px;font-family:var(--mono);font-size:.78rem!important;color:var(--accent2)!important}
+.alt{background:linear-gradient(180deg,transparent,rgba(10,17,24,.9),transparent);border-block:1px solid rgba(22,48,58,.5)}
+.checks{list-style:none;display:grid;gap:12px}
+.checks li{padding:14px 18px 14px 14px;padding-inline-start:46px;position:relative;background:var(--card);border:1px solid var(--line);border-radius:8px}
+.checks li::before{content:"✓";position:absolute;inset-inline-start:14px;top:14px;color:var(--accent);font-weight:700;font-family:var(--mono)}
+.notfor{margin-top:20px;border:1px dashed #5a2430;background:rgba(255,60,90,.05);border-radius:8px;padding:16px 20px;color:#f3b4c0;font-size:.97rem}
+
+/* ===== المنهج ===== */
+.modules{list-style:none;counter-reset:m;display:grid;gap:12px}
+.modules li{counter-increment:m;display:flex;gap:16px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px 20px}
+.modules li::before{content:counter(m,decimal-leading-zero);font-family:var(--mono);color:var(--accent);font-size:1.5rem;font-weight:700;line-height:1.3;min-width:2.2ch;direction:ltr}
+.modules h3{font-size:1.1rem;margin-bottom:2px}
+.modules p{color:var(--muted);font-size:.95rem;line-height:1.75}
+
+/* ===== المدرّس ===== */
+.about{display:grid;gap:28px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:28px}
+.photo{width:170px;height:170px;border-radius:50%;margin-inline:auto;border:2px dashed var(--accent);display:grid;place-items:center;
+  color:var(--accent);font-family:var(--mono);font-size:.8rem;text-align:center;direction:ltr;
+  background:radial-gradient(circle,rgba(0,255,156,.1),transparent 70%);overflow:hidden}
+.photo img{width:100%;height:100%;object-fit:cover}
+.about h3{font-size:1.5rem;margin-bottom:4px}
+.about .role{font-family:var(--mono);color:var(--accent2);font-size:.85rem;direction:ltr;text-align:right;margin-bottom:12px}
+.about p{color:var(--muted)}
+@media(min-width:760px){.about{grid-template-columns:200px 1fr;padding:36px}.photo{width:190px;height:190px}}
+
+/* ===== الدعوة للتواصل ===== */
+.cta{text-align:center;border:1px solid var(--accent);border-radius:16px;padding:48px 22px;
+  background:radial-gradient(ellipse at top,rgba(0,255,156,.12),transparent 70%),var(--card);box-shadow:0 0 50px rgba(0,255,156,.1)}
+.cta h2{margin-bottom:10px}
+.cta p{color:var(--muted);max-width:520px;margin:0 auto 26px}
+.num{display:block;margin-top:14px;font-family:var(--mono);color:var(--accent2);direction:ltr;font-size:1.05rem}
+
+footer{border-top:1px solid var(--line);padding:30px 0 40px;text-align:center;color:var(--muted);font-size:.9rem}
+footer .mono{font-family:var(--mono);direction:ltr;color:var(--accent);display:block;margin-bottom:6px}
+footer small{display:block;margin-top:8px;font-size:.8rem}
+
+/* ظهور تدريجي */
+.rv{opacity:0;transform:translateY(16px);transition:.6s}
+.rv.on{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}.cursor{animation:none}}
+
+/* ===== صفحات داخلية ===== */
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));margin-top:26px}
+.card h3{margin:0 0 8px;font-size:1.05rem}
+.card p{margin:0 0 10px;color:var(--muted);font-size:.95rem;line-height:1.9}
+.card .meta{font-family:var(--mono);font-size:.78rem;color:var(--accent);direction:ltr;display:inline-block;margin-bottom:6px}
+details.q{padding:0}
+details.q summary{cursor:pointer;padding:16px 18px;font-weight:700;font-size:1rem;list-style:none;display:flex;gap:10px;align-items:flex-start}
+details.q summary::-webkit-details-marker{display:none}
+details.q summary::before{content:"+";color:var(--accent);font-family:var(--mono);flex:0 0 auto}
+details.q[open] summary::before{content:"−"}
+details.q .a{padding:0 18px 16px;color:var(--muted);line-height:1.95;font-size:.95rem}
+.unit{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin-top:14px}
+.unit h3{margin:0 0 4px;font-size:1.05rem}
+.unit .dur{font-family:var(--mono);font-size:.78rem;color:var(--accent2);direction:ltr;display:inline-block;margin-bottom:10px}
+.unit ul{margin:0;padding-inline-start:20px;color:var(--muted);line-height:1.95;font-size:.95rem}
+.art p{line-height:2;color:var(--muted);margin:0 0 14px;font-size:1rem}
+.art h3{margin:26px 0 10px;font-size:1.1rem;color:var(--text)}
+.art ul{padding-inline-start:22px;color:var(--muted);line-height:2}
+.prose{max-width:760px}
+@media(max-width:640px){.nav ul{flex-wrap:wrap;gap:10px;font-size:.85rem}.grid{grid-template-columns:1fr}}
+
+
+</style>
+</head>
+<body id="top">
+
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="../index.html">&gt;_ El<i>Saidy</i>.TheHackMe</a>
+    <nav>
+      <ul><li><a href="../index.html">الرئيسية</a></li><li><a href="curriculum.html">المنهج</a></li><li><a href="../index.html#courses">الكورسات</a></li><li><a href="check.html">افحص هاتفك</a></li><li><a href="../faq.html">أسئلة شائعة</a></li><li><a href="../certificate.html">الشهادة</a></li><li><a href="../articles.html" class="on">مقالات</a></li></ul>
+    </nav>
+    <a class="btn sm" href="https://wa.me/201153413619">تواصل</a>
+  </div>
+</header>
+
+<main>
+<section><div class="wrap"><article class="art prose">
+<span class="tag">/articles</span>
+<h2>إزاي أعرف إن <span>هاتفي</span> مخترق؟ 10 علامات حقيقية</h2>
+<p class="meta" style="font-family:var(--mono);color:var(--accent);direction:ltr">2026-12-05</p>
+
+<p>الخوف من اختراق الموبايل طبيعي، بس المشكلة إن أغلب اللي بنسمعه مبالغ فيه: "الجهاز بيسخن يبقى متجسس عليك" و"حد رد على مكالمتك يبقى اتسجلت". الحقيقة إن العلامات الحقيقية موجودة، لكنها بتبان مع بعضها مش واحدة لوحدها.</p>
+
+<h3>علامات تستاهل تقلق</h3>
+<ul>
+<li><b>تطبيقات مش عارفها:</b> لقيت تطبيق متثبت مش انت اللي نزّلته، أو تطبيق اختفى من القايمة من غير ما تحذفه.</li>
+<li><b>استهلاك بيانات غريب:</b> الباقة بتخلص بسرعة من غير تغيير في استخدامك، وخصوصًا لو حصل في وقت انت فيه نايم.</li>
+<li><b>تسجيل خروج مفاجئ:</b> حسابك بيسجل خروج لوحده، أو بيطلب منك تغيّر الباسورد من غير سبب واضح.</li>
+<li><b>رسائل تحقق مش انت اللي طلبتها:</b> كودات بتوصلك على SMS أو إيميل وانت مش بتعمل تسجيل دخول. ده أخطر علامة في القايمة لأن معناه حد عنده باسوردك.</li>
+<li><b>إشعارات وتنبيهات غريبة:</b> إشعار "تم تسجيل الدخول من جهاز جديد" وانت مش سجلت.</li>
+<li><b>بطء شديد مفاجئ:</b> الجهاز بقى تقيل بشكل مستمر بعد فترة كان فيها كويس، ومعاه سخونة في وقت الراحة.</li>
+<li><b>إعلانات ونوافذ من المتصفح:</b> نوافذ بتفتح لوحدها، أو صفحة البداية بتتغير باستمرار.</li>
+<li><b>أصدقاء بيقولوا إنهم بيستلموا منك رسائل مش انت اللي بعتها.</b></li>
+<li><b>حسابك بيبعت بريد أو رسائل مش بتاعتك:</b> تلاقي رسائل في "المُرسَل" مش انت كتبتها.</li>
+<li><b>تصوير الشاشة أو الميكروفون بيشتغل:</b> علامة الكاميرا أو المايك بتظهر وانت مش في تطبيق بيستخدمهم (في أندرويد وiOS فيه مؤشر واضح).</li>
+</ul>
+
+<h3>علامات الناس بتخاف منها من غير داعي</h3>
+<p>سخونة بسيطة وقت اللعب، أو بطارية بتنقص مع الاستخدام العادي، أو إعلان في تطبيق مجاني: دي مش أدلة اختراق. كذلك "الجهاز بيسمعني" بسبب إعلان ظهر بعد كلامك، الغالب إنه استهداف إعلاني عادي مش تنصّت.</p>
+
+<h3>تعمل إيه لو لقيت أكتر من علامة</h3>
+<ul>
+<li>من جهاز تاني آمن: غيّر باسورد الإيميل الأساسي الأول، وبعده باقي الحسابات المهمة.</li>
+<li>شغّل التحقق بخطوتين، واعمل "تسجيل خروج من كل الأجهزة".</li>
+<li>راجع التطبيقات والأجهزة المرتبطة في إعدادات حساب جوجل (أو آبل) وشيل اللي مش عارفه.</li>
+<li>حدّث النظام والتطبيقات، وبعد كده افحص الجهاز بتطبيق حماية موثوق.</li>
+<li>لو لسه مش مطمن، خد نسخة من ملفاتك واعمل إعادة ضبط مصنع، وبعدها غيّر الباسوردات تاني.</li>
+</ul>
+
+<p>وعشان تقيّم وضعك بسرعة، فيه صفحة <a href="check.html">افحص هاتفك</a> فيها 10 أسئلة بتطلعلك نتيجة وخطوات على حسب إجاباتك. النتيجة دي تقييم مبني على إجاباتك، مش فحص فعلي للجهاز.</p>
+
+<p>عايز تفهم الحكاية من أصلها؟ ابدأ من <a href="curriculum.html">المنهج</a>، واقرأ كمان <a href="protect-accounts-10-minutes.html">إزاي تحمي حساباتك في 10 دقايق</a>.</p>
+<p style="margin-top:26px"><a class="btn" href="https://wa.me/201153413619">عايز تتعلم تحمي نفسك صح؟ كلمني على واتساب</a></p>
+</article></div></section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span class="mono">&gt;_ El Saidy The Hack Me</span>
+    <div>تقديم وتصميم: محمد الصعيدي</div>
+    <small>المحتوى للأغراض التعليمية والدفاعية فقط. استخدم ما تتعلمه في إطار القانون.</small>
+    <small>© 2026 جميع الحقوق محفوظة</small>
+  </div>
+</footer>
+</body>
+</html>
