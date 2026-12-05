@@ -2,7 +2,7 @@
    HTML: network-first (so a new deploy always wins when online)
    assets: cache-first
    bump CACHE_VERSION on every deploy to drop old caches */
-const CACHE_VERSION = 'elsaidy-v1';
+const CACHE_VERSION = 'elsaidy-v2';
 const ASSETS = [
   './', './index.html', './check.html', './faq.html', './curriculum.html',
   './articles.html', './certificate.html', './testimonials.html',
