@@ -372,11 +372,9 @@ gtag('config', 'G-FD4Q44883E');
     <option>فحص الهاتف</option>
     <option>استشارة</option>
   </select></label>
-  <input type="hidden" name="score" id="leadScore">
-  <input type="hidden" name="level" id="leadLevel">
   <button class="btn" type="submit">ابعت البيانات</button>
   <p class="note" id="leadMsg" hidden></p>
-  <p class="note">البيانات بتستخدم عشان نتواصل معاك بخصوص الكورس بس.</p>
+  <p class="note">البيانات بتستخدم عشان نتواصل معاك بخصوص الكورس بس. نتيجة الاختبار مش بتتبعت ومش بتتسجل عندنا — هي بتظهرلك على الشاشة بس.</p>
 </form>
 </div></section>
 <style>
@@ -411,8 +409,6 @@ gtag('config', 'G-FD4Q44883E');
     var payload = {
       name: name, phone: phone, email: email,
       interest: form.interest.value,
-      score: (document.getElementById('leadScore') || {}).value || '',
-      level: (document.getElementById('leadLevel') || {}).value || '',
       page: location.pathname.split('/').pop() || 'index.html'
     };
     fetch(EXEC, { method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, body: JSON.stringify(payload) })
