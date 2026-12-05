@@ -330,6 +330,75 @@ footer small{display:block;margin-top:8px;font-size:.8rem}
 </section>
 </main>
 
+
+<section id="lead"><div class="wrap leadwrap">
+<span class="tag">/contact</span>
+<h2>سيب <span>بياناتك</span></h2>
+<p class="lead">لو عايز نتواصل معاك بخصوص الكورس أو فحص الهاتف أو استشارة، اكتب بياناتك وهنكلمك.</p>
+<form class="leadform" id="leadForm" novalidate>
+  <label>الاسم<input name="name" maxlength="60" autocomplete="name" required></label>
+  <label>رقم الموبايل (مطلوب)<input name="phone" inputmode="tel" maxlength="20" placeholder="01xxxxxxxxx" required></label>
+  <label>الإيميل (اختياري)<input name="email" type="email" maxlength="120" autocomplete="email"></label>
+  <label>مهتم بإيه<select name="interest">
+    <option>كورس الهاكينج</option>
+    <option>فحص الهاتف</option>
+    <option>استشارة</option>
+  </select></label>
+  <input type="hidden" name="score" id="leadScore">
+  <input type="hidden" name="level" id="leadLevel">
+  <button class="btn" type="submit">ابعت البيانات</button>
+  <p class="note" id="leadMsg" hidden></p>
+  <p class="note">البيانات بتستخدم عشان نتواصل معاك بخصوص الكورس بس.</p>
+</form>
+</div></section>
+<style>
+.leadwrap{max-width:640px}
+.leadform{display:grid;gap:12px;margin-top:18px}
+.leadform label{display:grid;gap:6px;font-size:.92rem;color:var(--muted)}
+.leadform input,.leadform select{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px;color:var(--text);font:inherit;width:100%}
+.leadform input:focus,.leadform select:focus{outline:2px solid var(--accent2);outline-offset:2px;border-color:var(--accent)}
+.leadform .btn{justify-self:start}
+.leadform .note{margin:0}
+.leadform .note.ok{color:var(--accent)}
+.leadform .note.err{color:#ff7b72}
+</style>
+<script>
+(function(){
+  var EXEC = "https://script.google.com/macros/s/AKfycbwBoVG11VJ0kIlghoILBu3ERi_lyq4rqvHDU4-m29Z0SX7oz_Fl3yso8OS7Yz2HeJ-L/exec";
+  var form = document.getElementById('leadForm');
+  if (!form) return;
+  var msg = document.getElementById('leadMsg');
+  function say(t, cls){ msg.hidden = false; msg.textContent = t; msg.className = 'note ' + (cls || ''); }
+  function normPhone(v){ return String(v || '').replace(/[\s\-()]/g, '').replace(/^\+?20/, '0'); }
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    var name = form.name.value.trim();
+    var phone = normPhone(form.phone.value);
+    var email = form.email.value.trim();
+    if (name.length < 2) { say('اكتب اسمك من فضلك.', 'err'); form.name.focus(); return; }
+    if (!/^01[0-9]{9}$/.test(phone)) { say('رقم الموبايل مش مظبوط. اكتبه بالشكل 01xxxxxxxxx.', 'err'); form.phone.focus(); return; }
+    if (email && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { say('الإيميل مش مظبوط.', 'err'); form.email.focus(); return; }
+    var btn = form.querySelector('button[type=submit]');
+    btn.disabled = true; say('بنبعت...', '');
+    var payload = {
+      name: name, phone: phone, email: email,
+      interest: form.interest.value,
+      score: (document.getElementById('leadScore') || {}).value || '',
+      level: (document.getElementById('leadLevel') || {}).value || '',
+      page: location.pathname.split('/').pop() || 'index.html'
+    };
+    fetch(EXEC, { method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, body: JSON.stringify(payload) })
+      .then(function(r){ return r.json(); })
+      .then(function(d){
+        if (d && d.ok) { say('شكرًا ' + name + '! وصلتنا بياناتك وهنكلمك قريب.', 'ok'); form.reset(); }
+        else { say('حصلت مشكلة، جرب تاني أو كلمني على واتساب.', 'err'); }
+      })
+      .catch(function(){ say('مش عارفين نبعت دلوقتي. جرب تاني أو كلمني على واتساب.', 'err'); })
+      .then(function(){ btn.disabled = false; });
+  });
+})();
+</script>
+
 <footer>
   <div class="wrap">
     <span class="mono">&gt;_ El Saidy The Hack Me</span>
