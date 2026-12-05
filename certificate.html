@@ -339,5 +339,35 @@ if ('serviceWorker' in navigator) {
 }
 </script>
 
+
+<!-- زرار تثبيت التطبيق (بيظهر بس لو المتصفح بيدعم التثبيت) -->
+<button id="installBtn" class="installbtn" hidden type="button">ثبّت التطبيق</button>
+<style>
+.installbtn{position:fixed;left:16px;bottom:16px;z-index:59;background:var(--accent);color:#04120c;border:0;
+  border-radius:999px;padding:11px 18px;font-weight:700;font-family:var(--sans);font-size:.9rem;
+  box-shadow:0 8px 24px rgba(0,0,0,.5);cursor:pointer}
+.installbtn[hidden]{display:none}
+@media(max-width:520px){.installbtn{left:12px;bottom:12px;padding:9px 14px;font-size:.85rem}}
+</style>
+<script>
+(function () {
+  var btn = document.getElementById('installBtn');
+  if (!btn) return;
+  var deferred = null;
+  var standalone = (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || window.navigator.standalone === true;
+  var isMobile = (window.matchMedia && window.matchMedia('(max-width: 820px)').matches) || /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+  if (standalone || !isMobile) { btn.hidden = true; return; }
+  window.addEventListener('beforeinstallprompt', function (e) {
+    e.preventDefault(); deferred = e; btn.hidden = false;
+  });
+  btn.addEventListener('click', function () {
+    if (!deferred) { btn.hidden = true; return; }
+    deferred.prompt();
+    deferred.userChoice.then(function () { btn.hidden = true; deferred = null; }).catch(function () { btn.hidden = true; });
+  });
+  window.addEventListener('appinstalled', function () { btn.hidden = true; });
+})();
+</script>
+
 </body>
 </html>
