@@ -90,7 +90,7 @@ footer{border-top:1px solid var(--line);padding:24px 0;color:var(--mut);font-siz
   <p class="sec">الأسعار بالجنيه المصري، وكل كورس بيتدفع لوحده. الكورس اللي مكتوب جنبه «قريباً» محتواه لسه بيتجهّز، ومينفعش تشتريه دلوقتي.</p>
   <table>
     <tr><th>#</th><th>الكورس</th><th>السعر</th><th>الحالة</th></tr>
-    <tr><td>1</td><td>كورس الهاكينج الأخلاقي الأساسي</td><td class="price">1200</td><td class="st"><a href="#order"><span class="ok">متاح — اطلب دلوقتي</span></a></td></tr>
+    <tr><td>1</td><td>كورس الهاكينج الأخلاقي الأساسي</td><td class="price">1200</td><td class="st"><span class="soon">قريباً</span></td></tr>
     <tr><td>2</td><td>لينكس وسطر الأوامر</td><td class="price">1000</td><td class="st"><span class="soon">قريباً</span></td></tr>
     <tr><td>3</td><td>أساسيات الشبكات للأمن السيبراني</td><td class="price">2120</td><td class="st"><span class="soon">قريباً</span></td></tr>
     <tr><td>4</td><td>HTML وبناء صفحات الويب</td><td class="price">200</td><td class="st"><span class="soon">قريباً</span></td></tr>
@@ -112,7 +112,7 @@ footer{border-top:1px solid var(--line);padding:24px 0;color:var(--mut);font-siz
     <tr><td>20</td><td>إنجليزي للـIT</td><td class="price">360</td><td class="st"><span class="soon">قريباً</span></td></tr>
   </table>
 
-  <div class="note"><b>ليه لسه كورسات «قريباً»؟</b> كورس الهاكينج الأخلاقي الأساسي خلص كامل (6 فيديوهات + PDF لكل درس) وبقى متاح للشراء دلوقتي. باقي الكورسات فيديوهاتها لسه بتتجهّز، ومفيش زرار دفع على كورس ناقص — أول ما يخلص بيتفتح للشراء فوراً.</div>
+  <div class="note"><b>ليه كله «قريباً» دلوقتي؟</b> لأن مفيش كورس فيديوهاته كاملة ومرتبة لسه. كورس الهاكينج الأخلاقي ناقصه آخر حلقة وفيديو المراجعة، وباقي الكورسات محتواها بيتجهّز. مفيش زرار دفع على كورس ناقص، وأول ما كورس يخلص بيتفتح للشراء فوراً.</div>
 
   <h2 class="sec" id="order">فورم الطلب</h2>
   <p class="sec">املأ البيانات بعد التحويل. الطلب بيدخل بحالة «مستني تأكيد»، والكورس بيتفتح بعد ما نتأكد إن المبلغ وصل.</p>
@@ -127,6 +127,7 @@ footer{border-top:1px solid var(--line);padding:24px 0;color:var(--mut);font-siz
         <option value="أساسيات الشبكات للأمن السيبراني — 2120">أساسيات الشبكات للأمن السيبراني — 2120 جنيه</option>
       </select>
     </div>
+    <div class="field"><label for="whatsapp">رقم الواتساب</label><input id="whatsapp" name="whatsapp" required placeholder="01xxxxxxxxx" inputmode="numeric" pattern="01[0-9]{9}"><div class="hint">عليه هتستلم الفيديوهات، وعليه هيتفتح الكورس بالكود. لازم يكون رقمك انت.</div></div>
     <div class="field"><label for="wallet">رقم المحفظة اللي حوّلت منها</label><input id="wallet" name="wallet" required placeholder="01xxxxxxxxx" inputmode="numeric"></div>
     <div class="field"><label for="ref">رقم عملية التحويل</label><input id="ref" name="ref" required placeholder="الرقم اللي ظهر في تطبيق المحفظة"><div class="hint">لو مش لاقي رقم عملية، اكتب الوقت والتاريخ اللي حوّلت فيهم.</div></div>
     <button type="submit" id="submitBtn">أرسل الطلب</button>
@@ -152,12 +153,16 @@ form.addEventListener('submit', async (e) => {
     name: document.getElementById('name').value.trim(),
     email: document.getElementById('email').value.trim(),
     course: document.getElementById('course').value,
+    whatsapp: document.getElementById('whatsapp').value.trim(),
     wallet: document.getElementById('wallet').value.trim(),
     ref: document.getElementById('ref').value.trim(),
     page: location.href
   };
-  if (!data.name || !data.email || !data.course || !data.wallet || !data.ref) {
+  if (!data.name || !data.email || !data.course || !data.whatsapp || !data.wallet || !data.ref) {
     msg.className = 'msg err'; msg.textContent = 'كل الخانات مطلوبة.'; return;
+  }
+  if (!/^01[0-9]{9}$/.test(data.whatsapp)) {
+    msg.className = 'msg err'; msg.textContent = 'رقم الواتساب لازم يبدأ بـ01 ويكون 11 رقم.'; return;
   }
   btn.disabled = true; btn.textContent = 'بنرسل...';
   try {
