@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://oh6656695-a11y.github.io/saidy-hacking/sitemap.xml
