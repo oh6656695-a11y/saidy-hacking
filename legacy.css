@@ -141,6 +141,3 @@ label.opt{display:flex!important;align-items:flex-start;gap:10px;background:var(
 label.opt:hover{border-color:#CBD5CD!important}
 label.opt input{margin-top:4px;accent-color:#0C6B4F}
 label.opt:has(input:checked){border-color:var(--accent)!important;background:#F1F7F3!important}
-/* شعار الهيدر القديم (صورة بالاسم القديم) → كلمة نصية */
-.logo img.brandlogo{display:none!important}
-.logo::after{content:"البغدادي تك";font-family:var(--sans);font-weight:700;color:var(--ink);font-size:1rem}
