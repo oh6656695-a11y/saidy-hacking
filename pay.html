@@ -55,6 +55,17 @@ button:disabled{opacity:.5;cursor:not-allowed}
 footer{border-top:1px solid var(--line);padding:24px 0;color:var(--mut);font-size:14px;text-align:center}
 @media(max-width:820px){.steps{grid-template-columns:1fr 1fr}.hero h1{font-size:30px}}
 @media(max-width:520px){.steps{grid-template-columns:1fr}}
+
+.calc{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;margin:10px 0 24px}
+.calc h2{font-size:21px;margin-bottom:6px}
+.calc .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:620px){.calc .grid{grid-template-columns:1fr}}
+.calc .out{margin-top:14px;padding:14px 18px;border-radius:10px;background:rgba(0,255,156,.08);border:1px solid rgba(0,255,156,.45);display:none}
+.calc .out b.big{font-family:Consolas,monospace;color:var(--acc);font-size:28px;direction:ltr;display:inline-block}
+.calc .out s{color:var(--mut);margin-inline-start:8px}
+.calc .warn{color:#ffd9a0;font-size:14px;margin-top:6px}
+.note{color:#38463F}
+.refbanner{display:none;background:rgba(0,212,255,.08);border:1px solid rgba(0,212,255,.4);border-radius:12px;padding:12px 16px;margin:14px 0;font-size:15px}
 </style>
 <!-- GoatCounter analytics (privacy-friendly, no cookies) -->
 <script data-goatcounter="https://saidy.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
@@ -65,7 +76,7 @@ footer{border-top:1px solid var(--line);padding:24px 0;color:var(--mut);font-siz
 <body>
 <header><div class="wrap">
   <span class="brand">البغدادي <i>تك</i></span>
-  <nav><a href="index.html">الرئيسية</a><a href="index.html#courses">الكورسات</a><a href="pay.html">الدفع</a><a href="index.html#contact">تواصل</a></nav>
+  <nav><a href="index.html">الرئيسية</a><a href="index.html#courses">الكورسات</a><a href="pay.html">الدفع</a><a href="live.html">البث</a><a href="teachers.html">المدرّسون</a><a href="account.html">حسابي</a><a href="index.html#contact">تواصل</a></nav>
 </div></header>
 
 <section class="hero wrap">
@@ -82,12 +93,31 @@ footer{border-top:1px solid var(--line);padding:24px 0;color:var(--mut);font-siz
     <div class="step"><div class="n">04</div><h3>الاستلام</h3><p>بعد التأكيد: الفيديوهات على واتساب، والكورس بيفتح بكود.</p></div>
   </div>
 
+  <div class="refbanner" id="refBanner"></div>
+  <div class="calc" id="calc">
+    <h2>احسب سعرك قبل التحويل</h2>
+    <p style="color:var(--mut);font-size:15px;margin-bottom:14px">عندك كود خصم أو كود إحالة من صاحبك؟ اكتبه هنا وشوف المبلغ اللي تحوّله بالظبط.</p>
+    <div class="grid">
+      <div class="field"><label for="cCourse">الكورس</label><select id="cCourse"></select></div>
+      <div class="field"><label for="cCoupon">كوبون خصم (اختياري)</label><input id="cCoupon" maxlength="30" autocomplete="off" style="direction:ltr;text-align:left" placeholder="CODE"></div>
+      <div class="field"><label for="cRef">كود إحالة من صاحبك (اختياري)</label><input id="cRef" maxlength="12" autocomplete="off" style="direction:ltr;text-align:left" placeholder="BGXXXXX"></div>
+      <div class="field" style="align-self:end"><button type="button" id="cBtn" style="width:100%">احسب</button></div>
+    </div>
+    <div class="field" style="margin-top:6px"><label style="display:flex;gap:8px;align-items:center;cursor:pointer"><input type="checkbox" id="cUse" style="width:auto"> استخدم رصيد الإحالة بتاعي</label></div>
+    <div class="grid" id="cCred" style="display:none">
+      <div class="field"><label for="cPhone">رقم الواتساب</label><input id="cPhone" inputmode="numeric" maxlength="14" autocomplete="off" style="direction:ltr;text-align:left" placeholder="01xxxxxxxxx"></div>
+      <div class="field"><label for="cCode">كود التفعيل بتاعك</label><input id="cCode" maxlength="20" autocomplete="off" style="direction:ltr;text-align:left" placeholder="SH-XXXX-XXXX"><div class="hint" style="color:var(--mut);font-size:13px;margin-top:5px">للتأكد إن الرصيد بتاعك.</div></div>
+    </div>
+    <div class="out" id="cOut"></div>
+    <div class="hint" style="color:var(--mut);font-size:13px;margin-top:8px">بيتطبّق خصم واحد بس (الأعلى). الخصم بيتأكد من السيرفر وقت الطلب.</div>
+  </div>
+
   <div class="wallet">
     <h2>بيانات التحويل</h2>
     <div class="row"><span>المحفظة</span><span>e&amp; Cash (إنستاكاش)</span></div>
     <div class="row"><span>رقم المحفظة</span><span class="num">01153413619</span></div>
     <div class="row"><span>الاسم</span><span>محمد هاني</span></div>
-    <div class="row"><span>المبلغ</span><span>حسب الكورس في الجدول تحت</span></div>
+    <div class="row"><span>المبلغ</span><span>حسب الكورس في الجدول تحت (أو المبلغ بعد الخصم من الحاسبة فوق)</span></div>
     <div class="row"><span>ملاحظة التحويل</span><span>اكتب اسم الكورس في خانة الملاحظة لو متاحة</span></div>
   </div>
 
@@ -135,6 +165,7 @@ footer{border-top:1px solid var(--line);padding:24px 0;color:var(--mut);font-siz
         <option value="أمان تطبيقات الويب — 799">أمان تطبيقات الويب — 799 جنيه</option>
       </select>
     </div>
+        <div class="field" id="quoteLine" style="display:none"><div class="note" style="margin:0" id="quoteTxt"></div></div>
     <div class="field"><label for="whatsapp">رقم الواتساب</label><input id="whatsapp" name="whatsapp" required placeholder="01xxxxxxxxx" inputmode="numeric" pattern="01[0-9]{9}"><div class="hint">عليه هتستلم الفيديوهات، وعليه هيتفتح الكورس بالكود. لازم يكون رقمك انت.</div></div>
     <div class="field"><label for="wallet">رقم المحفظة اللي حوّلت منها</label><input id="wallet" name="wallet" required placeholder="01xxxxxxxxx" inputmode="numeric"></div>
     <div class="field"><label for="ref">رقم عملية التحويل</label><input id="ref" name="ref" required placeholder="الرقم اللي ظهر في تطبيق المحفظة"><div class="hint">لو مش لاقي رقم عملية، اكتب الوقت والتاريخ اللي حوّلت فيهم.</div></div>
@@ -164,6 +195,11 @@ form.addEventListener('submit', async (e) => {
     whatsapp: document.getElementById('whatsapp').value.trim(),
     wallet: document.getElementById('wallet').value.trim(),
     ref: document.getElementById('ref').value.trim(),
+    refcode: document.getElementById('cRef').value.trim(),
+    usecredit: document.getElementById('cUse').checked,
+    cphone: document.getElementById('cPhone').value.trim(),
+    ccode: document.getElementById('cCode').value.trim().toUpperCase(),
+    coupon: document.getElementById('cCoupon').value.trim(),
     page: location.href
   };
   if (!data.name || !data.email || !data.course || !data.whatsapp || !data.wallet || !data.ref) {
@@ -194,6 +230,47 @@ form.addEventListener('submit', async (e) => {
     btn.disabled = false; btn.textContent = 'أرسل الطلب';
   }
 });
+
+(function () {
+  var $ = function (i) { return document.getElementById(i); };
+  var cSel = $('cCourse'), fSel = $('course');
+  for (var i = 0; i < fSel.options.length; i++) {
+    var o = document.createElement('option'); o.value = fSel.options[i].value; o.textContent = fSel.options[i].textContent; cSel.appendChild(o);
+  }
+  var mm = /[?&]ref=([A-Za-z0-9]+)/.exec(location.search);
+  var saved = ''; try { saved = localStorage.getItem('bg_ref') || ''; } catch (e) {}
+  if (mm) { saved = mm[1].toUpperCase().slice(0, 12); try { localStorage.setItem('bg_ref', saved); } catch (e) {} }
+  if (saved) { $('cRef').value = saved; var b = $('refBanner'); b.style.display = 'block'; b.textContent = 'جاي من رابط إحالة. اختار كورسك واضغط «احسب» عشان تشوف الخصم.'; }
+  $('cUse').addEventListener('change', function () { $('cCred').style.display = this.checked ? 'grid' : 'none'; });
+  try { var ss = JSON.parse(sessionStorage.getItem('bg_acct_v1') || 'null'); if (ss) { $('cPhone').value = ss.phone; $('cCode').value = ss.code; } } catch (e) {}
+  cSel.addEventListener('change', function () { fSel.value = cSel.value; });
+  fSel.addEventListener('change', function () { cSel.value = fSel.value; });
+  var last = null;
+  function show(q, ok) {
+    var out = $('cOut'); out.style.display = 'block';
+    if (!ok) { out.innerHTML = 'مش قادر أحسب دلوقتي. جرّب تاني.'; return; }
+    var h = '';
+    if (!q.base) { out.innerHTML = 'اختار الكورس الأول.'; return; }
+    h += 'المطلوب تحويله: <b class="big">' + q.final + '</b> جنيه';
+    if (q.pct || q.credit) h += '<s>' + q.base + '</s>' + (q.pct ? ' (خصم ' + q.pct + '٪)' : '') + (q.credit ? ' (رصيد ' + q.credit + ' جنيه)' : '');
+    var warn = [];
+    var E = { invalid: 'الكود ده مش صحيح', expired: 'الكوبون انتهى', not_started: 'الكوبون لسه ما بدأش', limit_reached: 'الكوبون خلص عدد مرات استخدامه', wrong_course: 'الكوبون ده مش لهذا الكورس', busy: 'محاولات كتير، جرّب بعد شوية', not_stacked: 'اتطبّق الخصم الأعلى بس', self: 'مينفعش تستخدم كود الإحالة بتاعك' };
+    if (q.couponError && $('cCoupon').value.trim()) warn.push('الكوبون: ' + (E[q.couponError] || 'مش صالح'));
+    if (q.refError && $('cRef').value.trim()) warn.push('كود الإحالة: ' + (E[q.refError] || 'مش صحيح'));
+    if (q.creditError && $('cUse').checked) warn.push('الرصيد: ' + ({ no_balance: 'مفيش رصيد متاح', code_not_found: 'الكود مش صحيح', phone_mismatch: 'الرقم مش مطابق للكود', not_confirmed: 'الكود لسه مش مفعّل', bad_format: 'راجع الرقم والكود', missing_fields: 'اكتب الرقم والكود', busy: 'محاولات كتير' }[q.creditError] || 'مش متاح'));
+    if (warn.length) h += '<div class="warn">' + warn.join(' · ') + '</div>';
+    out.innerHTML = h;
+    var ql = $('quoteLine'); ql.style.display = 'block'; $('quoteTxt').textContent = 'المبلغ اللي لازم تحوّله: ' + q.final + ' جنيه' + (q.pct ? ' (بعد خصم ' + q.pct + '٪)' : '') + (q.credit ? ' (بعد رصيد ' + q.credit + ' جنيه)' : '') + '.';
+  }
+  $('cBtn').addEventListener('click', function () {
+    if (!cSel.value) { show({ base: 0 }, true); return; }
+    var btn = $('cBtn'); btn.disabled = true;
+    fetch(ORDERS_ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ type: 'quote', course: cSel.value, refcode: $('cRef').value.trim(), coupon: $('cCoupon').value.trim(), usecredit: $('cUse').checked, cphone: $('cPhone').value.trim(), ccode: $('cCode').value.trim().toUpperCase(), whatsapp: $('whatsapp').value.trim(), wallet: $('wallet').value.trim(), email: $('email').value.trim() }) })
+      .then(function (r) { return r.json(); })
+      .then(function (q) { btn.disabled = false; show(q, !!(q && q.ok)); })
+      .catch(function () { btn.disabled = false; show(null, false); });
+  });
+})();
 </script>
 <script src="pwa.js" defer></script>
 </body>

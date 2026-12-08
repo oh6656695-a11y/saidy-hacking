@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>حسابي | البغدادي تك</title>
+<meta name="description" content="ادخل على حسابك: كورساتك وتقدمك في كل حلقة وشهاداتك وكود الإحالة الخاص بيك.">
+<link rel="preload" href="fonts/plex-ar-arabic-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/plex-ar-arabic-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="app.css">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0B1512">
+<meta property="og:title" content="حسابي | البغدادي تك">
+<meta property="og:description" content="ادخل على حسابك: كورساتك وتقدمك في كل حلقة وشهاداتك وكود الإحالة الخاص بيك.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ar_EG">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-FD4Q44883E"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-FD4Q44883E');
+</script>
+<script data-goatcounter="https://saidy.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="index.html" aria-label="الصعيدي — الصفحة الرئيسية">
+      <b>البغدادي تك</b>
+      <span>al baghdadi tech</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="index.html#courses">الكورسات</a></li>
+      <li><a href="index.html#learn">المنهج</a></li>
+      <li><a href="index.html#how">إزاي تشتري</a></li>
+      <li><a href="index.html#about">عن المدرّب</a></li>
+      <li><a href="index.html#faq">أسئلة شائعة</a></li>
+      <li><a href="check.html">افحص هاتفك</a></li>
+      <li><a href="live.html">البث</a></li>
+      <li><a href="teachers.html">المدرّسون</a></li>
+      <li><a href="join.html">انضم كمدرّس</a></li>
+    </ul>
+    <a class="btn sm ghost" href="account.html">حسابي</a>
+    <a class="btn sm" href="pay.html">اشترِ الكورس</a>
+  </div>
+</header>
+<main id="top">
+
+<section>
+ <div class="wrap">
+  <div id="loginView" class="login-wrap">
+    <span class="eyebrow">حسابي</span>
+    <h1 style="font-size:clamp(1.7rem,4.5vw,2.4rem);margin-bottom:10px">ادخل على <em style="font-style:normal;color:var(--accent)">كورساتك</em></h1>
+    <p class="lead" style="margin-bottom:22px">من غير باسورد. رقم الواتساب اللي اشتريت بيه + كود التفعيل اللي وصلك بعد تأكيد الدفع.</p>
+    <form class="panel" id="loginForm" autocomplete="off">
+      <label class="fld">رقم الواتساب<input class="ltr" id="aPhone" inputmode="numeric" placeholder="01xxxxxxxxx" maxlength="14" required></label>
+      <label class="fld">كود التفعيل<input class="ltr" id="aCode" placeholder="SH-XXXX-XXXX" maxlength="20" required></label>
+      <button class="btn block" id="aBtn" type="submit">دخول</button>
+      <p class="msgbar" id="aMsg" hidden></p>
+      <p class="mini" style="margin-top:14px">لسه ماشتريتش؟ <a href="pay.html" style="color:var(--accent)">اطلب كورس</a>. الحساب بيتفتح تلقائي أول ما كودك يتفعّل.</p>
+    </form>
+  </div>
+
+  <div id="homeView" hidden>
+    <div class="hello">
+      <div><span class="eyebrow">حسابي</span><h1 id="hName">أهلاً</h1></div>
+      <button class="btn ghost sm" id="outBtn" type="button">خروج</button>
+    </div>
+
+    <h2 class="sec-t">كورساتي</h2>
+    <div class="grid2" id="coursesBox"></div>
+
+    <h2 class="sec-t">شهاداتي</h2>
+    <div id="certsBox"></div>
+
+    <h2 class="sec-t">برنامج الإحالة <small>اشرك صحابك وخد مكافأة</small></h2>
+    <div class="panel" id="refBox"></div>
+
+    <h2 class="sec-t">كمّل رحلتك</h2>
+    <div class="grid2">
+      <a class="tcard" href="live.html"><h3>البث المباشر والحصص الأسبوعية</h3><p>مواعيد الحصص الجاية ولينك الدخول.</p></a>
+      <a class="tcard" href="teachers.html"><h3>المدرّسون</h3><p>تعرّف على مدرّسين الموقع وكورساتهم.</p></a>
+    </div>
+  </div>
+ </div>
+</section>
+
+</main>
+<footer id="pages">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <b>البغدادي تك</b>
+        <span>al baghdadi tech</span>
+        <div>كورسات تعليمية للأمن السيبراني والبرمجة. المحتوى للأغراض التعليمية والدفاعية فقط.</div>
+      </div>
+      <div>
+        <div class="foot-title">الكورسات</div>
+        <ul class="foot-links">
+          <li><a href="index.html#courses">الكورسات المتاحة</a></li>
+          <li><a href="pay.html">الأسعار والدفع</a></li>
+          <li><a href="curriculum.html">المنهج الكامل</a></li>
+          <li><a href="certificate.html">الشهادة والامتحان</a></li>
+          <li><a href="testimonials.html">آراء الطلاب</a></li>
+          <li><a href="faq.html">أسئلة شائعة</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="foot-title">محتوى مجاني</div>
+        <ul class="foot-links">
+          <li><a href="check.html">افحص هاتفك</a></li>
+          <li><a href="is-my-phone-hacked.html">هل هاتفي مخترق؟</a></li>
+          <li><a href="protect-accounts-10-minutes.html">حماية حساباتك في 10 دقايق</a></li>
+          <li><a href="ethical-hacking-tools-2026.html">أدوات الهكر الأخلاقي 2026</a></li>
+          <li><a href="articles.html">مقالات</a></li>
+          <li><a href="teachers.html">المدرّسون</a></li>
+          <li><a href="live.html">البث المباشر</a></li>
+          <li><a href="account.html">حسابي</a></li>
+          <li><a href="join.html">انضم كمدرّس</a></li>
+          <li><a href="index.html#contact">تواصل</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 البغدادي تك · جميع الحقوق محفوظة</span>
+      <span>تقديم وتصميم: محمد هاني فؤاد عبد الغني</span>
+    </div>
+  </div>
+</footer>
+<script src="app.js"></script>
+<script>
+
+(function(){
+  var $=function(i){return document.getElementById(i)};
+  var S={phone:'',code:''};
+  var loginView=$('loginView'),homeView=$('homeView'),aMsg=$('aMsg'),aBtn=$('aBtn');
+  var COURSE_SK='saidyc2s_';
+  function fmtT(t){t=Math.floor(t||0);return Math.floor(t/60)+':'+('0'+(t%60)).slice(-2)}
+  function render(o){
+    S.phone=o.phone;
+    loginView.hidden=true;homeView.hidden=false;
+    $('hName').textContent='أهلاً '+o.name;
+    var h='';
+    if(!o.courses.length){h='<div class="empty">مفيش كورسات متفعّلة على الرقم ده لسه.</div>';}
+    o.courses.forEach(function(c,idx){
+      var pct=c.total?Math.round(c.passed/c.total*100):0;
+      var go='course.html?c='+encodeURIComponent(c.key||'hacking');
+      var label='ابدأ الكورس',sub='';
+      if(c.last){
+        var li=c.last.i;
+        if(c.last.t<=5&&c.last.d>0) li=Math.min(li+1,c.passed,Math.max(c.total-1,0));
+        go+='&l='+li;
+        label='كمّل من حيث وقفت';
+        sub=c.last.t>5?('آخر حلقة: '+(c.last.i+1)+' — عند '+fmtT(c.last.t)):('كملت الحلقة '+(c.last.i+1));
+      }
+      h+='<div class="tcard"><h3>'+BG.esc(c.name)+'</h3>'
+       +'<div class="bar"><i style="width:'+pct+'%"></i></div>'
+       +'<div class="mini">اتخطّيت امتحانات '+c.passed+' من '+c.total+' حلقات ('+pct+'٪)'+(sub?' · '+BG.esc(sub):'')+'</div>'
+       +(c.key&&c.ready?'<a class="btn sm" style="margin-top:10px" data-go="'+BG.esc(go)+'" data-key="'+BG.esc(c.key)+'" data-code="'+BG.esc(c.code)+'" href="'+BG.esc(go)+'">'+label+'</a>':'<span class="pillx" style="align-self:flex-start;margin-top:8px">المحتوى قريباً</span>')
+       +'</div>';
+    });
+    $('coursesBox').innerHTML=h;
+    var certs=[];o.courses.forEach(function(c){(c.certs||[]).forEach(function(x){certs.push({c:c,x:x})})});
+    var ch='';
+    if(!certs.length) ch='<div class="empty">لسه معاكش شهادة. اخلّص امتحانات الحلقات وبعدها الامتحان النهائي، والشهادة بتظهر هنا.</div>';
+    else{ch='<div class="grid2">';certs.forEach(function(z){
+      ch+='<div class="tcard"><h3>'+BG.esc(z.c.name)+'</h3><p>الدرجة: '+BG.esc(z.x.score)+(z.x.date?' · '+BG.esc(z.x.date):'')+'</p>'
+        +'<div class="mini">كود الشهادة: <span style="font-family:var(--mono);direction:ltr;display:inline-block">'+BG.esc(z.x.certCode)+'</span> <span class="pillx '+(z.x.status==='صالحة'?'ok':'')+'">'+BG.esc(z.x.status)+'</span></div>'
+        +'<a class="btn sm ghost" style="margin-top:8px;align-self:flex-start" data-go="course.html?c='+BG.esc(z.c.key||'hacking')+'" data-key="'+BG.esc(z.c.key||'hacking')+'" data-code="'+BG.esc(z.c.code)+'" href="course.html?c='+BG.esc(z.c.key||'hacking')+'">افتح صفحة الكورس</a></div>';});
+      ch+='</div>';}
+    $('certsBox').innerHTML=ch;
+    var link=BG.pageUrl('pay.html?ref='+encodeURIComponent(o.refCode));
+    var r=o.refs;
+    var rh='<p style="color:var(--ink-soft);font-size:.95rem">كل شخص يشتري بكودك ياخد خصم <b>'+o.buyerPct+'٪</b>، وانت بتاخد <b>'+o.rewardPct+'٪</b> من سعر شرائه <b>رصيد خصم</b> بتخصمه من شراءك الجاي، بعد ما التحويل يتأكد.</p>'
+      +'<div class="stats3"><div><b>'+r.count+'</b><span>إحالة ناجحة</span></div><div><b>'+r.pending+'</b><span>مستنية تأكيد</span></div><div><b>'+r.balance+'</b><span>رصيد الخصم (جنيه)</span></div></div>'
+      +'<div class="fld"><span>كودك</span><div class="codebox"><input readonly id="refCode" value="'+BG.esc(o.refCode)+'"><button class="btn sm" type="button" id="copyCode">انسخ الكود</button></div></div>'
+      +'<div class="fld"><span>رابطك</span><div class="codebox"><input readonly id="refLink" value="'+BG.esc(link)+'"><button class="btn sm" type="button" id="copyLink">انسخ الرابط</button><a class="btn sm ghost" target="_blank" rel="noopener" href="https://wa.me/?text='+encodeURIComponent('اتعلم الأمن السيبراني بالعربي مع البغدادي تك. اشتري من الرابط ده وخد خصم '+o.buyerPct+'٪: '+link)+'">شارك على واتساب</a></div></div>';
+    if(r.list.length){rh+='<table class="rtable"><tr><th>الاسم</th><th>الكورس</th><th>الحالة</th><th>المكافأة</th></tr>';
+      r.list.forEach(function(x){rh+='<tr><td>'+BG.esc(x.name)+'</td><td>'+BG.esc(x.course)+'</td><td><span class="pillx '+(x.status==='تم'?'ok':'')+'">'+BG.esc(x.status==='تم'?'اتأكدت':x.status)+'</span></td><td>'+x.reward+'</td></tr>'});
+      rh+='</table>';}
+    rh+='<p class="mini" style="margin-top:12px">الرصيد بيظهر بعد تأكيد تحويل صاحبك، وبتستخدمه من صفحة <a href="pay.html" style="color:var(--accent)">الدفع</a> بخانة «استخدم رصيدي». مش بيتحوّل فلوس.</p>';
+    $('refBox').innerHTML=rh;
+  }
+  document.addEventListener('click',function(e){
+    var t=e.target;
+    if(t.id==='copyCode'||t.id==='copyLink'){
+      var inp=$(t.id==='copyCode'?'refCode':'refLink');
+      inp.select();
+      try{navigator.clipboard.writeText(inp.value)}catch(x){document.execCommand('copy')}
+      var old=t.textContent;t.textContent='اتنسخ ✓';setTimeout(function(){t.textContent=old},1500);
+    }
+    var a=t.closest&&t.closest('a[data-key]');
+    if(a){try{sessionStorage.setItem(COURSE_SK+a.getAttribute('data-key'),JSON.stringify({code:a.getAttribute('data-code'),phone:S.phone}))}catch(x){}}
+  });
+  function login(phone,code,btn){
+    if(btn){btn.disabled=true;btn.textContent='بنتحقق...'}
+    BG.say(aMsg,'بنفتح حسابك...','');
+    return BG.api({type:'acct',phone:phone,code:code}).then(function(o){
+      if(btn){btn.disabled=false;btn.textContent='دخول'}
+      if(o&&o.ok){BG.setSession({phone:phone,code:code});aMsg.hidden=true;render(o);}
+      else{BG.setSession(null);BG.say(aMsg,BG.errMsg(o),'err');loginView.hidden=false;homeView.hidden=true;}
+    }).catch(function(){
+      if(btn){btn.disabled=false;btn.textContent='دخول'}
+      BG.say(aMsg,'مش قادر أوصل للسيرفر دلوقتي. جرّب تاني بعد شوية.','err');
+    });
+  }
+  $('loginForm').addEventListener('submit',function(e){
+    e.preventDefault();
+    var phone=BG.digits($('aPhone').value),code=$('aCode').value.trim().toUpperCase();
+    if(/^20/.test(phone)&&phone.length===12)phone='0'+phone.slice(2);
+    if(!/^01[0-9]{9}$/.test(phone)||!/^SH-[A-Z0-9]{4}-[A-Z0-9]{4}$/.test(code)){BG.say(aMsg,BG.ERR.bad_format,'err');return}
+    login(phone,code,aBtn);
+  });
+  $('outBtn').addEventListener('click',function(){BG.setSession(null);location.reload()});
+  var s=BG.session();if(s&&s.phone&&s.code)login(s.phone,s.code,null);
+})();
+
+</script>
+<script src="pwa.js" defer></script>
+</body>
+</html>
