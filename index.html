@@ -3,137 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>El Saidy The Hack Me | كورس الهاكينج الأخلاقي بالعربي</title>
+<title>البغدادي تك | كورس الهاكينج الأخلاقي بالعربي</title>
 <meta name="description" content="كورس عربي عملي في الهاكينج الأخلاقي والأمن السيبراني، من الصفر وبمعامل قانونية آمنة.">
-<style>
-/* ===== الألوان: غيّر القيم هنا عشان تغيّر شكل الموقع كله ===== */
-:root{
-  --bg:#05080d;
-  --bg2:#0a1118;
-  --card:#0d1620;
-  --line:#16303a;
-  --accent:#00ff9c;      /* اللون الأساسي (أخضر نيون) */
-  --accent2:#00d4ff;     /* لون ثانوي (سماوي) */
-  --text:#d8e6ee;
-  --muted:#8aa0ad;
-  --mono:"Cascadia Mono",Consolas,"SF Mono",Menlo,"Courier New",monospace;
-  --sans:"Segoe UI",Tahoma,"Noto Sans Arabic","Noto Kufi Arabic",Arial,sans-serif;
-}
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{
-  font-family:var(--sans);background:var(--bg);color:var(--text);line-height:1.9;
-  font-size:17px;overflow-x:hidden;
-  background-image:
-    linear-gradient(rgba(0,255,156,.045) 1px,transparent 1px),
-    linear-gradient(90deg,rgba(0,255,156,.045) 1px,transparent 1px);
-  background-size:44px 44px;
-}
-/* خطوط الشاشة (scanlines) */
-body::after{
-  content:"";position:fixed;inset:0;pointer-events:none;z-index:50;
-  background:repeating-linear-gradient(0deg,rgba(0,0,0,.18) 0 1px,transparent 1px 3px);
-  opacity:.35;
-}
-a{color:inherit;text-decoration:none}
-.wrap{width:min(1100px,92%);margin-inline:auto}
-section{padding:72px 0;position:relative}
-.tag{font-family:var(--mono);color:var(--accent);font-size:.85rem;direction:ltr;display:block;text-align:right;margin-bottom:6px;letter-spacing:.5px}
-h2{font-size:clamp(1.6rem,5vw,2.3rem);line-height:1.4;margin-bottom:12px}
-h2 span{color:var(--accent)}
-.lead{color:var(--muted);max-width:640px;margin-bottom:36px}
-
-/* ===== شريط التنقل ===== */
-header{position:sticky;top:0;z-index:40;background:rgba(5,8,13,.88);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-.nav{display:flex;align-items:center;justify-content:space-between;height:60px}
-.logo{font-family:var(--mono);font-weight:700;color:var(--accent);direction:ltr;font-size:1rem}
-.logo i{font-style:normal;color:var(--accent2)}
-nav ul{display:none;list-style:none;gap:24px;font-size:.95rem;color:var(--muted)}
-nav a:hover{color:var(--accent)}
-.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 26px;border:1px solid var(--accent);color:var(--accent);
-  border-radius:6px;font-weight:700;font-family:var(--sans);cursor:pointer;background:transparent;transition:.25s;font-size:1rem}
-.btn:hover{background:var(--accent);color:#03130c;box-shadow:0 0 24px rgba(0,255,156,.45)}
-.btn.solid{background:var(--accent);color:#03130c;box-shadow:0 0 20px rgba(0,255,156,.3)}
-.btn.solid:hover{box-shadow:0 0 34px rgba(0,255,156,.6)}
-.btn.sm{padding:7px 16px;font-size:.9rem}
-@media(min-width:800px){nav ul{display:flex}}
-
-/* ===== الواجهة الرئيسية ===== */
-.hero{padding:56px 0 72px;overflow:hidden}
-.hero::before{content:"";position:absolute;inset:-20% -10% auto auto;width:480px;height:480px;border-radius:50%;
-  background:radial-gradient(circle,rgba(0,212,255,.16),transparent 65%);pointer-events:none}
-.hero-grid{display:grid;gap:36px;align-items:center}
-.badge{display:inline-block;font-family:var(--mono);font-size:.8rem;color:var(--accent2);border:1px solid rgba(0,212,255,.4);
-  padding:3px 12px;border-radius:99px;margin-bottom:18px;direction:ltr}
-h1{font-size:clamp(2rem,8vw,3.4rem);line-height:1.35;margin-bottom:14px}
-h1 .en{font-family:var(--mono);direction:ltr;display:block;color:var(--accent);text-shadow:0 0 22px rgba(0,255,156,.45);font-size:.82em}
-.hero p.sub{color:var(--muted);font-size:1.1rem;margin-bottom:28px;max-width:520px}
-.cta-row{display:flex;flex-wrap:wrap;gap:12px}
-.term{direction:ltr;text-align:left;background:#060b10;border:1px solid var(--line);border-radius:10px;
-  box-shadow:0 0 40px rgba(0,255,156,.08);font-family:var(--mono);font-size:.88rem;overflow:hidden}
-.term-bar{display:flex;gap:7px;align-items:center;padding:10px 14px;background:#0b141c;border-bottom:1px solid var(--line);color:var(--muted);font-size:.78rem}
-.term-bar b{width:11px;height:11px;border-radius:50%;display:inline-block}
-.term-bar b:nth-child(1){background:#ff5f57}.term-bar b:nth-child(2){background:#febc2e}.term-bar b:nth-child(3){background:#28c840}
-.term-bar span{margin-left:auto}
-.term-body{padding:16px 16px 20px;min-height:250px;white-space:pre-wrap;word-break:break-word;color:#b6f5d8}
-.term-body .p{color:var(--accent)}.term-body .c{color:var(--accent2)}.term-body .d{color:var(--muted)}
-.cursor{display:inline-block;width:9px;height:1em;background:var(--accent);vertical-align:text-bottom;animation:blink 1s steps(1) infinite}
-@keyframes blink{50%{opacity:0}}
-@media(min-width:900px){.hero-grid{grid-template-columns:1.05fr 1fr}.hero{padding:90px 0 100px}}
-
-/* ===== بطاقات ===== */
-.cards{display:grid;gap:16px;grid-template-columns:1fr}
-.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:24px;transition:.25s;position:relative}
-.card:hover{border-color:var(--accent);transform:translateY(-3px);box-shadow:0 8px 30px rgba(0,255,156,.08)}
-.card .ic{font-family:var(--mono);color:var(--accent);font-size:1.25rem;direction:ltr;display:block;text-align:right;margin-bottom:10px}
-.card h3{font-size:1.15rem;margin-bottom:6px}
-.card p{color:var(--muted);font-size:.96rem;line-height:1.8}
-@media(min-width:620px){.cards{grid-template-columns:repeat(2,1fr)}}
-@media(min-width:960px){.cards{grid-template-columns:repeat(4,1fr)}}
-.cards.three{grid-template-columns:1fr}
-@media(min-width:760px){.cards.three{grid-template-columns:repeat(3,1fr)}}
-
-.ph{margin-top:10px;font-family:var(--mono);font-size:.78rem!important;color:var(--accent2)!important}
-.alt{background:linear-gradient(180deg,transparent,rgba(10,17,24,.9),transparent);border-block:1px solid rgba(22,48,58,.5)}
-.checks{list-style:none;display:grid;gap:12px}
-.checks li{padding:14px 18px 14px 14px;padding-inline-start:46px;position:relative;background:var(--card);border:1px solid var(--line);border-radius:8px}
-.checks li::before{content:"✓";position:absolute;inset-inline-start:14px;top:14px;color:var(--accent);font-weight:700;font-family:var(--mono)}
-.notfor{margin-top:20px;border:1px dashed #5a2430;background:rgba(255,60,90,.05);border-radius:8px;padding:16px 20px;color:#f3b4c0;font-size:.97rem}
-
-/* ===== المنهج ===== */
-.modules{list-style:none;counter-reset:m;display:grid;gap:12px}
-.modules li{counter-increment:m;display:flex;gap:16px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px 20px}
-.modules li::before{content:counter(m,decimal-leading-zero);font-family:var(--mono);color:var(--accent);font-size:1.5rem;font-weight:700;line-height:1.3;min-width:2.2ch;direction:ltr}
-.modules h3{font-size:1.1rem;margin-bottom:2px}
-.modules p{color:var(--muted);font-size:.95rem;line-height:1.75}
-
-/* ===== المدرّس ===== */
-.about{display:grid;gap:28px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:28px}
-.photo{width:170px;height:170px;border-radius:50%;margin-inline:auto;border:2px dashed var(--accent);display:grid;place-items:center;
-  color:var(--accent);font-family:var(--mono);font-size:.8rem;text-align:center;direction:ltr;
-  background:radial-gradient(circle,rgba(0,255,156,.1),transparent 70%);overflow:hidden}
-.photo img{width:100%;height:100%;object-fit:cover}
-.about h3{font-size:1.5rem;margin-bottom:4px}
-.about .role{font-family:var(--mono);color:var(--accent2);font-size:.85rem;direction:ltr;text-align:right;margin-bottom:12px}
-.about p{color:var(--muted)}
-@media(min-width:760px){.about{grid-template-columns:200px 1fr;padding:36px}.photo{width:190px;height:190px}}
-
-/* ===== الدعوة للتواصل ===== */
-.cta{text-align:center;border:1px solid var(--accent);border-radius:16px;padding:48px 22px;
-  background:radial-gradient(ellipse at top,rgba(0,255,156,.12),transparent 70%),var(--card);box-shadow:0 0 50px rgba(0,255,156,.1)}
-.cta h2{margin-bottom:10px}
-.cta p{color:var(--muted);max-width:520px;margin:0 auto 26px}
-.num{display:block;margin-top:14px;font-family:var(--mono);color:var(--accent2);direction:ltr;font-size:1.05rem}
-
-footer{border-top:1px solid var(--line);padding:30px 0 40px;text-align:center;color:var(--muted);font-size:.9rem}
-footer .mono{font-family:var(--mono);direction:ltr;color:var(--accent);display:block;margin-bottom:6px}
-footer small{display:block;margin-top:8px;font-size:.8rem}
-
-/* ظهور تدريجي */
-.rv{opacity:0;transform:translateY(16px);transition:.6s}
-.rv.on{opacity:1;transform:none}
-@media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}.cursor{animation:none}}
-</style>
+<link rel="preload" href="fonts/plex-ar-arabic-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/plex-ar-arabic-700.woff2" as="font" type="font/woff2" crossorigin>
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-FD4Q44883E"></script>
 <script>
@@ -144,60 +17,57 @@ gtag('config', 'G-FD4Q44883E');
 </script>
 
 <!-- مشاركة السوشيال + الأيقونات + PWA -->
-<meta property="og:title" content="El Saidy The Hack Me | كورس الهاكينج الأخلاقي بالعربي">
+<meta property="og:title" content="البغدادي تك | كورس الهاكينج الأخلاقي بالعربي">
 <meta property="og:description" content="كورس عربي عملي في الهاكينج الأخلاقي والأمن السيبراني، من الصفر وبمعامل قانونية آمنة.">
 <meta property="og:image" content="https://oh6656695-a11y.github.io/saidy-hacking/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:url" content="https://oh6656695-a11y.github.io/saidy-hacking/">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="El Saidy The Hack Me">
+<meta property="og:site_name" content="البغدادي تك">
 <meta property="og:locale" content="ar_EG">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="El Saidy The Hack Me | كورس الهاكينج الأخلاقي بالعربي">
+<meta name="twitter:title" content="البغدادي تك | كورس الهاكينج الأخلاقي بالعربي">
 <meta name="twitter:description" content="كورس عربي عملي في الهاكينج الأخلاقي والأمن السيبراني، من الصفر وبمعامل قانونية آمنة.">
 <meta name="twitter:image" content="https://oh6656695-a11y.github.io/saidy-hacking/og.jpg">
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="manifest.json">
-<meta name="theme-color" content="#05080d">
+<meta name="theme-color" content="#0B1512">
 <!-- GoatCounter analytics (privacy-friendly, no cookies) -->
 <script data-goatcounter="https://saidy.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<link rel="stylesheet" href="site.css">
 </head>
 <body>
 
-<!-- ============ شريط التنقل ============ -->
+<!-- ============ الهيدر ============ -->
 <header>
   <div class="wrap nav">
-    <a class="logo" href="#top">&gt;_ El<i>Saidy</i>.TheHackMe</a>
-    <nav>
-      <ul>
-        <li><a href="#learn">هتتعلم إيه</a></li>
-        <li><a href="#tools">الأدوات</a></li>
-        <li><a href="#for">الكورس لمين</a></li>
-        <li><a href="#modules">المنهج</a></li>
-        <li><a href="#courses">الكورسات</a></li>
-        <li><a href="check.html">افحص هاتفك</a></li>
-        <li><a href="#about">المدرّس</a></li>
-        <li><a href="testimonials.html">آراء الطلاب</a></li>
-        <li><a href="pay.html">الدفع</a></li>
-      </ul>
-    </nav>
-    <a class="btn sm" href="#contact">تواصل</a>
+    <a class="brand" href="#top" aria-label="الصعيدي — الصفحة الرئيسية">
+      <b>البغدادي تك</b>
+      <span>al baghdadi tech</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#courses">الكورسات</a></li>
+      <li><a href="#learn">المنهج</a></li>
+      <li><a href="#how">إزاي تشتري</a></li>
+      <li><a href="#about">عن المدرّب</a></li>
+      <li><a href="#faq">أسئلة شائعة</a></li>
+      <li><a href="check.html">افحص هاتفك</a></li>
+      <li><a href="join.html">انضم كمدرّس</a></li>
+    </ul>
+    <a class="btn sm" href="pay.html">اشترِ الكورس</a>
   </div>
 </header>
-<div class="promo" id="promo">
+
+<div class="promo">
   <div class="wrap">
-    <strong>خصم 20% لأول 10 مشتركين</strong>
-    <span>كود الخصم: <b class="code">SAIDY10</b> — ابعته في رسالة واتساب وقت الحجز.</span>
-    <a class="btn sm" href="https://wa.me/201153413619?text=%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%AD%D8%AC%D8%B2%20%D8%A8%D9%83%D9%88%D8%AF%20SAIDY10">احجز بالكود</a>
-<span id="cd" class="cd"></span>
-<style>
-.cd{font-family:var(--mono);color:var(--accent);font-size:.85rem;background:rgba(0,255,156,.1);
-  border:1px solid rgba(0,255,156,.35);border-radius:6px;padding:2px 8px;white-space:nowrap}
-.cd[hidden]{display:none}
-</style>
+    <span><b>خصم 20%</b> لأول 10 مشتركين — الكود <b class="code">SAIDY10</b></span>
+    <a class="btn sm ghost" href="https://wa.me/201153413619?text=%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%AD%D8%AC%D8%B2%20%D8%A8%D9%83%D9%88%D8%AF%20SAIDY10">احجز بالكود</a>
+    <span id="cd" class="cd"></span>
+  </div>
+</div>
 <script>
 (function () {
   var el = document.getElementById('cd');
@@ -211,42 +81,122 @@ gtag('config', 'G-FD4Q44883E');
     var m = Math.floor(d % 3600000 / 60000);
     el.textContent = 'باقي ' + days + ' يوم و ' + h + ' ساعة و ' + m + ' دقيقة';
   }
-  tick(); setInterval(tick, 30000);
+  tick(); setInterval(tick, 60000);
 })();
 </script>
 
-  </div>
-</div>
-<style>
-.promo{background:linear-gradient(90deg,rgba(0,255,140,.12),rgba(0,255,140,.03));border-bottom:1px solid var(--line)}
-.promo .wrap{display:flex;gap:14px;align-items:center;justify-content:center;flex-wrap:wrap;padding:10px 16px;font-size:.92rem;color:var(--muted)}
-.promo strong{color:var(--text)}
-.promo .code{font-family:var(--mono);color:var(--accent);direction:ltr;background:rgba(0,255,140,.1);padding:2px 8px;border-radius:6px}
-@media(max-width:640px){.promo .wrap{font-size:.85rem;gap:8px}}
-</style>
-
-
 <main id="top">
 
-<!-- ============ الواجهة الرئيسية ============ -->
+<!-- ============ الهيرو ============ -->
 <section class="hero">
   <div class="wrap hero-grid">
     <div>
-      <span class="badge">// ethical hacking · بالعربي</span>
-      <!-- غيّر اسم الكورس أو الوعد من هنا -->
-      <h1>كورس الهاكينج الأخلاقي
-        <span class="en">El Saidy The Hack Me</span>
-      </h1>
-      <p class="sub">ابدأ من الصفر وتعلّم إزاي المخترقين بيفكروا، عشان تحمي الأنظمة وتبني مهارة حقيقية في الأمن السيبراني، كله على معامل قانونية وآمنة.</p>
+      <span class="eyebrow">كورسات أمن سيبراني بالعربي</span>
+      <h1>اتعلّم الأمن السيبراني من الصفر، <em>بالتطبيق</em> مش بالحفظ.</h1>
+      <p class="sub">كورسات عملية في الهاكينج الأخلاقي واللينكس والشبكات وأمان الويب. شرح عربي مبسّط، تدريب على معامل قانونية، وامتحان وشهادة في آخر كل كورس.</p>
       <div class="cta-row">
-        <a class="btn solid" href="#contact">ابدأ الرحلة</a>
-        <a class="btn" href="#modules">شوف المنهج</a>
+        <a class="btn" href="pay.html#order">اشترِ الكورس — 449 جنيه</a>
+        <a class="btn ghost" href="#learn">شوف المنهج</a>
       </div>
+      <ul class="trust">
+        <li>6 حلقات فيديو + ملف PDF لكل حلقة</li>
+        <li>امتحان نهائي وشهادة بكود تحقق</li>
+        <li>متابعة على واتساب بعد الشراء</li>
+      </ul>
     </div>
-    <!-- الشاشة السوداء: النص بيتكتب من مصفوفة lines في الجافاسكريبت تحت -->
-    <div class="term" aria-hidden="true">
-      <div class="term-bar"><b></b><b></b><b></b><span>kali@lab:~</span></div>
-      <div class="term-body" id="term"></div>
+    <div class="offer rv">
+      <span class="badge-top">الكورس الأساسي</span>
+      <div class="top">
+        <span class="kicker">ethical hacking · level 1</span>
+      </div>
+      <h3>كورس الهاكينج الأخلاقي الأساسي</h3>
+      <div class="price"><b>449</b><span>جنيه مصري · دفعة واحدة</span></div>
+      <ul>
+        <li>8 وحدات، حوالي 20 إلى 24 ساعة محتوى</li>
+        <li>6 حلقات فيديو + ملف PDF لكل حلقة</li>
+        <li>امتحان بعد كل حلقة وامتحان نهائي</li>
+        <li>شهادة اجتياز باسمك وكود تحقق</li>
+      </ul>
+      <a class="btn block" href="pay.html#order">اشترِ دلوقتي</a>
+      <p class="note">الدفع بتحويل محفظة إلكترونية، والتفعيل بعد التأكد من التحويل.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ أرقام ============ -->
+<div class="stats">
+  <div class="wrap">
+    <div class="stat"><b>8</b><span>وحدات في الكورس</span></div>
+    <div class="stat"><b>6</b><span>حلقات + PDF لكل حلقة</span></div>
+    <div class="stat"><b dir="ltr">20–24</b><span>ساعة محتوى تقديري</span></div>
+    <div class="stat"><b>4</b><span>كورسات متاحة للشراء</span></div>
+  </div>
+</div>
+
+<!-- ============ الكورسات ============ -->
+<section id="courses">
+  <div class="wrap">
+    <span class="eyebrow">الكورسات</span>
+    <h2>كورسات متاحة للشراء دلوقتي</h2>
+    <p class="lead">كل كورس بيتدفع لوحده، وبيفتح بالكود بعد تأكيد التحويل. الكورسات اللي محتواها لسه بيتجهّز مكتوب عليها «قريباً» في <a href="pay.html" style="color:var(--accent);text-decoration:underline">صفحة الأسعار</a>.</p>
+    <div class="cards two">
+<!-- COURSES-START -->
+      <div id="courseList" style="display:contents">
+        <article class="course">
+          <span class="num">01</span>
+          <h3>كورس الهاكينج الأخلاقي الأساسي</h3>
+          <p>من الصفر: لينكس، شبكات، ويب، كلمات المرور، ومعامل CTF قانونية.</p>
+          <div class="meta"><span class="chip price">449 جنيه</span><span class="chip">8 وحدات · 20 إلى 24 ساعة</span><span class="chip">6 حلقات + PDF</span></div>
+          <div class="actions"><a class="btn sm" href="pay.html#order">اشترِ الكورس</a><a class="btn sm ghost" href="curriculum.html">المنهج</a></div>
+        </article>
+        <article class="course">
+          <span class="num">02</span>
+          <h3>لينكس وسطر الأوامر</h3>
+          <p>أساسيات لينكس والطرفية: التنقل بين الملفات، الصلاحيات، الأوامر اليومية، وسكربتات بسيطة.</p>
+          <div class="meta"><span class="chip price">229 جنيه</span><span class="chip">4 أسابيع محتوى</span><span class="chip">للمبتدئين</span></div>
+          <div class="actions"><a class="btn sm" href="pay.html#order">اشترِ الكورس</a><a class="btn sm ghost" href="https://saidy-linux.surge.sh/course.html">التفاصيل</a></div>
+        </article>
+        <article class="course">
+          <span class="num">03</span>
+          <h3>أساسيات الشبكات للأمن السيبراني</h3>
+          <p>الـIP والـDNS والمنافذ والبروتوكولات، وتحليل حركة الشبكة بـWireshark على معمل خاص بيك.</p>
+          <div class="meta"><span class="chip price">229 جنيه</span><span class="chip">4 أسابيع محتوى</span><span class="chip">للمبتدئين</span></div>
+          <div class="actions"><a class="btn sm" href="pay.html#order">اشترِ الكورس</a><a class="btn sm ghost" href="https://saidy-net.surge.sh/course.html">التفاصيل</a></div>
+        </article>
+        <article class="course">
+          <span class="num">04</span>
+          <h3>أمان تطبيقات الويب</h3>
+          <p>ثغرات XSS وSQL Injection، المصادقة والجلسات، الملفات والمسارات، ومنهجية الفحص والتقرير النهائي.</p>
+          <div class="meta"><span class="chip price">799 جنيه</span><span class="chip">6 حلقات · ساعتين ونص</span><span class="chip">للمبتدئين</span></div>
+          <div class="actions"><a class="btn sm" href="pay.html#order">اشترِ الكورس</a><a class="btn sm ghost" href="https://saidy-web.surge.sh/course.html">التفاصيل</a></div>
+        </article>
+      </div>
+<!-- COURSES-END -->
+    </div>
+    <div class="freebar">
+      <div><b>مجانًا:</b> «هل هاتفي مخترق؟» — 10 أسئلة سريعة تقيس بيها علامات الاختراق على موبايلك، مع خطوات عملية على حسب نتيجتك.</div>
+      <a class="btn ghost sm" href="check.html">ابدأ الفحص</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ إزاي تشتري ============ -->
+<section id="how" class="alt">
+  <div class="wrap">
+    <span class="eyebrow">الشراء</span>
+    <h2>إزاي تشتري الكورس؟</h2>
+    <p class="lead">الدفع بتحويل على محفظة إلكترونية. بعد ما نتأكد إن المبلغ وصل، بنبعتلك الفيديوهات وبيفتح الكورس بكود خاص بيك.</p>
+    <ol class="steps">
+      <li class="rv"><h3>اختار الكورس</h3><p>شوف السعر في الكروت فوق أو في صفحة الأسعار، وحدد الكورس اللي عايزه.</p></li>
+      <li class="rv"><h3>حوّل المبلغ</h3><p>من أي تطبيق محفظة إلكترونية على رقم المحفظة اللي تحت، واكتب اسم الكورس في الملاحظة لو متاحة.</p></li>
+      <li class="rv"><h3>ابعت الطلب</h3><p>املأ فورم الطلب في صفحة الدفع باسمك وإيميلك ورقم الواتساب ورقم عملية التحويل.</p></li>
+      <li class="rv"><h3>استلم وافتح</h3><p>بعد التأكيد: الفيديوهات بتوصلك على واتساب، والكورس بيفتح بكود التفعيل.</p></li>
+    </ol>
+    <div class="wallet">
+      <div><span>المحفظة</span><b>e&amp; Cash (اتصالات كاش)</b></div>
+      <div><span>رقم المحفظة</span><b class="num">01153413619</b></div>
+      <div><span>الاسم</span><b>محمد هاني</b></div>
+      <a class="btn" href="pay.html#order">روح لصفحة الدفع</a>
     </div>
   </div>
 </section>
@@ -254,128 +204,88 @@ gtag('config', 'G-FD4Q44883E');
 <!-- ============ هتتعلم إيه ============ -->
 <section id="learn">
   <div class="wrap">
-    <span class="tag">/learn</span>
-    <h2>هتتعلم <span>إيه</span> في الكورس؟</h2>
-    <p class="lead">مهارات عملية بتتدرّب عليها بنفسك، كلها في بيئات تجارب مخصصة للتعلّم.</p>
-    <div class="cards">
-      <!-- لإضافة بطاقة: انسخ عنصر article كامل وغيّر النص -->
-      <article class="card rv"><span class="ic">01 &gt;_</span><h3>أساسيات الأمن السيبراني</h3><p>يعني إيه هاكينج أخلاقي، والفرق بينه وبين الاختراق غير القانوني، وأخلاقيات المهنة.</p></article>
-      <article class="card rv"><span class="ic">02 $</span><h3>لينكس وسطر الأوامر</h3><p>تثبيت لينكس على جهاز افتراضي، والتعامل مع الأوامر اللي أي متخصص أمن لازم يعرفها.</p></article>
-      <article class="card rv"><span class="ic">03 ⇄</span><h3>أساسيات الشبكات</h3><p>IP وDNS والمنافذ والبروتوكولات، وإزاي البيانات بتتنقل بين الأجهزة.</p></article>
-      <article class="card rv"><span class="ic">04 &lt;/&gt;</span><h3>أمان تطبيقات الويب</h3><p>إزاي المواقع بتشتغل، وأشهر الثغرات وطرق الوقاية منها في معمل تجريبي.</p></article>
-      <article class="card rv"><span class="ic">05 #</span><h3>كلمات المرور والتشفير</h3><p>الهاش والتشفير، وليه كلمات المرور الضعيفة خطر، وإزاي تحمي حساباتك.</p></article>
-      <article class="card rv"><span class="ic">06 ⌕</span><h3>جمع المعلومات والفحص</h3><p>أدوات فحص الأنظمة على أجهزة المعمل بتاعتك بس، وإزاي تقرأ النتايج.</p></article>
-      <article class="card rv"><span class="ic">07 🏁</span><h3>تحديات CTF والمعامل</h3><p>تطبيق عملي على منصات تعليمية قانونية زي TryHackMe وHack The Box.</p></article>
-      <article class="card rv"><span class="ic">08 🛡</span><h3>الدفاع والتوعية</h3><p>التصيّد، الهندسة الاجتماعية، وإزاي تحمي نفسك وأهلك وشغلك من الاختراق.</p></article>
-    </div>
-  </div>
-</section>
-
-<!-- ============ أدوات الهاكر الأخلاقي ============ -->
-<section id="tools">
-  <div class="wrap">
-    <span class="tag">/tools</span>
-    <h2>أدوات <span>الهاكر الأخلاقي</span></h2>
-    <p class="lead">أدوات معروفة ومشروعة بيستخدمها محترفو اختبار الاختراق. هنا وصف تعليمي لكل أداة ومرحلتها في الاختبار.</p>
-    <div class="cards three">
-      <!-- لإضافة أداة: انسخ article وغيّر الاسم والوصف والمرحلة -->
-      <article class="card rv"><span class="ic">Nmap</span><h3>فحص الشبكات</h3><p>بتكتشف الأجهزة والمنافذ المفتوحة والخدمات الشغالة على شبكة.</p><p class="ph">المرحلة: جمع المعلومات والفحص</p></article>
-      <article class="card rv"><span class="ic">Wireshark</span><h3>تحليل حركة الشبكة</h3><p>بتلتقط الحزم وتعرضها عشان تفهم البروتوكولات وتكتشف مشاكل الأمان.</p><p class="ph">المرحلة: التحليل والفحص</p></article>
-      <article class="card rv"><span class="ic">Burp Suite</span><h3>اختبار تطبيقات الويب</h3><p>وسيط بين المتصفح والموقع بيسمحلك تراجع الطلبات وتفحص ثغرات تطبيقك.</p><p class="ph">المرحلة: تقييم الثغرات</p></article>
-      <article class="card rv"><span class="ic">Metasploit</span><h3>إطار اختبار الاختراق</h3><p>إطار بيستخدمه المختبرون لإثبات وجود ثغرة في معمل أو نظام مصرّح بيه.</p><p class="ph">المرحلة: الاستغلال المصرّح بيه (إثبات الثغرة)</p></article>
-      <article class="card rv"><span class="ic">OWASP ZAP</span><h3>فاحص ثغرات الويب</h3><p>أداة مفتوحة المصدر بتفحص تطبيقات الويب تلقائياً وتطلع تقرير بالمشاكل.</p><p class="ph">المرحلة: تقييم الثغرات</p></article>
-      <article class="card rv"><span class="ic">Nessus / OpenVAS</span><h3>فحص الثغرات</h3><p>بتفحص الأنظمة وتقارنها بقواعد ثغرات معروفة وتطلع قائمة بالأولويات.</p><p class="ph">المرحلة: تقييم الثغرات</p></article>
-      <article class="card rv"><span class="ic">Hashcat</span><h3>اختبار قوة كلمات المرور</h3><p>بتقيس مدى صمود الهاشات في معملك، عشان تثبت إن كلمات المرور الضعيفة خطر.</p><p class="ph">المرحلة: تقييم الأمان (على بيانات مصرّح بيها)</p></article>
-    </div>
-    <p class="notfor"><b>قاعدة ذهبية:</b> استخدم هذه الأدوات فقط على أنظمة تملكها أو معاك إذن كتابي صريح باختبارها. استخدامها على أنظمة الغير بدون إذن جريمة يعاقب عليها القانون.</p>
-  </div>
-</section>
-
-<!-- ============ الكورس لمين ============ -->
-<section id="for" class="alt">
-  <div class="wrap">
-    <span class="tag">/audience</span>
-    <h2>الكورس <span>لمين</span>؟</h2>
-    <p class="lead">مش محتاج خبرة سابقة. المهم عندك فضول وصبر وتطبّق بإيدك.</p>
-    <ul class="checks">
-      <li>طالب أو خريج عايز يدخل مجال الأمن السيبراني من الصفر.</li>
-      <li>مبرمج أو مهتم بالتقنية وعايز يفهم أمان البرامج والمواقع.</li>
-      <li>أي حد عايز يحمي حساباته وبياناته ويفهم الأخطار الحقيقية على النت.</li>
-      <li>مهتم بالتحدّيات التقنية ومنصات التدريب القانونية (CTF).</li>
-    </ul>
-    <!-- تنبيه مهم: خلّيه ظاهر عشان المصداقية -->
-    <p class="notfor"><b>تنبيه:</b> الكورس تعليمي وللدفاع فقط. مفيش فيه اختراق حسابات أو أجهزة حد، ولا أي حاجة غير قانونية. التطبيق بيكون على معاملك الخاص أو منصات مخصصة للتدريب فقط.</p>
-  </div>
-</section>
-
-<!-- ============ المنهج ============ -->
-<section id="modules">
-  <div class="wrap">
-    <span class="tag">/curriculum</span>
-    <h2><span>منهج</span> الكورس</h2>
-    <p class="lead">خطة تدريجية، كل وحدة بتبني على اللي قبلها. عدّل العناوين والترتيب زي ما تحب.</p>
-    <ol class="modules">
-      <li class="rv"><div><h3>إيه هو الهاكينج الأخلاقي وخطة الـ90 يوم</h3><p>المجال، القانون والأخلاقيات، وخريطة التعلم من أول يوم.</p></div></li>
-      <li class="rv"><div><h3>تجهيز المعمل: لينكس وVirtualBox وأول الأوامر</h3><p>بناء بيئة تدريب آمنة على جهازك.</p></div></li>
-      <li class="rv"><div><h3>أساسيات الشبكات</h3><p>الـIP والـDNS والمنافذ وطريقة عمل الإنترنت.</p></div></li>
-      <li class="rv"><div><h3>أساسيات الويب</h3><p>HTTP والمتصفح والسيرفر، وإزاي الموقع بيشتغل من جوه.</p></div></li>
-      <li class="rv"><div><h3>كلمات المرور والهاش والتشفير</h3><p>إزاي بتتخزن كلمات المرور، وإزاي تختار حماية قوية.</p></div></li>
-      <li class="rv"><div><h3>بايثون للأمن السيبراني</h3><p>سكربتات بسيطة تساعدك في الأتمتة والتحليل.</p></div></li>
-      <li class="rv"><div><h3>معامل وتحديات CTF</h3><p>تطبيق عملي خطوة بخطوة على منصات تدريب قانونية.</p></div></li>
-      <li class="rv"><div><h3>الدفاع والتوعية ومشروع التخرج</h3><p>حماية الأنظمة، وتقرير أمني بسيط تختم بيه الكورس.</p></div></li>
+    <span class="eyebrow">المنهج</span>
+    <h2>هتتعلم إيه في الكورس؟</h2>
+    <p class="lead">8 وحدات متدرجة، كل وحدة بتبني على اللي قبلها. كل التطبيق على معمل بتاعك أو على منصات تدريب قانونية.</p>
+    <ol class="learn">
+      <li class="rv"><span class="n">01</span><div><h3>أساسيات الأمن السيبراني</h3><p>يعني إيه هاكينج أخلاقي، والفرق بينه وبين الاختراق غير القانوني، وأخلاقيات المهنة.</p></div></li>
+      <li class="rv"><span class="n">02</span><div><h3>لينكس وسطر الأوامر</h3><p>تثبيت لينكس على جهاز افتراضي، والتعامل مع الأوامر اللي أي متخصص أمن لازم يعرفها.</p></div></li>
+      <li class="rv"><span class="n">03</span><div><h3>أساسيات الشبكات</h3><p>IP وDNS والمنافذ والبروتوكولات، وإزاي البيانات بتتنقل بين الأجهزة.</p></div></li>
+      <li class="rv"><span class="n">04</span><div><h3>أمان تطبيقات الويب</h3><p>إزاي المواقع بتشتغل، وأشهر الثغرات وطرق الوقاية منها في معمل تجريبي.</p></div></li>
+      <li class="rv"><span class="n">05</span><div><h3>كلمات المرور والتشفير</h3><p>الهاش والتشفير، وليه كلمات المرور الضعيفة خطر، وإزاي تحمي حساباتك.</p></div></li>
+      <li class="rv"><span class="n">06</span><div><h3>جمع المعلومات والفحص</h3><p>أدوات فحص الأنظمة على أجهزة المعمل بتاعتك بس، وإزاي تقرأ النتايج.</p></div></li>
+      <li class="rv"><span class="n">07</span><div><h3>تحديات CTF والمعامل</h3><p>تطبيق عملي على منصات تعليمية قانونية زي TryHackMe وHack The Box.</p></div></li>
+      <li class="rv"><span class="n">08</span><div><h3>الدفاع والتوعية</h3><p>التصيّد، الهندسة الاجتماعية، وإزاي تحمي نفسك وأهلك وشغلك من الاختراق.</p></div></li>
     </ol>
+    <div id="for" class="wallet" style="border-left-color:var(--line-2);margin-top:26px;display:block">
+      <p class="small" style="margin-bottom:10px"><b style="color:var(--ink)">الكورس لمين؟</b> مش محتاج خبرة سابقة — المهم فضول وصبر وتطبيق بإيدك.</p>
+      <ul class="trust" style="gap:8px 20px">
+        <li>طالب أو خريج داخل مجال الأمن السيبراني</li>
+        <li>مبرمج عايز يفهم أمان المواقع</li>
+        <li>أي حد عايز يحمي حساباته وبياناته</li>
+        <li>مهتم بتحديات CTF والتدريب القانوني</li>
+      </ul>
+    </div>
+    <div class="cta-row" style="margin-top:26px;margin-bottom:0">
+      <a class="btn ghost" href="curriculum.html">المنهج بالتفصيل</a>
+      <a class="btn" href="pay.html#order">اشترِ الكورس</a>
+    </div>
   </div>
 </section>
 
-<!-- ============ الكورسات ============ -->
-<section id="courses">
+<!-- ============ الأدوات ============ -->
+<section id="tools" class="alt">
   <div class="wrap">
-    <span class="tag">/courses</span>
-    <h2><span>الكورسات</span> المتاحة</h2>
-    <p class="lead">كورسات تعليمية قانونية في الأمن السيبراني والـIT. كلمني على واتساب للتفاصيل والمواعيد.</p>
-    <div class="cards three">
-<!-- COURSES-START -->
-      <div id="courseList" style="display:contents">
-        <article class="card rv"><span class="ic">01 &gt;_</span><h3>كورس الهاكينج الأخلاقي الأساسي</h3><p>من الصفر: لينكس، شبكات، ويب، كلمات المرور، ومعامل CTF قانونية.</p><p class="ph">السعر: 449 جنيه · المدة: 8 أسابيع · مناسب لـ: المبتدئين وطلبة الكليات</p></article>
+    <span class="eyebrow">الأدوات</span>
+    <h2>أدوات الهاكر الأخلاقي</h2>
+    <p class="lead">أدوات معروفة ومشروعة بيستخدمها محترفو اختبار الاختراق. هنا وصف تعليمي لكل أداة ومرحلتها في الاختبار.</p>
+    <div class="tools">
+      <article class="tool rv"><span class="name">Nmap</span><h3>فحص الشبكات</h3><p>بتكتشف الأجهزة والمنافذ المفتوحة والخدمات الشغالة على شبكة.</p><span class="stage">المرحلة: جمع المعلومات والفحص</span></article>
+      <article class="tool rv"><span class="name">Wireshark</span><h3>تحليل حركة الشبكة</h3><p>بتلتقط الحزم وتعرضها عشان تفهم البروتوكولات وتكتشف مشاكل الأمان.</p><span class="stage">المرحلة: التحليل والفحص</span></article>
+      <article class="tool rv"><span class="name">Burp Suite</span><h3>اختبار تطبيقات الويب</h3><p>وسيط بين المتصفح والموقع بيسمحلك تراجع الطلبات وتفحص ثغرات تطبيقك.</p><span class="stage">المرحلة: تقييم الثغرات</span></article>
+      <article class="tool rv"><span class="name">Metasploit</span><h3>إطار اختبار الاختراق</h3><p>إطار بيستخدمه المختبرون لإثبات وجود ثغرة في معمل أو نظام مصرّح بيه.</p><span class="stage">المرحلة: الاستغلال المصرّح بيه</span></article>
+      <article class="tool rv"><span class="name">OWASP ZAP</span><h3>فاحص ثغرات الويب</h3><p>أداة مفتوحة المصدر بتفحص تطبيقات الويب تلقائياً وتطلع تقرير بالمشاكل.</p><span class="stage">المرحلة: تقييم الثغرات</span></article>
+      <article class="tool rv"><span class="name">Nessus / OpenVAS</span><h3>فحص الثغرات</h3><p>بتفحص الأنظمة وتقارنها بقواعد ثغرات معروفة وتطلع قائمة بالأولويات.</p><span class="stage">المرحلة: تقييم الثغرات</span></article>
+      <article class="tool rv"><span class="name">Hashcat</span><h3>اختبار قوة كلمات المرور</h3><p>بتقيس مدى صمود الهاشات في معملك، عشان تثبت إن كلمات المرور الضعيفة خطر.</p><span class="stage">المرحلة: تقييم الأمان</span></article>
+    </div>
+    <p class="warn"><b>قاعدة ذهبية:</b> استخدم هذه الأدوات فقط على أنظمة تملكها أو معاك إذن كتابي صريح باختبارها. استخدامها على أنظمة الغير بدون إذن جريمة يعاقب عليها القانون.</p>
+  </div>
+</section>
+
+<!-- ============ عن المدرّب ============ -->
+<section id="about">
+  <div class="wrap">
+    <span class="eyebrow">عن المدرّب</span>
+    <h2>مين المدرّب؟</h2>
+    <div class="about" style="margin-top:22px">
+      <div class="photo rv"><img src="me.webp" alt="محمد هاني فؤاد عبد الغني — مدرّب الأمن السيبراني" width="400" height="400" loading="eager" decoding="async"></div>
+      <div>
+        <h3 class="instructor">محمد هاني فؤاد عبد الغني</h3>
+        <div class="role">instructor · ethical hacking</div>
+        <p>طالب نظم معلومات أعمال، شغوف بالأمن السيبراني. بشرح الهاكينج الأخلاقي بالعربي وبأسلوب بسيط وعملي، من غير تعقيد.</p>
+        <p>هدفي إنك تفهم وتطبّق بنفسك، وتستخدم المهارة في الحماية مش في الأذى. كل التطبيق في الكورسات على معامل آمنة أو أجهزة بإذن صاحبها.</p>
+        <div class="facts">
+          <span class="chip">شرح عربي مبسّط</span>
+          <span class="chip">تدريب عملي</span>
+          <span class="chip">محتوى للدفاع فقط</span>
+        </div>
+        <div class="cta-row" style="margin-top:20px;margin-bottom:0">
+          <a class="btn" href="https://wa.me/201153413619" target="_blank" rel="noopener">كلّمني على واتساب</a>
+          <a class="btn ghost" href="testimonials.html">آراء الطلاب</a>
+        </div>
       </div>
-      <article class="card rv"><span class="ic">02 ?</span><h3>هل هاتفي مخترق؟</h3><p>10 أسئلة سريعة تقيس بيها علامات الاختراق على موبايلك، مع خطوات عملية على حسب نتيجتك.</p><p><a class="btn sm" href="check.html">افحص هاتفك</a></p></article>
-<!-- COURSES-END -->
     </div>
   </div>
 </section>
 
-<!-- ============ خريطة الصفحات ============ -->
-<section id="pages" class="alt">
-  <div class="wrap">
-    <span class="tag">/pages</span>
-    <h2>كل <span>صفحات الموقع</span></h2>
-    <p class="lead">اضغط على عنوان أي صفحة عشان تفتحها على طول. كل صفحة ليها موضوع واحد، ومن هنا توصل لأي حاجة في الموقع في خطوة واحدة.</p>
-    <div class="cards three">
-      <article class="card rv"><span class="ic">01 →</span><h3><a href="index.html" style="color:inherit;text-decoration:none">الرئيسية</a></h3><p>نظرة سريعة على الكورس، المنهج، والمدرب.</p><p><a class="btn sm" href="index.html">افتح الصفحة</a></p></article>
-      <article class="card rv"><span class="ic">02 →</span><h3><a href="index.html#courses" style="color:inherit;text-decoration:none">الكورسات</a></h3><p>كل الكورسات المتاحة وأسعارها في مكان واحد.</p><p><a class="btn sm" href="index.html#courses">افتح الصفحة</a></p></article>
-      <article class="card rv"><span class="ic">03 →</span><h3><a href="pay.html" style="color:inherit;text-decoration:none">الدفع والتفعيل</a></h3><p>تحويل المحفظة، فورم الطلب، وخطوات التفعيل.</p><p><a class="btn sm" href="pay.html">افتح الصفحة</a></p></article>
-      <article class="card rv"><span class="ic">04 →</span><h3><a href="curriculum.html" style="color:inherit;text-decoration:none">المنهج الكامل</a></h3><p>خطة الـ90 يوم بالتفصيل، وحدة وحدة.</p><p><a class="btn sm" href="curriculum.html">افتح الصفحة</a></p></article>
-      <article class="card rv"><span class="ic">05 →</span><h3><a href="check.html" style="color:inherit;text-decoration:none">افحص هاتفك</a></h3><p>10 أسئلة سريعة تقيس علامات الاختراق على موبايلك.</p><p><a class="btn sm" href="check.html">افتح الصفحة</a></p></article>
-      <article class="card rv"><span class="ic">06 →</span><h3><a href="is-my-phone-hacked.html" style="color:inherit;text-decoration:none">هل هاتفي مخترق؟</a></h3><p>شرح عملي لعلامات الاختراق وإزاي تتأكد منها.</p><p><a class="btn sm" href="is-my-phone-hacked.html">افتح الصفحة</a></p></article>
-      <article class="card rv"><span class="ic">07 →</span><h3><a href="protect-accounts-10-minutes.html" style="color:inherit;text-decoration:none">حماية حساباتك في 10 دقايق</a></h3><p>خطوات سريعة بتقلل خطر اختراق حساباتك.</p><p><a class="btn sm" href="protect-accounts-10-minutes.html">افتح الصفحة</a></p></article>
-      <article class="card rv"><span class="ic">08 →</span><h3><a href="ethical-hacking-tools-2026.html" style="color:inherit;text-decoration:none">أدوات الهكر الأخلاقي 2026</a></h3><p>أدوات قانونية بتستخدمها في التدريب والدفاع.</p><p><a class="btn sm" href="ethical-hacking-tools-2026.html">افتح الصفحة</a></p></article>
-      <article class="card rv"><span class="ic">09 →</span><h3><a href="certificate.html" style="color:inherit;text-decoration:none">شهادة اجتياز</a></h3><p>امتحان قصير، وشهادة بكود تحقق خاص بيك.</p><p><a class="btn sm" href="certificate.html">افتح الصفحة</a></p></article>
-      <article class="card rv"><span class="ic">10 →</span><h3><a href="testimonials.html" style="color:inherit;text-decoration:none">آراء الطلاب</a></h3><p>تجارب اللي اتدربوا قبل كده.</p><p><a class="btn sm" href="testimonials.html">افتح الصفحة</a></p></article>
-      <article class="card rv"><span class="ic">11 →</span><h3><a href="articles.html" style="color:inherit;text-decoration:none">مقالات</a></h3><p>مقالات قصيرة في الأمن السيبراني والبرمجة.</p><p><a class="btn sm" href="articles.html">افتح الصفحة</a></p></article>
-      <article class="card rv"><span class="ic">12 →</span><h3><a href="faq.html" style="color:inherit;text-decoration:none">أسئلة شائعة</a></h3><p>إجابات عن الأسعار، المستوى المطلوب، والمواعيد.</p><p><a class="btn sm" href="faq.html">افتح الصفحة</a></p></article>
-      <article class="card rv"><span class="ic">13 →</span><h3><a href="index.html#contact" style="color:inherit;text-decoration:none">تواصل</a></h3><p>كلمني على واتساب أو ابعت رسالة.</p><p><a class="btn sm" href="index.html#contact">افتح الصفحة</a></p></article>
-    </div>
-  </div>
-</section>
-
-<!-- ============ الفيديو التعريفي ============ -->
+<!-- ============ الفيديو ============ -->
 <section id="intro" class="alt">
   <div class="wrap">
-    <span class="tag">/intro</span>
-    <h2>شوف الكورس في <span>30 ثانية</span></h2>
+    <span class="eyebrow">فيديو</span>
+    <h2>شوف الكورس في 30 ثانية</h2>
     <p class="lead">نظرة سريعة على الكورس وأسلوب الشرح قبل ما تبدأ.</p>
     <div class="video-wrap">
-      <video controls playsinline preload="none" poster="intro-poster.jpg" width="1080" height="1080">
+      <video controls playsinline preload="none" poster="intro-poster.webp" width="1080" height="1080">
         <source src="intro.mp4" type="video/mp4">
         المتصفح عندك مش بيدعم الفيديو. تقدر تنزّله من هنا: <a href="intro.mp4">intro.mp4</a>
       </video>
@@ -383,82 +293,124 @@ gtag('config', 'G-FD4Q44883E');
     <p class="vnote">الفيديو مش بيحمّل غير لما تدوس عليه، عشان الصفحة تفتح بسرعة.</p>
   </div>
 </section>
-<style>
-.video-wrap{max-width:680px;margin:24px auto 0}
-.video-wrap video{display:block;width:100%;height:auto;border-radius:16px;border:1px solid var(--line);background:#000}
-.vnote{text-align:center;color:var(--muted);font-size:.88rem;margin-top:12px}
-</style>
 
-<!-- ============ عن المدرّس ============ -->
-<section id="about" class="alt">
+<!-- ============ الأسئلة الشائعة ============ -->
+<section id="faq">
   <div class="wrap">
-    <span class="tag">/instructor</span>
-    <h2>عن <span>المدرّس</span></h2>
-    <div class="about rv">
-      <div class="photo"><img src="me.jpg" alt="محمد الصعيدي — مدرّب الهاكينج الأخلاقي" width="400" height="400" loading="lazy" decoding="async"></div>
-      <div>
-        <h3>محمد الصعيدي</h3>
-        <div class="role">// instructor · ethical hacking</div>
-        <p>طالب نظم معلومات أعمال، شغوف بالأمن السيبراني. بشرح الهاكينج الأخلاقي بالعربي وبأسلوب بسيط وعملي، من غير تعقيد. هدفي إنك تفهم وتطبّق بنفسك وتستخدم المهارة في الحماية، مش في الأذى.</p>
-      </div>
+    <span class="eyebrow">أسئلة شائعة</span>
+    <h2>أسئلة بتتكرر كتير</h2>
+    <p class="lead">إجابات مباشرة. لو سؤالك مش هنا، ابعتلي على واتساب.</p>
+    <div class="faq">
+      <details class="rv"><summary>الكورس ده لمين؟</summary><p>للمبتدئين اللي عايزين يفهموا الأمن السيبراني والهاكينج الأخلاقي من الأول: طلبة، خريجين، ومهتمين بالمجال. مش محتاج تكون مبرمج ولا عندك خبرة سابقة.</p></details>
+      <details class="rv"><summary>محتاج خبرة أو شهادة قبل الكورس؟</summary><p>لأ. بنبدأ من الصفر: الشبكات، نظام لينكس، والطرفية. اللي عنده خلفية بسيطة هيعدّي البداية أسرع، وده مش شرط.</p></details>
+      <details class="rv"><summary>الكورس بياخد قد إيه؟</summary><p>8 وحدات، تقديريًا 20 إلى 24 ساعة محتوى. لو خصصت ساعة ونص يوميًا تخلصه في حدود أسبوعين مع التطبيق العملي.</p></details>
+      <details class="rv"><summary>فيه شهادة؟</summary><p>آه. بعد ما تخلص، بتدخل اختبار نهائي، ولازم تجيب نسبة النجاح عشان تطلع الشهادة باسمك وتاريخها وكود تحقق. مفيش شهادة من غير اجتياز الاختبار.</p></details>
+      <details class="rv"><summary>إزاي أدفع؟</summary><p>بتحويل على محفظة إلكترونية (اتصالات كاش) على الرقم اللي في <a href="pay.html">صفحة الدفع</a>، وبعدها بتبعت الطلب من نفس الصفحة. الكورس بيفتح بعد ما نتأكد إن المبلغ وصل.</p></details>
+      <details class="rv"><summary>محتاج لابتوب؟</summary><p>آه، لابتوب أو كمبيوتر. أغلب التطبيقات العملية بتتنفذ على جهازك أو على بيئة تجريبية آمنة، والموبايل لوحده مش كفاية.</p></details>
+      <details class="rv"><summary>هل هتعلمني أخترق حسابات حد؟</summary><p>لأ، وده خط أحمر. الكورس عن الهاكينج الأخلاقي والدفاع: تفهم إزاي الهجمات بتحصل عشان تحمي نفسك واللي حواليك، وكل التطبيق بيبقى على بيئة تجريبية أو أجهزة بإذن صاحبها.</p></details>
     </div>
   </div>
 </section>
 
-<!-- ============ التواصل ============ -->
-<section id="contact">
+<!-- ============ آراء الطلاب (بتظهر بس لو فيه آراء معتمدة) ============ -->
+<section id="reviews" class="alt" hidden>
   <div class="wrap">
-    <div class="cta rv">
-      <h2>جاهز <span>تبدأ</span>؟</h2>
-      <p>كلّمني على واتساب واعرف تفاصيل الكورس والمواعيد.</p>
-      <!-- رقم الواتساب: غيّره في href (بصيغة دولية 20 بدون صفر أول) وفي النص -->
-      <a class="btn solid" href="https://wa.me/201153413619" target="_blank" rel="noopener">تواصل عبر واتساب</a>
-      <span class="num">01153413619</span>
+    <span class="eyebrow">آراء الطلاب</span>
+    <h2>ناس جرّبوا الكورس</h2>
+    <div class="reviews" id="reviewList" style="margin-top:22px"></div>
+    <p class="small" style="margin-top:16px"><a href="testimonials.html" style="color:var(--accent)">كل الآراء واكتب رأيك</a></p>
+  </div>
+</section>
+
+<!-- ============ تواصل ============ -->
+<section id="contact" class="band">
+  <div class="wrap band-grid">
+    <div>
+      <span class="eyebrow">تواصل</span>
+      <h2>عندك سؤال قبل ما تشتري؟</h2>
+      <p class="lead">كلّمني على واتساب، أو سيب بياناتك وأنا هكلمك. بسأل عن الكورس المناسب ليك، والمواعيد، وطريقة الدفع.</p>
+      <div class="cta-row" style="margin-bottom:14px">
+        <a class="btn light" href="https://wa.me/201153413619" target="_blank" rel="noopener">واتساب: 01153413619</a>
+        <a class="btn ghost" style="color:#E8F0EA;border-color:rgba(255,255,255,.28)" href="mailto:oh6656695@gmail.com">إيميل</a>
+      </div>
+      <p class="small" style="color:#93A79D">الرد عادة في نفس اليوم. الشغل كله تعليمي وللدفاع فقط.</p>
+    </div>
+    <div>
+      <form class="leadform" id="leadForm" novalidate>
+        <label>الاسم<input name="name" maxlength="60" autocomplete="name" required placeholder="اسمك"></label>
+        <label>رقم الموبايل<input name="phone" inputmode="tel" maxlength="20" placeholder="01xxxxxxxxx" required></label>
+        <label class="full">الإيميل (اختياري)<input name="email" type="email" maxlength="120" autocomplete="email" placeholder="name@example.com"></label>
+        <label class="full">مهتم بإيه
+          <select name="interest">
+            <option>كورس الهاكينج</option>
+            <option>فحص الهاتف</option>
+            <option>استشارة</option>
+          </select>
+        </label>
+        <input type="hidden" name="score" id="leadScore">
+        <input type="hidden" name="level" id="leadLevel">
+        <button class="btn light" type="submit">ابعت البيانات</button>
+        <p class="note full" id="leadMsg" hidden></p>
+        <p class="note full">البيانات بتستخدم عشان نتواصل معاك بخصوص الكورس بس.</p>
+      </form>
     </div>
   </div>
 </section>
 </main>
 
 <!-- ============ الفوتر ============ -->
+<footer id="pages">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <b>البغدادي تك</b>
+        <span>al baghdadi tech</span>
+        <div>كورسات تعليمية للأمن السيبراني والبرمجة. المحتوى للأغراض التعليمية والدفاعية فقط.</div>
+      </div>
+      <div>
+        <div class="foot-title">الكورسات</div>
+        <ul class="foot-links">
+          <li><a href="#courses">الكورسات المتاحة</a></li>
+          <li><a href="pay.html">الأسعار والدفع</a></li>
+          <li><a href="curriculum.html">المنهج الكامل</a></li>
+          <li><a href="certificate.html">الشهادة والامتحان</a></li>
+          <li><a href="testimonials.html">آراء الطلاب</a></li>
+          <li><a href="faq.html">أسئلة شائعة</a></li>
+          <li><a href="join.html">انضم كمدرّس</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="foot-title">محتوى مجاني</div>
+        <ul class="foot-links">
+          <li><a href="check.html">افحص هاتفك</a></li>
+          <li><a href="is-my-phone-hacked.html">هل هاتفي مخترق؟</a></li>
+          <li><a href="protect-accounts-10-minutes.html">حماية حساباتك في 10 دقايق</a></li>
+          <li><a href="ethical-hacking-tools-2026.html">أدوات الهكر الأخلاقي 2026</a></li>
+          <li><a href="articles.html">مقالات</a></li>
+          <li><a href="#contact">تواصل</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 البغدادي تك · جميع الحقوق محفوظة</span>
+      <span>تقديم وتصميم: محمد هاني فؤاد عبد الغني</span>
+    </div>
+  </div>
+</footer>
 
-<section id="lead"><div class="wrap leadwrap">
-<span class="tag">/contact</span>
-<h2>سيب <span>بياناتك</span></h2>
-<p class="lead">لو عايز نتواصل معاك بخصوص الكورس أو فحص الهاتف أو استشارة، اكتب بياناتك وهنكلمك.</p>
-<form class="leadform" id="leadForm" novalidate>
-  <label>الاسم<input name="name" maxlength="60" autocomplete="name" required></label>
-  <label>رقم الموبايل (مطلوب)<input name="phone" inputmode="tel" maxlength="20" placeholder="01xxxxxxxxx" required></label>
-  <label>الإيميل (اختياري)<input name="email" type="email" maxlength="120" autocomplete="email"></label>
-  <label>مهتم بإيه<select name="interest">
-    <option>كورس الهاكينج</option>
-    <option>فحص الهاتف</option>
-    <option>استشارة</option>
-  </select></label>
-  <input type="hidden" name="score" id="leadScore">
-  <input type="hidden" name="level" id="leadLevel">
-  <button class="btn" type="submit">ابعت البيانات</button>
-  <p class="note" id="leadMsg" hidden></p>
-  <p class="note">البيانات بتستخدم عشان نتواصل معاك بخصوص الكورس بس.</p>
-</form>
-</div></section>
-<style>
-.leadwrap{max-width:640px}
-.leadform{display:grid;gap:12px;margin-top:18px}
-.leadform label{display:grid;gap:6px;font-size:.92rem;color:var(--muted)}
-.leadform input,.leadform select{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px;color:var(--text);font:inherit;width:100%}
-.leadform input:focus,.leadform select:focus{outline:2px solid var(--accent2);outline-offset:2px;border-color:var(--accent)}
-.leadform .btn{justify-self:start}
-.leadform .note{margin:0}
-.leadform .note.ok{color:var(--accent)}
-.leadform .note.err{color:#ff7b72}
-</style>
+<!-- واتساب عائم -->
+<a class="wafloat" href="https://wa.me/201153413619?text=%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B9%D8%B1%D9%81%20%D8%AA%D9%81%D8%A7%D8%B5%D9%8A%D9%84%20%D8%A7%D9%84%D9%83%D9%88%D8%B1%D8%B3" target="_blank" rel="noopener" aria-label="تواصل على واتساب">
+  <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16.04 3C9.9 3 4.92 7.98 4.92 14.12c0 2.17.63 4.19 1.72 5.9L5 29l9.2-1.6a11.06 11.06 0 0 0 1.84.16c6.14 0 11.12-4.98 11.12-11.12S22.18 3 16.04 3zm0 20.35c-.6 0-1.19-.08-1.76-.23l-.5-.14-5.46.95.94-5.32-.3-.5a8.7 8.7 0 0 1-1.36-4.65 8.72 8.72 0 1 1 8.72 8.72zm4.86-6.42c-.27-.14-1.62-.8-1.87-.89-.25-.09-.43-.14-.61.14-.18.27-.7.89-.86 1.07-.16.18-.32.2-.59.07-.27-.14-1.13-.42-2.15-1.33-.79-.71-1.33-1.58-1.49-1.85-.16-.27-.02-.42.12-.56.12-.12.27-.32.41-.48.14-.16.18-.27.27-.45.09-.18.05-.34-.02-.48-.07-.14-.61-1.49-.84-2.03-.22-.53-.45-.46-.61-.47h-.52c-.18 0-.48.07-.73.34-.25.27-.95.93-.95 2.27s.98 2.63 1.11 2.81c.14.18 1.9 2.9 4.6 3.96.64.28 1.14.44 1.53.57.64.2 1.23.17 1.69.1.51-.08 1.62-.66 1.85-1.3.23-.64.23-1.18.16-1.3-.07-.11-.25-.18-.52-.32z"/></svg>
+</a>
+
 <script>
+/* ===== فورم التواصل (نفس منطق الإرسال للشيت) ===== */
 (function(){
   var EXEC = "https://script.google.com/macros/s/AKfycbwBoVG11VJ0kIlghoILBu3ERi_lyq4rqvHDU4-m29Z0SX7oz_Fl3yso8OS7Yz2HeJ-L/exec";
   var form = document.getElementById('leadForm');
   if (!form) return;
   var msg = document.getElementById('leadMsg');
-  function say(t, cls){ msg.hidden = false; msg.textContent = t; msg.className = 'note ' + (cls || ''); }
+  function say(t, cls){ msg.hidden = false; msg.textContent = t; msg.className = 'note full ' + (cls || ''); }
   function normPhone(v){ return String(v || '').replace(/[\s\-()]/g, '').replace(/^\+?20/, '0'); }
   form.addEventListener('submit', function(e){
     e.preventDefault();
@@ -489,94 +441,59 @@ gtag('config', 'G-FD4Q44883E');
 })();
 </script>
 
-<footer>
-  <div class="wrap">
-    <span class="mono">&gt;_ El Saidy The Hack Me</span>
-    <div>تقديم وتصميم: محمد الصعيدي</div>
-    <small>المحتوى للأغراض التعليمية والدفاعية فقط. استخدم ما تتعلمه في إطار القانون.</small>
-    <small>© 2026 جميع الحقوق محفوظة</small>
-  </div>
-
-    <div class="flinks"><a href="testimonials.html">آراء الطلاب</a> <span>·</span> <a href="faq.html">أسئلة شائعة</a> <span>·</span> <a href="articles.html">مقالات</a> <span>·</span> <a href="check.html">افحص هاتفك</a></div>
-    <style>.flinks{margin:10px 0 6px;font-size:.9rem;color:var(--muted)}.flinks a{color:var(--accent)}.flinks span{opacity:.4;margin:0 6px}</style>
-</footer>
-
 <script>
-/* ===== تأثير الكتابة في الشاشة السوداء =====
-   عدّل الأسطر هنا. كل سطر: [نوع, نص]. النوع: "cmd" أمر، "out" ناتج */
-const lines = [
-  ["cmd","whoami"],
-  ["out","student // ethical-hacker-in-training"],
-  ["cmd","cat mission.txt"],
-  ["out","تعلّم الاختراق الأخلاقي عشان تحمي مش عشان تضر"],
-  ["cmd","nmap -sV lab.local"],
-  ["out","22/tcp  open  ssh\n80/tcp  open  http   [معمل آمن]"],
-  ["cmd","./start-course.sh"],
-  ["out","[+] Ready. Let's learn. Legally."]
-];
-const el = document.getElementById("term");
-const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
-const esc = s => s.replace(/&/g,"&amp;").replace(/</g,"&lt;");
-let html = "";
-function render(extra){ el.innerHTML = html + (extra||"") + '<span class="cursor"></span>'; }
-async function sleep(ms){ return new Promise(r=>setTimeout(r,ms)); }
-async function run(){
-  while(true){
-    html = "";
-    for(const [t,txt] of lines){
-      if(t==="cmd"){
-        const pre = '<span class="p">$ </span><span class="c">';
-        if(reduce){ html += pre+esc(txt)+"</span>\n"; render(); continue; }
-        for(let i=1;i<=txt.length;i++){ render(pre+esc(txt.slice(0,i))+"</span>"); await sleep(55); }
-        html += pre+esc(txt)+"</span>\n"; render(); await sleep(350);
-      } else {
-        html += '<span class="d">'+esc(txt)+"</span>\n"; render(); await sleep(reduce?0:450);
+/* مفيش أنيميشن ظهور: المحتوى بيظهر على طول عشان الصفحة تبقى أسرع */
+
+/* ===== الكورسات والآراء: بتتقري من شيت جوجل، ولو الفيتش فشل الكروت الثابتة بتفضل زي ما هي ===== */
+(function () {
+  var EXEC = 'https://script.google.com/macros/s/AKfycbwBoVG11VJ0kIlghoILBu3ERi_lyq4rqvHDU4-m29Z0SX7oz_Fl3yso8OS7Yz2HeJ-L/exec';
+  var box = document.getElementById('courseList');
+  var revBox = document.getElementById('reviewList');
+  if (!box) return;
+  function esc(s) { var d = document.createElement('div'); d.textContent = String(s == null ? '' : s); return d.innerHTML; }
+  fetch(EXEC + '?t=' + Date.now())
+    .then(function (r) { return r.json(); })
+    .then(function (d) {
+      if (d && d.ok && Array.isArray(d.courses) && d.courses.length) {
+        box.innerHTML = d.courses.map(function (c, i) {
+          var n = (i + 1 < 10 ? '0' : '') + (i + 1);
+          var link = String(c.link || '');
+          var details = link && link.indexOf('index.html') !== 0 ? link : 'curriculum.html';
+          return '<article class="course">' +
+            '<span class="num">' + n + '</span>' +
+            '<h3>' + esc(c.name) + '</h3>' +
+            '<p>' + esc(c.desc) + '</p>' +
+            '<div class="meta">' +
+              '<span class="chip price">' + esc(c.price) + ' جنيه</span>' +
+              '<span class="chip">' + esc(c.duration) + '</span>' +
+              '<span class="chip">' + esc(c.audience) + '</span>' +
+            '</div>' +
+            '<div class="actions">' +
+              '<a class="btn sm" href="pay.html#order">اشترِ الكورس</a>' +
+              '<a class="btn sm ghost" href="' + esc(details) + '">التفاصيل</a>' +
+            '</div></article>';
+        }).join('');
       }
-    }
-    if(reduce) return;
-    await sleep(3500);
-  }
-}
-run();
+      if (revBox && d && Array.isArray(d.reviews) && d.reviews.length) {
+        revBox.innerHTML = d.reviews.map(function (r) {
+          var stars = '';
+          var n = Math.max(1, Math.min(5, parseInt(r.rating, 10) || 5));
+          for (var i = 0; i < n; i++) stars += '★';
+          return '<article class="review"><div class="stars">' + stars + '</div><p>' + esc(r.text) + '</p><b>' + esc(r.name) + '</b></article>';
+        }).join('');
+        var sec = document.getElementById('reviews');
+        if (sec) sec.hidden = false;
+      }
+    })
+    .catch(function () {});
+})();
 
-/* ظهور العناصر عند التمرير */
-const io = new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add("on"); io.unobserve(e.target);} }),{threshold:.08});
-document.querySelectorAll(".rv").forEach(n=>io.observe(n));
-</script>
-
-<!-- واتساب عائم -->
-<a class="wafloat" href="https://wa.me/201153413619?text=%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B9%D8%B1%D9%81%20%D8%AA%D9%81%D8%A7%D8%B5%D9%8A%D9%84%20%D8%A7%D9%84%D9%83%D9%88%D8%B1%D8%B3" target="_blank" rel="noopener" aria-label="تواصل على واتساب">
-  <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16.04 3C9.9 3 4.92 7.98 4.92 14.12c0 2.17.63 4.19 1.72 5.9L5 29l9.2-1.6a11.06 11.06 0 0 0 1.84.16c6.14 0 11.12-4.98 11.12-11.12S22.18 3 16.04 3zm0 20.35c-.6 0-1.19-.08-1.76-.23l-.5-.14-5.46.95.94-5.32-.3-.5a8.7 8.7 0 0 1-1.36-4.65 8.72 8.72 0 1 1 8.72 8.72zm4.86-6.42c-.27-.14-1.62-.8-1.87-.89-.25-.09-.43-.14-.61.14-.18.27-.7.89-.86 1.07-.16.18-.32.2-.59.07-.27-.14-1.13-.42-2.15-1.33-.79-.71-1.33-1.58-1.49-1.85-.16-.27-.02-.42.12-.56.12-.12.27-.32.41-.48.14-.16.18-.27.27-.45.09-.18.05-.34-.02-.48-.07-.14-.61-1.49-.84-2.03-.22-.53-.45-.46-.61-.47h-.52c-.18 0-.48.07-.73.34-.25.27-.95.93-.95 2.27s.98 2.63 1.11 2.81c.14.18 1.9 2.9 4.6 3.96.64.28 1.14.44 1.53.57.64.2 1.23.17 1.69.1.51-.08 1.62-.66 1.85-1.3.23-.64.23-1.18.16-1.3-.07-.11-.25-.18-.52-.32z"/></svg>
-</a>
-<style>
-.wafloat{position:fixed;right:16px;bottom:16px;z-index:60;width:56px;height:56px;border-radius:50%;
-  background:#25d366;display:flex;align-items:center;justify-content:center;
-  box-shadow:0 8px 24px rgba(0,0,0,.5),0 0 0 2px rgba(255,255,255,.12);transition:transform .18s}
-.wafloat:hover{transform:scale(1.06)}
-.wafloat svg{width:32px;height:32px;fill:#fff}
-@media(max-width:520px){.wafloat{width:52px;height:52px;right:12px;bottom:12px}}
-body{padding-bottom:72px}
-</style>
-<script>
-/* تسجيل service worker (PWA) */
+/* ===== تثبيت التطبيق (PWA) ===== */
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', function () {
     navigator.serviceWorker.register('sw.js').catch(function () {});
   });
 }
-</script>
-
-
-<!-- زرار تثبيت التطبيق (بيظهر بس لو المتصفح بيدعم التثبيت) -->
-<button id="installBtn" class="installbtn" hidden type="button">ثبّت التطبيق</button>
-<style>
-.installbtn{position:fixed;left:16px;bottom:16px;z-index:59;background:var(--accent);color:#04120c;border:0;
-  border-radius:999px;padding:11px 18px;font-weight:700;font-family:var(--sans);font-size:.9rem;
-  box-shadow:0 8px 24px rgba(0,0,0,.5);cursor:pointer}
-.installbtn[hidden]{display:none}
-@media(max-width:520px){.installbtn{left:12px;bottom:12px;padding:9px 14px;font-size:.85rem}}
-</style>
-<script>
 (function () {
   var btn = document.getElementById('installBtn');
   if (!btn) return;
@@ -593,33 +510,6 @@ if ('serviceWorker' in navigator) {
     deferred.userChoice.then(function () { btn.hidden = true; deferred = null; }).catch(function () { btn.hidden = true; });
   });
   window.addEventListener('appinstalled', function () { btn.hidden = true; });
-})();
-</script>
-
-
-<script>
-/* قسم الكورسات بيتقري من شيت جوجل، ولو الفيتش فشل بتفضل الكروت الثابتة زي ما هي */
-(function () {
-  var EXEC = 'https://script.google.com/macros/s/AKfycbwBoVG11VJ0kIlghoILBu3ERi_lyq4rqvHDU4-m29Z0SX7oz_Fl3yso8OS7Yz2HeJ-L/exec';
-  var box = document.getElementById('courseList');
-  if (!box) return;
-  function esc(s) { var d = document.createElement('div'); d.textContent = String(s == null ? '' : s); return d.innerHTML; }
-  fetch(EXEC + '?t=' + Date.now())
-    .then(function (r) { return r.json(); })
-    .then(function (d) {
-      if (!d || !d.ok || !Array.isArray(d.courses) || !d.courses.length) return;
-      box.innerHTML = d.courses.map(function (c, i) {
-        var n = (i + 1 < 10 ? '0' : '') + (i + 1);
-        var link = c.link || 'index.html#courses';
-        return '<article class="card rv"><span class="ic">' + n + ' &gt;_</span><h3>' + esc(c.name) + '</h3>' +
-          '<p>' + esc(c.desc) + '</p>' +
-          '<p class="ph">السعر: ' + esc(c.price) + ' جنيه · المدة: ' + esc(c.duration) + ' · مناسب لـ: ' + esc(c.audience) + '</p>' +
-          '<p><a class="btn sm" href="' + esc(link) + '">اعرف التفاصيل</a></p></article>';
-      }).join('');
-      var rv = box.querySelectorAll('.rv');
-      for (var k = 0; k < rv.length; k++) { rv[k].classList.add('in'); rv[k].style.opacity = '1'; rv[k].style.transform = 'none'; }
-    })
-    .catch(function () {});
 })();
 </script>
 
