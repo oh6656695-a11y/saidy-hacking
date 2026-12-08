@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>دخول المدرّبين | البغدادي تك</title>
+<meta name="theme-color" content="#0B1512">
+<link rel="preload" href="plex-ar-arabic-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="plex-ar-arabic-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="app.css">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<style>
+.tblwrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+table.t{width:100%;border-collapse:collapse;font-size:.82rem;min-width:620px}
+table.t th,table.t td{padding:8px 6px;border-bottom:1px solid rgba(255,255,255,.08);text-align:right;white-space:nowrap}
+table.t th{opacity:.7;font-weight:600}
+.tot{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-bottom:18px}
+.tot div{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:12px;padding:12px}
+.tot span{display:block;font-size:.76rem;opacity:.7;margin-bottom:6px}
+.tot b{font-size:1.15rem}
+.tag{background:rgba(45,212,191,.12);color:#2dd4bf;border-radius:999px;padding:2px 9px;font-size:.76rem}
+.note{font-size:.82rem;opacity:.75;margin-top:10px}
+  .who{display:flex;align-items:center;gap:12px}
+  .ava{width:56px;height:56px;border-radius:50%;object-fit:cover;background:#0f5132;color:#fff;display:inline-flex;align-items:center;justify-content:center;font-weight:700;font-size:22px;border:2px solid #d8e6dd;overflow:hidden;flex:0 0 auto}
+  .ava img{width:100%;height:100%;object-fit:cover}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="index.html" aria-label="البغدادي تك — الصفحة الرئيسية">
+      <b>البغدادي تك</b>
+      <span>al baghdadi tech</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="index.html">الرئيسية</a></li>
+      <li><a href="account.html">حسابي</a></li>
+      <li><a href="join.html">انضم كمدرّس</a></li>
+    </ul>
+    <a class="btn sm ghost" href="pay.html">اشترِ الكورس</a>
+  </div>
+</header>
+<main id="top">
+<section>
+ <div class="wrap">
+
+  <div id="loginView">
+    <span class="eyebrow">حساب المدرّب</span>
+    <h1 style="font-size:clamp(1.6rem,4.5vw,2.2rem);margin-bottom:10px">دخول <em style="font-style:normal;color:var(--accent)">المدرّبين</em></h1>
+    <p class="lead" style="margin-bottom:20px">رقم الواتساب + كود الوصول اللي وصلك من الإدارة.</p>
+    <form class="panel" id="loginForm" autocomplete="off">
+      <label class="fld">رقم الواتساب<input class="ltr" id="tPhone" inputmode="numeric" placeholder="01xxxxxxxxx" maxlength="14" required></label>
+      <label class="fld">كود الوصول<input class="ltr" id="tPin" placeholder="كود الوصول" maxlength="20" required></label>
+      <button class="btn block" id="tBtn" type="submit">دخول</button>
+      <p class="msgbar" id="tMsg" hidden></p>
+      <p class="mini" style="margin-top:14px">مش مدرّب معانا؟ <a href="join.html" style="color:var(--accent)">قدّم كمدرّس</a>.</p>
+    </form>
+  </div>
+
+  <div id="dash" hidden>
+    <div class="hello">
+      <div class="who"><span class="ava" id="instAva" aria-hidden="true"></span><div><span class="eyebrow">حساب المدرّب</span><h1 id="instName"></h1></div></div>
+      <button class="btn ghost sm" id="outBtn" type="button">خروج</button>
+    </div>
+    <div class="panel">
+      <p class="note" id="instMeta"></p>
+      <p class="note" id="refLink"></p>
+    </div>
+
+    <h2 class="sec-t">الإجماليات</h2>
+    <div class="tot" id="totBox"></div>
+
+    <h2 class="sec-t">كل بيعة</h2>
+    <div class="panel tblwrap">
+      <table class="t" id="salesTbl">
+        <thead><tr><th>التاريخ</th><th>الكورس</th><th>الأساسي</th><th>الخصم</th><th>المدفوع</th><th>المصدر</th><th>النسبة</th><th>نصيبك</th><th>نصيب الموقع</th><th>حالة الدفع</th></tr></thead>
+        <tbody></tbody>
+      </table>
+      <p class="note" id="empty" hidden>مفيش مبيعات مسجلة باسمك لحد الآن.</p>
+    </div>
+  </div>
+
+ </div>
+</section>
+</main>
+<footer>
+  <div class="wrap foot">
+    <p>© البغدادي تك — كل الحقوق محفوظة.</p>
+    <p><a href="index.html">الرئيسية</a> · <a href="account.html">حسابي</a> · <a href="trainer.html">دخول المدرّبين</a> · <a href="admin.html">لوحة التحكم</a></p>
+  </div>
+</footer>
+<script>
+(function(){
+  var EXEC = "https://script.google.com/macros/s/AKfycbySN0tDkJ_8tcV5joEzjU0fSzX-DbrXE5ck4G8pThGdTyAJhv-qF7aeuBIpbjH2HpKO/exec";
+  var SK = 'bg_trainer_v1';
+  var el = function(i){ return document.getElementById(i); };
+  var esc = function(s){ return String(s===null||s===undefined?'':s).replace(/[&<>"']/g, function(c){ return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]; }); };
+  var digits = function(v){ var map={'٠':0,'١':1,'٢':2,'٣':3,'٤':4,'٥':5,'٦':6,'٧':7,'٨':8,'٩':9}; return String(v||'').replace(/[٠-٩]/g,function(c){return map[c];}).replace(/[^0-9]/g,''); };
+  var num = function(v){ var n = Number(v); return isNaN(n) ? 0 : n; };
+  var money = function(v){ return num(v).toLocaleString('en-EG'); };
+  var cred = null;
+  try { cred = JSON.parse(sessionStorage.getItem(SK) || 'null'); } catch(e){ cred = null; }
+
+  function api(body){
+    return fetch(EXEC, { method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, body: JSON.stringify(body) })
+      .then(function(r){ return r.json(); });
+  }
+  function say(elm, txt, bad){ elm.hidden = !txt; elm.textContent = txt || ''; elm.className = 'msgbar' + (bad ? ' err' : ''); }
+  function card(label, val){ return '<div><span>'+esc(label)+'</span><b>'+esc(val)+'</b></div>'; }
+
+  function render(o){
+    var ins = o.instructor || {};
+    el('instName').textContent = ins.name || '';
+    var av = el('instAva');
+    if(av){ av.innerHTML = ins.photo ? '<img src="'+esc(ins.photo)+'" alt="">' : esc(String(ins.name||'؟').charAt(0)); }
+    var cs = (ins.courses || []).join('، ');
+    el('instMeta').innerHTML = 'كودك: <span class="tag">'+esc(ins.id)+'</span> — نسبتك: '+num(ins.pct)+'% — كورساتك: '+esc(cs || 'مفيش');
+    el('refLink').innerHTML = 'لينك الإحالة بتاعك: <a class="ltr" style="color:var(--accent)" href="pay.html?ref='+encodeURIComponent(ins.id||'')+'">pay.html?ref='+esc(ins.id)+'</a>';
+    var t = o.totals || {};
+    el('totBox').innerHTML =
+      card('إجمالي المبيعات', money(t.sales)) +
+      card('إجمالي نصيبك', money(t.share)) +
+      card('المستحق اللي لسه متدفعش', money(t.due)) +
+      card('المدفوع', money(t.paidOut));
+    var sl = o.sales || [];
+    el('salesTbl').querySelector('tbody').innerHTML = sl.map(function(s){
+      return '<tr><td>'+esc(s.date)+'</td><td>'+esc(s.course)+'</td><td>'+money(s.base)+'</td><td>'+money(s.discount)+'</td><td>'+money(s.paid)+'</td><td>'+esc(s.sourceLabel)+'</td><td>'+num(s.pct)+'%</td><td>'+money(s.share)+'</td><td>'+money(s.site)+'</td><td>'+esc(s.statusLabel||'')+'</td></tr>';
+    }).join('');
+    el('empty').hidden = sl.length > 0;
+  }
+
+  function login(p, k){
+    return api({type:'inst_login', phone:p, pin:k}).then(function(o){
+      if(!o || !o.ok) return null;
+      cred = {phone:p, pin:k};
+      try { sessionStorage.setItem(SK, JSON.stringify(cred)); } catch(e){}
+      el('loginView').hidden = true; el('dash').hidden = false;
+      render(o);
+      return o;
+    });
+  }
+
+  el('loginForm').addEventListener('submit', function(ev){
+    ev.preventDefault();
+    var p = digits(el('tPhone').value), k = el('tPin').value.trim();
+    if(!p || !k){ say(el('tMsg'), 'اكتب الرقم والكود.', true); return; }
+    el('tBtn').disabled = true; el('tBtn').textContent = 'بنفتح...';
+    login(p, k).then(function(o){
+      el('tBtn').disabled = false; el('tBtn').textContent = 'دخول';
+      if(!o) say(el('tMsg'), 'الرقم أو الكود غلط.', true); else say(el('tMsg'), '');
+    }).catch(function(){
+      el('tBtn').disabled = false; el('tBtn').textContent = 'دخول';
+      say(el('tMsg'), 'مش قادر أوصل للسيرفر. جرّب تاني.', true);
+    });
+  });
+
+  el('outBtn').addEventListener('click', function(){
+    cred = null; try { sessionStorage.removeItem(SK); } catch(e){}
+    el('dash').hidden = true; el('loginView').hidden = false;
+  });
+
+  if(cred) login(cred.phone, cred.pin).catch(function(){});
+})();
+</script>
+</body>
+</html>
