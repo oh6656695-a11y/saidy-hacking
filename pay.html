@@ -103,6 +103,11 @@ footer{border-top:1px solid var(--line);padding:24px 0;color:var(--mut);font-siz
       <div class="field"><label for="cRef">كود إحالة من صاحبك (اختياري)</label><input id="cRef" maxlength="12" autocomplete="off" style="direction:ltr;text-align:left" placeholder="BGXXXXX"></div>
       <div class="field" style="align-self:end"><button type="button" id="cBtn" style="width:100%">احسب</button></div>
     </div>
+    <div class="field" style="margin-top:6px"><label style="display:flex;gap:8px;align-items:center;cursor:pointer"><input type="checkbox" id="cUse" style="width:auto"> استخدم رصيد الإحالة بتاعي</label></div>
+    <div class="grid" id="cCred" style="display:none">
+      <div class="field"><label for="cPhone">رقم الواتساب</label><input id="cPhone" inputmode="numeric" maxlength="14" autocomplete="off" style="direction:ltr;text-align:left" placeholder="01xxxxxxxxx"></div>
+      <div class="field"><label for="cCode">كود التفعيل بتاعك</label><input id="cCode" maxlength="20" autocomplete="off" style="direction:ltr;text-align:left" placeholder="SH-XXXX-XXXX"><div class="hint" style="color:var(--mut);font-size:13px;margin-top:5px">للتأكد إن الرصيد بتاعك.</div></div>
+    </div>
     <div class="out" id="cOut"></div>
     <div class="hint" style="color:var(--mut);font-size:13px;margin-top:8px">بيتطبّق خصم واحد بس (الأعلى). الخصم بيتأكد من السيرفر وقت الطلب.</div>
   </div>
@@ -191,6 +196,9 @@ form.addEventListener('submit', async (e) => {
     wallet: document.getElementById('wallet').value.trim(),
     ref: document.getElementById('ref').value.trim(),
     refcode: document.getElementById('cRef').value.trim(),
+    usecredit: document.getElementById('cUse').checked,
+    cphone: document.getElementById('cPhone').value.trim(),
+    ccode: document.getElementById('cCode').value.trim().toUpperCase(),
     coupon: document.getElementById('cCoupon').value.trim(),
     page: location.href
   };
@@ -233,6 +241,8 @@ form.addEventListener('submit', async (e) => {
   var saved = ''; try { saved = localStorage.getItem('bg_ref') || ''; } catch (e) {}
   if (mm) { saved = mm[1].toUpperCase().slice(0, 12); try { localStorage.setItem('bg_ref', saved); } catch (e) {} }
   if (saved) { $('cRef').value = saved; var b = $('refBanner'); b.style.display = 'block'; b.textContent = 'جاي من رابط إحالة. اختار كورسك واضغط «احسب» عشان تشوف الخصم.'; }
+  $('cUse').addEventListener('change', function () { $('cCred').style.display = this.checked ? 'grid' : 'none'; });
+  try { var ss = JSON.parse(sessionStorage.getItem('bg_acct_v1') || 'null'); if (ss) { $('cPhone').value = ss.phone; $('cCode').value = ss.code; } } catch (e) {}
   cSel.addEventListener('change', function () { fSel.value = cSel.value; });
   fSel.addEventListener('change', function () { cSel.value = fSel.value; });
   var last = null;
@@ -242,19 +252,20 @@ form.addEventListener('submit', async (e) => {
     var h = '';
     if (!q.base) { out.innerHTML = 'اختار الكورس الأول.'; return; }
     h += 'المطلوب تحويله: <b class="big">' + q.final + '</b> جنيه';
-    if (q.pct) h += '<s>' + q.base + '</s> (خصم ' + q.pct + '٪)';
+    if (q.pct || q.credit) h += '<s>' + q.base + '</s>' + (q.pct ? ' (خصم ' + q.pct + '٪)' : '') + (q.credit ? ' (رصيد ' + q.credit + ' جنيه)' : '');
     var warn = [];
     var E = { invalid: 'الكود ده مش صحيح', expired: 'الكوبون انتهى', not_started: 'الكوبون لسه ما بدأش', limit_reached: 'الكوبون خلص عدد مرات استخدامه', wrong_course: 'الكوبون ده مش لهذا الكورس', busy: 'محاولات كتير، جرّب بعد شوية', not_stacked: 'اتطبّق الخصم الأعلى بس', self: 'مينفعش تستخدم كود الإحالة بتاعك' };
     if (q.couponError && $('cCoupon').value.trim()) warn.push('الكوبون: ' + (E[q.couponError] || 'مش صالح'));
     if (q.refError && $('cRef').value.trim()) warn.push('كود الإحالة: ' + (E[q.refError] || 'مش صحيح'));
+    if (q.creditError && $('cUse').checked) warn.push('الرصيد: ' + ({ no_balance: 'مفيش رصيد متاح', code_not_found: 'الكود مش صحيح', phone_mismatch: 'الرقم مش مطابق للكود', not_confirmed: 'الكود لسه مش مفعّل', bad_format: 'راجع الرقم والكود', missing_fields: 'اكتب الرقم والكود', busy: 'محاولات كتير' }[q.creditError] || 'مش متاح'));
     if (warn.length) h += '<div class="warn">' + warn.join(' · ') + '</div>';
     out.innerHTML = h;
-    var ql = $('quoteLine'); ql.style.display = 'block'; $('quoteTxt').textContent = 'المبلغ اللي لازم تحوّله: ' + q.final + ' جنيه' + (q.pct ? ' (بعد خصم ' + q.pct + '٪)' : '') + '.';
+    var ql = $('quoteLine'); ql.style.display = 'block'; $('quoteTxt').textContent = 'المبلغ اللي لازم تحوّله: ' + q.final + ' جنيه' + (q.pct ? ' (بعد خصم ' + q.pct + '٪)' : '') + (q.credit ? ' (بعد رصيد ' + q.credit + ' جنيه)' : '') + '.';
   }
   $('cBtn').addEventListener('click', function () {
     if (!cSel.value) { show({ base: 0 }, true); return; }
     var btn = $('cBtn'); btn.disabled = true;
-    fetch(ORDERS_ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ type: 'quote', course: cSel.value, refcode: $('cRef').value.trim(), coupon: $('cCoupon').value.trim(), whatsapp: $('whatsapp').value.trim(), wallet: $('wallet').value.trim(), email: $('email').value.trim() }) })
+    fetch(ORDERS_ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ type: 'quote', course: cSel.value, refcode: $('cRef').value.trim(), coupon: $('cCoupon').value.trim(), usecredit: $('cUse').checked, cphone: $('cPhone').value.trim(), ccode: $('cCode').value.trim().toUpperCase(), whatsapp: $('whatsapp').value.trim(), wallet: $('wallet').value.trim(), email: $('email').value.trim() }) })
       .then(function (r) { return r.json(); })
       .then(function (q) { btn.disabled = false; show(q, !!(q && q.ok)); })
       .catch(function () { btn.disabled = false; show(null, false); });

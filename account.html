@@ -176,14 +176,14 @@ gtag('config', 'G-FD4Q44883E');
     $('certsBox').innerHTML=ch;
     var link=BG.pageUrl('pay.html?ref='+encodeURIComponent(o.refCode));
     var r=o.refs;
-    var rh='<p style="color:var(--ink-soft);font-size:.95rem">كل شخص يشتري بكودك ياخد خصم <b>'+o.buyerPct+'٪</b>، وانت بتاخد مكافأة <b>'+o.rewardPct+'٪</b> من سعر شرائه بعد ما التحويل يتأكد.</p>'
-      +'<div class="stats3"><div><b>'+r.count+'</b><span>إحالة ناجحة</span></div><div><b>'+r.pending+'</b><span>مستنية تأكيد</span></div><div><b>'+r.balance+'</b><span>رصيدك (جنيه)</span></div></div>'
+    var rh='<p style="color:var(--ink-soft);font-size:.95rem">كل شخص يشتري بكودك ياخد خصم <b>'+o.buyerPct+'٪</b>، وانت بتاخد <b>'+o.rewardPct+'٪</b> من سعر شرائه <b>رصيد خصم</b> بتخصمه من شراءك الجاي، بعد ما التحويل يتأكد.</p>'
+      +'<div class="stats3"><div><b>'+r.count+'</b><span>إحالة ناجحة</span></div><div><b>'+r.pending+'</b><span>مستنية تأكيد</span></div><div><b>'+r.balance+'</b><span>رصيد الخصم (جنيه)</span></div></div>'
       +'<div class="fld"><span>كودك</span><div class="codebox"><input readonly id="refCode" value="'+BG.esc(o.refCode)+'"><button class="btn sm" type="button" id="copyCode">انسخ الكود</button></div></div>'
       +'<div class="fld"><span>رابطك</span><div class="codebox"><input readonly id="refLink" value="'+BG.esc(link)+'"><button class="btn sm" type="button" id="copyLink">انسخ الرابط</button><a class="btn sm ghost" target="_blank" rel="noopener" href="https://wa.me/?text='+encodeURIComponent('اتعلم الأمن السيبراني بالعربي مع البغدادي تك. اشتري من الرابط ده وخد خصم '+o.buyerPct+'٪: '+link)+'">شارك على واتساب</a></div></div>';
     if(r.list.length){rh+='<table class="rtable"><tr><th>الاسم</th><th>الكورس</th><th>الحالة</th><th>المكافأة</th></tr>';
       r.list.forEach(function(x){rh+='<tr><td>'+BG.esc(x.name)+'</td><td>'+BG.esc(x.course)+'</td><td><span class="pillx '+(x.status==='تم'?'ok':'')+'">'+BG.esc(x.status==='تم'?'اتأكدت':x.status)+'</span></td><td>'+x.reward+'</td></tr>'});
       rh+='</table>';}
-    rh+='<p class="mini" style="margin-top:12px">المكافأة بتتحسب بعد تأكيد تحويل صاحبك، وبتتصرف بالتواصل معانا على واتساب.</p>';
+    rh+='<p class="mini" style="margin-top:12px">الرصيد بيظهر بعد تأكيد تحويل صاحبك، وبتستخدمه من صفحة <a href="pay.html" style="color:var(--accent)">الدفع</a> بخانة «استخدم رصيدي». مش بيتحوّل فلوس.</p>';
     $('refBox').innerHTML=rh;
   }
   document.addEventListener('click',function(e){
