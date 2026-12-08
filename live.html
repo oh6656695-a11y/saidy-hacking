@@ -157,7 +157,7 @@ gtag('config', 'G-FD4Q44883E');
   lg.addEventListener('submit',function(e){
     e.preventDefault();
     var phone=BG.digits(document.getElementById('lPhone').value),code=document.getElementById('lCode').value.trim().toUpperCase();
-    if(!/^01[0-9]{9}$/.test(phone)||!/^SH-[A-Z0-9]{4}-[A-Z0-9]{4}$/.test(code)){BG.say(lm,BG.ERR.bad_format,'err');return}
+    if(!/^01[0-9]{9}$/.test(phone)||!/^(SH-[A-Z0-9]{4}-[A-Z0-9]{4}|[0-9]{4,10})$/.test(code)){BG.say(lm,BG.ERR.bad_format,'err');return}
     BG.say(lm,'بنتحقق...','');
     BG.api({type:'acct',phone:phone,code:code}).then(function(o){
       if(o&&o.ok){BG.setSession({phone:phone,code:code});BG.say(lm,'اتسجّل دخولك.','ok');load({phone:phone,code:code})}

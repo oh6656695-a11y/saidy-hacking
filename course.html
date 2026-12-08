@@ -682,7 +682,7 @@ var LOGO = "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAQDAwQDAwQEB
     e.preventDefault();
     var code = document.getElementById('actCode').value.trim().toUpperCase();
     var phone = digits(document.getElementById('actPhone').value);
-    if (!/^SH-[A-Z0-9]{4}-[A-Z0-9]{4}$/.test(code)) { say(gMsg, 'صيغة الكود غلط. شكله SH-XXXX-XXXX.', 'err'); return; }
+    if (!/^(SH-[A-Z0-9]{4}-[A-Z0-9]{4}|[0-9]{4,10})$/.test(code)) { say(gMsg, 'صيغة الكود غلط. شكله SH-XXXX-XXXX.', 'err'); return; }
     if (!/^01[0-9]{9}$/.test(phone)) { say(gMsg, 'اكتب رقم الواتساب كامل: 11 رقم يبدأ بـ01.', 'err'); return; }
     login(code, phone, gBtn);
   });

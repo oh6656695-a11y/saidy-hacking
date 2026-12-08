@@ -136,7 +136,7 @@ gtag('config', 'G-FD4Q44883E');
       var msg=document.getElementById('rvMsg'),btn=document.getElementById('rvBtn');
       var phone=BG.digits(document.getElementById('rvPhone').value),code=document.getElementById('rvCode').value.trim().toUpperCase(),text=document.getElementById('rvText').value.trim();
       if(text.length<8){BG.say(msg,'اكتب رأي أطول شوية.','err');return}
-      if(!/^01[0-9]{9}$/.test(phone)||!/^SH-[A-Z0-9]{4}-[A-Z0-9]{4}$/.test(code)){BG.say(msg,BG.ERR.bad_format,'err');return}
+      if(!/^01[0-9]{9}$/.test(phone)||!/^(SH-[A-Z0-9]{4}-[A-Z0-9]{4}|[0-9]{4,10})$/.test(code)){BG.say(msg,BG.ERR.bad_format,'err');return}
       btn.disabled=true;
       BG.api({type:'treview',teacher:id,phone:phone,code:code,text:text,rating:rating}).then(function(r){
         btn.disabled=false;
