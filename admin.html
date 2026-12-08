@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>لوحة التحكم | البغدادي تك</title>
+<meta name="theme-color" content="#0B1512">
+<link rel="preload" href="plex-ar-arabic-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="plex-ar-arabic-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="app.css">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<style>
+.tblwrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+table.t{width:100%;border-collapse:collapse;font-size:.82rem;min-width:640px}
+table.t th,table.t td{padding:8px 6px;border-bottom:1px solid rgba(255,255,255,.08);text-align:right;white-space:nowrap}
+table.t th{opacity:.7;font-weight:600}
+.tot{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-bottom:18px}
+.tot div{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:12px;padding:12px}
+.tot span{display:block;font-size:.76rem;opacity:.7;margin-bottom:6px}
+.tot b{font-size:1.15rem}
+.tag{background:rgba(45,212,191,.12);color:#2dd4bf;border-radius:999px;padding:2px 9px;font-size:.76rem}
+.note{font-size:.82rem;opacity:.75;margin-top:10px}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="index.html" aria-label="البغدادي تك — الصفحة الرئيسية">
+      <b>البغدادي تك</b>
+      <span>al baghdadi tech</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="index.html">الرئيسية</a></li>
+      <li><a href="account.html">حسابي</a></li>
+      <li><a href="trainer.html">دخول المدرّبين</a></li>
+    </ul>
+    <a class="btn sm ghost" href="pay.html">اشترِ الكورس</a>
+  </div>
+</header>
+<main id="top">
+<section>
+ <div class="wrap">
+
+  <div id="loginView">
+    <span class="eyebrow">لوحة التحكم</span>
+    <h1 style="font-size:clamp(1.6rem,4.5vw,2.2rem);margin-bottom:10px">دخول <em style="font-style:normal;color:var(--accent)">الإدارة</em></h1>
+    <p class="lead" style="margin-bottom:20px">رقم واتساب المالك + كود المالك.</p>
+    <form class="panel" id="loginForm" autocomplete="off">
+      <label class="fld">رقم الواتساب<input class="ltr" id="aPhone" inputmode="numeric" placeholder="01xxxxxxxxx" maxlength="14" required></label>
+      <label class="fld">كود المالك<input class="ltr" id="aCode" placeholder="كود المالك" maxlength="20" required></label>
+      <button class="btn block" id="aBtn" type="submit">دخول</button>
+      <p class="msgbar" id="aMsg" hidden></p>
+    </form>
+  </div>
+
+  <div id="dash" hidden>
+    <div class="hello">
+      <div><span class="eyebrow">لوحة التحكم</span><h1>إجماليات المنصة</h1></div>
+      <button class="btn ghost sm" id="outBtn" type="button">خروج</button>
+    </div>
+    <div class="tot" id="totBox"></div>
+
+    <h2 class="sec-t">إضافة مدرّب</h2>
+    <form class="panel" id="addForm" autocomplete="off">
+      <label class="fld">الاسم<input id="admName" maxlength="60" required></label>
+      <label class="fld">رقم الواتساب<input class="ltr" id="admPhone" inputmode="numeric" placeholder="01xxxxxxxxx" maxlength="14" required></label>
+      <label class="fld">النسبة % (فاضي = 75)<input class="ltr" id="admPct" inputmode="numeric" placeholder="75" maxlength="3"></label>
+      <label class="fld">الكورس (اختياري)<input id="admCourse" maxlength="80" placeholder="اسم الكورس اللي بيدرّسه"></label>
+      <button class="btn" id="admAddBtn" type="submit">إضافة مدرّب</button>
+      <p class="msgbar" id="admMsg" hidden></p>
+    </form>
+
+    <h2 class="sec-t">المدرّبون</h2>
+    <div class="panel tblwrap">
+      <table class="t" id="instTbl">
+        <thead><tr><th>المعرّف</th><th>الاسم</th><th>الرقم</th><th>كود الوصول</th><th>النسبة</th><th>عدد البيعات</th><th>إجمالي المبيعات</th><th>نصيبه</th><th>المدفوع له</th><th>المستحق</th></tr></thead>
+        <tbody></tbody>
+      </table>
+      <p class="note" id="instEmpty" hidden>مفيش مدرّبين مسجلين لحد الآن.</p>
+    </div>
+
+    <h2 class="sec-t">كل البيعات</h2>
+    <div class="panel tblwrap">
+      <table class="t" id="salesTbl">
+        <thead><tr><th>التاريخ</th><th>الطالب</th><th>الكورس</th><th>الأساسي</th><th>الخصم</th><th>المدفوع</th><th>المصدر</th><th>النسبة</th><th>نصيب المدرب</th><th>نصيب الموقع</th><th>الحالة</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </div>
+
+ </div>
+</section>
+</main>
+<footer>
+  <div class="wrap foot">
+    <p>© البغدادي تك — كل الحقوق محفوظة.</p>
+    <p><a href="index.html">الرئيسية</a> · <a href="account.html">حسابي</a> · <a href="trainer.html">دخول المدرّبين</a> · <a href="admin.html">لوحة التحكم</a></p>
+  </div>
+</footer>
+<script>
+(function(){
+  var EXEC = "https://script.google.com/macros/s/AKfycbySN0tDkJ_8tcV5joEzjU0fSzX-DbrXE5ck4G8pThGdTyAJhv-qF7aeuBIpbjH2HpKO/exec";
+  var SK = 'bg_admin_v1';
+  var el = function(i){ return document.getElementById(i); };
+  var esc = function(s){ return String(s===null||s===undefined?'':s).replace(/[&<>"']/g, function(c){ return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]; }); };
+  var digits = function(v){ var map={'٠':0,'١':1,'٢':2,'٣':3,'٤':4,'٥':5,'٦':6,'٧':7,'٨':8,'٩':9}; return String(v||'').replace(/[٠-٩]/g,function(c){return map[c];}).replace(/[^0-9]/g,''); };
+  var num = function(v){ var n = Number(v); return isNaN(n) ? 0 : n; };
+  var money = function(v){ return num(v).toLocaleString('en-EG'); };
+  var cred = null;
+  try { cred = JSON.parse(sessionStorage.getItem(SK) || 'null'); } catch(e){ cred = null; }
+
+  function api(body){
+    return fetch(EXEC, { method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, body: JSON.stringify(body) })
+      .then(function(r){ return r.json(); });
+  }
+  function say(elm, txt, bad){ elm.hidden = !txt; elm.textContent = txt || ''; elm.className = 'msgbar' + (bad ? ' err' : ''); }
+  function card(label, val){ return '<div><span>'+esc(label)+'</span><b>'+esc(val)+'</b></div>'; }
+
+  function render(o){
+    var t = o.totals || {};
+    el('totBox').innerHTML =
+      card('إجمالي المبيعات', money(t.sales)) +
+      card('إجمالي نصيب المدرّبين', money(t.share)) +
+      card('المستحق لسه متدفعش', money(t.due)) +
+      card('عدد البيعات', money(t.count));
+    var ins = o.instructors || [];
+    el('instTbl').querySelector('tbody').innerHTML = ins.map(function(r){
+      return '<tr><td><span class="tag">'+esc(r.id)+'</span></td><td>'+esc(r.name)+'</td><td class="ltr">'+esc(r.phone)+'</td><td class="ltr">'+esc(r.pin)+'</td><td>'+num(r.pct)+'%</td><td>'+money(r.count)+'</td><td>'+money(r.sales)+'</td><td>'+money(r.share)+'</td><td>'+money(r.paidOut)+'</td><td>'+money(r.due)+'</td></tr>';
+    }).join('');
+    el('instEmpty').hidden = ins.length > 0;
+    var sl = o.sales || [];
+    el('salesTbl').querySelector('tbody').innerHTML = sl.map(function(s){
+      return '<tr><td>'+esc(s.date)+'</td><td>'+esc(s.name)+'</td><td>'+esc(s.course)+'</td><td>'+money(s.base)+'</td><td>'+money(s.discount)+'</td><td>'+money(s.paid)+'</td><td>'+esc(s.sourceLabel)+'</td><td>'+num(s.pct)+'%</td><td>'+money(s.share)+'</td><td>'+money(s.site)+'</td><td>'+esc(s.statusLabel||'')+'</td></tr>';
+    }).join('');
+  }
+
+  function load(){
+    if(!cred) return;
+    api({type:'inst_admin', phone: cred.phone, code: cred.code}).then(function(o){
+      if(!o || !o.ok){ cred = null; try { sessionStorage.removeItem(SK); } catch(e){} el('loginView').hidden = false; el('dash').hidden = true; say(el('aMsg'), 'الرقم أو الكود غلط.', true); return; }
+      el('loginView').hidden = true; el('dash').hidden = false;
+      render(o);
+    }).catch(function(){});
+  }
+
+  el('loginForm').addEventListener('submit', function(ev){
+    ev.preventDefault();
+    var p = digits(el('aPhone').value), c = el('aCode').value.trim();
+    if(!p || !c){ say(el('aMsg'), 'اكتب الرقم والكود.', true); return; }
+    el('aBtn').disabled = true; el('aBtn').textContent = 'بنفتح...';
+    api({type:'inst_admin', phone:p, code:c}).then(function(o){
+      el('aBtn').disabled = false; el('aBtn').textContent = 'دخول';
+      if(!o || !o.ok){ say(el('aMsg'), 'الرقم أو الكود غلط.', true); return; }
+      say(el('aMsg'), '');
+      cred = {phone:p, code:c};
+      try { sessionStorage.setItem(SK, JSON.stringify(cred)); } catch(e){}
+      el('loginView').hidden = true; el('dash').hidden = false;
+      render(o);
+    }).catch(function(){
+      el('aBtn').disabled = false; el('aBtn').textContent = 'دخول';
+      say(el('aMsg'), 'مش قادر أوصل للسيرفر. جرّب تاني.', true);
+    });
+  });
+
+  el('addForm').addEventListener('submit', function(ev){
+    ev.preventDefault();
+    if(!cred) return;
+    var nm = el('admName').value.trim(), ph = digits(el('admPhone').value), pc = digits(el('admPct').value), co = el('admCourse').value.trim();
+    if(!nm || ph.length < 9){ say(el('admMsg'), 'اكتب الاسم ورقم الواتساب.', true); return; }
+    var b = el('admAddBtn'); b.disabled = true; b.textContent = 'بنضيف...';
+    api({type:'inst_admin', phone: cred.phone, code: cred.code, action:'add', name:nm, newPhone:ph, pct:pc, course:co}).then(function(o){
+      b.disabled = false; b.textContent = 'إضافة مدرّب';
+      if(!o || !o.ok){ say(el('admMsg'), 'مش قادر أضيف. راجع البيانات.', true); return; }
+      var a = o.added || {};
+      say(el('admMsg'), 'تمت الإضافة: ' + a.name + ' — المعرّف ' + a.id + ' — كود الدخول ' + a.pin + ' — النسبة ' + a.pct + '%');
+      el('admName').value = ''; el('admPhone').value = ''; el('admPct').value = ''; el('admCourse').value = '';
+      render(o);
+    }).catch(function(){
+      b.disabled = false; b.textContent = 'إضافة مدرّب';
+      say(el('admMsg'), 'مش قادر أوصل للسيرفر.', true);
+    });
+  });
+
+  el('outBtn').addEventListener('click', function(){
+    cred = null; try { sessionStorage.removeItem(SK); } catch(e){}
+    el('dash').hidden = true; el('loginView').hidden = false;
+  });
+
+  load();
+})();
+</script>
+</body>
+</html>
