@@ -22,6 +22,7 @@
   var LIMIT_MSG = 'حاول بعد شوية — وصلت لحد الرسايل المسموح بيها النهاردة. لو محتاج حاجة دلوقتي كلّمنا على واتساب ' + WA + '.';
   var NET_MSG = 'مش قادر أوصل للسيرفر دلوقتي. جرّب تاني بعد شوية، أو كلّمنا على واتساب ' + WA + '.';
   var BAD_MSG = 'معلش، حصلت مشكلة مؤقتة. جرّب تاني بعد شوية أو كلّمنا على واتساب ' + WA + '.';
+  var BUSY_MSG = 'الخدمة مشغولة شوية دلوقتي. جرّب تاني بعد لحظة، أو كلّمنا على واتساب ' + WA + '.';
   var CHIPS = ['أسعار الكورسات', 'إزاي أشتري وأفعّل؟', 'التحقق من شهادة', 'انضم كمدرّس'];
 
   function uid() {
@@ -227,11 +228,18 @@
       sendBtn.disabled = true;
       var t = typing();
       var msgsOut = hist.filter(function (m) { return m.role === 'user' || m.role === 'model'; }).slice(-12);
+      var ctl = (typeof AbortController === 'function') ? new AbortController() : null;
+      var timer = null, timedOut = false;
+      if (ctl) {
+        timer = setTimeout(function () { timedOut = true; try { ctl.abort(); } catch (e) {} }, 30000);
+      }
       fetch(API, {
         method: 'POST',
         headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-        body: JSON.stringify({ type: 'chat', vid: vid, messages: msgsOut })
+        body: JSON.stringify({ type: 'chat', vid: vid, messages: msgsOut }),
+        signal: ctl ? ctl.signal : undefined
       }).then(function (r) { return r.json(); }).then(function (o) {
+        if (timer) { clearTimeout(timer); timer = null; }
         if (t.parentNode) t.parentNode.removeChild(t);
         busy = false; sendBtn.disabled = false;
         var reply = (o && typeof o.reply === 'string' && o.reply.trim()) ? o.reply.trim() : '';
@@ -250,9 +258,10 @@
         }
         input.focus();
       }).catch(function () {
+        if (timer) { clearTimeout(timer); timer = null; }
         if (t.parentNode) t.parentNode.removeChild(t);
         busy = false; sendBtn.disabled = false;
-        bubble(NET_MSG, 'bot', 'err');
+        bubble(timedOut ? BUSY_MSG : NET_MSG, 'bot', 'err');
       });
     }
 
