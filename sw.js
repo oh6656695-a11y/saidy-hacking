@@ -2,14 +2,14 @@
    HTML: network-first (so a new deploy always wins when online)
    assets: cache-first
    bump CACHE_VERSION on every deploy to drop old caches */
-const CACHE_VERSION = 'albaghdadi-v2';
+const CACHE_VERSION = 'albaghdadi-v3';
 const ASSETS = [
   './', './index.html', './pay.html', './faq.html', './curriculum.html', './check.html',
   './course.html', './certificate.html', './testimonials.html', './articles.html',
   './is-my-phone-hacked.html', './protect-accounts-10-minutes.html', './ethical-hacking-tools-2026.html',
   './join.html', './site.css', './legacy.css', './pwa.js',
   './me.webp', './og.jpg', './icon-192.png', './icon-512.png', './manifest.json',
-  './fonts/plex-ar-arabic-400.woff2', './fonts/plex-ar-arabic-700.woff2'
+  './plex-ar-arabic-400.woff2', './plex-ar-arabic-700.woff2'
 ];
 
 self.addEventListener('install', (e) => {
