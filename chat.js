@@ -77,6 +77,7 @@
     '.bgt-typing i{width:6px;height:6px;border-radius:50%;background:var(--muted,#6C7B73);opacity:.45;animation:bgtp 1.1s infinite}',
     '.bgt-typing i:nth-child(2){animation-delay:.18s}',
     '.bgt-typing i:nth-child(3){animation-delay:.36s}',
+    '.bgt-wait{font-size:12px;color:var(--muted,#6C7B73);margin-inline-start:8px}',
     '@keyframes bgtp{0%,60%,100%{opacity:.3;transform:translateY(0)}30%{opacity:1;transform:translateY(-2px)}}',
     '.bgt-chips{display:flex;gap:6px;flex-wrap:wrap;padding:0 12px 8px;background:var(--paper,#FBFAF7);flex-shrink:0}',
     '.bgt-chips button{border:1px solid var(--line-2,#CBD5CD);background:var(--surface,#fff);color:var(--ink-soft,#38463F);border-radius:999px;padding:6px 11px;font-size:.78rem;font-family:inherit;cursor:pointer}',
@@ -226,13 +227,21 @@
       saveHist();
       busy = true;
       sendBtn.disabled = true;
+      input.placeholder = 'بيجهّز الرد…';
       var t = typing();
       var msgsOut = hist.filter(function (m) { return m.role === 'user' || m.role === 'model'; }).slice(-12);
       var ctl = (typeof AbortController === 'function') ? new AbortController() : null;
       var timer = null, timedOut = false;
       if (ctl) {
-        timer = setTimeout(function () { timedOut = true; try { ctl.abort(); } catch (e) {} }, 30000);
+        timer = setTimeout(function () { timedOut = true; try { ctl.abort(); } catch (e) {} }, 60000);
       }
+      var waitTimer = setTimeout(function () {
+        var lb = document.getElementById('bgt-typing');
+        if (!lb || lb.getAttribute('data-wait')) return;
+        lb.setAttribute('data-wait', '1');
+        lb.appendChild(el('span', 'bgt-wait', 'لسه بيفكر… الرد ممكن ياخد لحد دقيقة'));
+        atBottom();
+      }, 8000);
       fetch(API, {
         method: 'POST',
         headers: { 'Content-Type': 'text/plain;charset=utf-8' },
@@ -240,6 +249,8 @@
         signal: ctl ? ctl.signal : undefined
       }).then(function (r) { return r.json(); }).then(function (o) {
         if (timer) { clearTimeout(timer); timer = null; }
+        if (waitTimer) { clearTimeout(waitTimer); waitTimer = null; }
+        input.placeholder = 'اكتب سؤالك هنا…';
         if (t.parentNode) t.parentNode.removeChild(t);
         busy = false; sendBtn.disabled = false;
         var reply = (o && typeof o.reply === 'string' && o.reply.trim()) ? o.reply.trim() : '';
@@ -259,6 +270,8 @@
         input.focus();
       }).catch(function () {
         if (timer) { clearTimeout(timer); timer = null; }
+        if (waitTimer) { clearTimeout(waitTimer); waitTimer = null; }
+        input.placeholder = 'اكتب سؤالك هنا…';
         if (t.parentNode) t.parentNode.removeChild(t);
         busy = false; sendBtn.disabled = false;
         bubble(timedOut ? BUSY_MSG : NET_MSG, 'bot', 'err');
