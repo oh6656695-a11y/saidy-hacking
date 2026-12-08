@@ -2,7 +2,7 @@
    HTML: network-first (so a new deploy always wins when online)
    assets: cache-first
    bump CACHE_VERSION on every deploy to drop old caches */
-const CACHE_VERSION = 'albaghdadi-v9';
+const CACHE_VERSION = 'albaghdadi-v10';
 const ASSETS = [
   './', './index.html', './pay.html', './faq.html', './curriculum.html', './check.html',
   './course.html', './certificate.html', './testimonials.html', './articles.html',
