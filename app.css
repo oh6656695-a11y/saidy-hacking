@@ -45,6 +45,11 @@
 .liveitem h3{font-size:1.08rem}
 .liveitem .when{font-size:.9rem;color:var(--ink-soft)}
 .empty{border:1px dashed var(--line-2);border-radius:var(--radius);padding:30px;text-align:center;color:var(--muted)}
+.tempty{grid-column:1/-1;display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:46px 24px}
+.tempty .ico{width:62px;height:62px;border-radius:50%;background:var(--accent-wash);color:var(--accent);display:grid;place-items:center;border:1px solid #CFE3D7;margin-bottom:4px}
+.tempty h3{font-size:1.15rem}
+.tempty p{max-width:54ch;color:var(--ink-soft);line-height:1.9;font-size:.95rem}
+.tempty .btn{margin-top:8px}
 .starpick{display:flex;gap:6px;direction:ltr;justify-content:flex-end}
 .starpick button{background:none;border:0;font-size:1.6rem;color:var(--line-2);cursor:pointer;padding:0 2px}
 .starpick button.on{color:#C98A12}

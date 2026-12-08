@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>الفرق بين لينكس وويندوز للمبتدئ: أنهي واحد تتعلمه؟ | البغدادي تك</title>
+<meta name="description" content="الفرق بين لينكس وويندوز بالأوامر المقابلة لبعض، وإزاي تجرب لينكس من غير ما تمسح ويندوز (WSL2 أو جهاز افتراضي)، وأنهي واحد يفيدك في الأمن السيبراني.">
+<link rel="canonical" href="https://oh6656695-a11y.github.io/saidy-hacking/linux-vs-windows-beginner.html">
+<link rel="preload" href="plex-ar-arabic-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="plex-ar-arabic-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="site.css">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0B1512">
+<meta property="og:title" content="الفرق بين لينكس وويندوز للمبتدئ: أنهي واحد تتعلمه؟ | البغدادي تك">
+<meta property="og:description" content="الفرق بين لينكس وويندوز بالأوامر المقابلة لبعض، وإزاي تجرب لينكس من غير ما تمسح ويندوز (WSL2 أو جهاز افتراضي)، وأنهي واحد يفيدك في الأمن السيبراني.">
+<meta property="og:image" content="https://oh6656695-a11y.github.io/saidy-hacking/og.jpg">
+<meta property="og:url" content="https://oh6656695-a11y.github.io/saidy-hacking/linux-vs-windows-beginner.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="البغدادي تك">
+<meta property="og:locale" content="ar_EG">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="الفرق بين لينكس وويندوز للمبتدئ: أنهي واحد تتعلمه؟ | البغدادي تك">
+<meta name="twitter:description" content="الفرق بين لينكس وويندوز بالأوامر المقابلة لبعض، وإزاي تجرب لينكس من غير ما تمسح ويندوز (WSL2 أو جهاز افتراضي)، وأنهي واحد يفيدك في الأمن السيبراني.">
+<meta name="twitter:image" content="https://oh6656695-a11y.github.io/saidy-hacking/og.jpg">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "الفرق بين لينكس وويندوز للمبتدئ: أنهي واحد تتعلمه؟", "description": "الفرق بين لينكس وويندوز بالأوامر المقابلة لبعض، وإزاي تجرب لينكس من غير ما تمسح ويندوز (WSL2 أو جهاز افتراضي)، وأنهي واحد يفيدك في الأمن السيبراني.", "inLanguage": "ar-EG", "datePublished": "2026-12-08", "dateModified": "2026-12-08", "author": {"@type": "Person", "name": "محمد هاني فؤاد عبد الغني"}, "publisher": {"@type": "Organization", "name": "البغدادي تك"}, "mainEntityOfPage": "https://oh6656695-a11y.github.io/saidy-hacking/linux-vs-windows-beginner.html"}</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-FD4Q44883E"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-FD4Q44883E');
+</script>
+<script data-goatcounter="https://saidy.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<style>
+.art{max-width:760px}
+.art h1 em{font-style:normal;color:var(--accent)}
+.art .meta2{font-size:.9rem;color:var(--muted);margin:10px 0 26px;display:flex;flex-wrap:wrap;gap:6px 16px}
+.art p{margin:0 0 16px;color:var(--ink-soft);line-height:2}
+.art h3{margin:32px 0 10px;font-size:1.25rem}
+.art ul{margin:0 0 18px;padding-inline-start:24px;color:var(--ink-soft);line-height:2}
+.art li{margin-bottom:6px}
+.art a{color:var(--accent);text-decoration:underline;text-underline-offset:3px}
+.art pre{direction:ltr;text-align:left;background:var(--dark);color:#D7EFE4;padding:14px 16px;border-radius:var(--radius-sm);overflow-x:auto;font-family:var(--mono);font-size:.9rem;line-height:1.7;margin:0 0 18px;white-space:pre}
+.art code{unicode-bidi:isolate}
+.art .cta-row{margin-top:30px;display:flex;flex-wrap:wrap;gap:10px}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="index.html" aria-label="الصعيدي — الصفحة الرئيسية">
+      <b>البغدادي تك</b>
+      <span>al baghdadi tech</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="index.html#courses">الكورسات</a></li>
+      <li><a href="index.html#learn">المنهج</a></li>
+      <li><a href="index.html#how">إزاي تشتري</a></li>
+      <li><a href="index.html#about">عن المدرّب</a></li>
+      <li><a href="index.html#faq">أسئلة شائعة</a></li>
+      <li><a href="check.html">افحص هاتفك</a></li>
+      <li><a href="join.html">انضم كمدرّس</a></li>
+    </ul>
+    <a class="btn sm" href="pay.html">اشترِ الكورس</a>
+  </div>
+</header>
+<main id="top">
+<section>
+  <div class="wrap">
+    <article class="art">
+      <span class="eyebrow">لينكس وويندوز</span>
+      <h1>الفرق بين <em>لينكس</em> وويندوز للمبتدئ: أنهي واحد تتعلمه؟</h1>
+      <div class="meta2"><span>تاريخ النشر: <time datetime="2026-12-08">2026-12-08</time></span><span>الكاتب: محمد هاني فؤاد عبد الغني</span></div>
+<p>الفرق الأساسي بين لينكس وويندوز إن ويندوز مبني عشان يشتغل بالفأرة ويخبي التفاصيل، ولينكس مبني عشان تتحكم في كل حاجة بالأوامر ويوريك التفاصيل. ولو هتشتغل في الأمن السيبراني أو البرمجة، لازم تعرف الاتنين، بس هتقعد في لينكس أكتر. والخبر الكويس: مش لازم تمسح ويندوز عشان تتعلمه.</p>
+
+<h3>مقارنة سريعة</h3>
+<ul>
+<li><b>السعر والترخيص:</b> أغلب توزيعات لينكس مجانية ومفتوحة المصدر. ويندوز بترخيص مدفوع.</li>
+<li><b>الواجهة:</b> الاتنين ليهم واجهة رسومية. في لينكس الطرفية جزء أساسي من الشغل اليومي.</li>
+<li><b>الألعاب وبرامج الأوفيس والتصميم:</b> أغلبها على ويندوز. على لينكس فيه بدائل، بس مش دايمًا زي بعض.</li>
+<li><b>السيرفرات:</b> أغلب السيرفرات اللي بتشغّل مواقع على الإنترنت شغالة بلينكس.</li>
+<li><b>الصلاحيات:</b> لينكس بيفصل بين المستخدم العادي والمدير (root)، وبتحتاج <code>sudo</code> لأي تعديل على النظام.</li>
+</ul>
+
+<h3>نظام الملفات</h3>
+<p>في ويندوز عندك أقراص: <code>C:\Users\Ahmed\Documents</code>. في لينكس كل حاجة تحت جذر واحد اسمه <code>/</code>:</p>
+<pre>/home/ahmed     # your personal files
+/etc            # configuration files
+/var/log        # logs
+/tmp            # temporary files</pre>
+<p>ولاحظ إن لينكس بيفرّق بين الحروف الكبيرة والصغيرة: <code>Report.txt</code> غير <code>report.txt</code>.</p>
+
+<h3>الأوامر المقابلة لبعض</h3>
+<p>دي الأوامر اللي هتستخدمها كل يوم. على الشمال ويندوز (CMD)، وعلى اليمين لينكس:</p>
+<pre>dir                  ls -l
+cd folder            cd folder
+copy a.txt b.txt     cp a.txt b.txt
+del a.txt            rm a.txt
+type a.txt           cat a.txt
+findstr "error" f    grep "error" f
+ipconfig             ip a
+tasklist             ps aux
+netstat -ano         ss -tulpn
+cls                  clear</pre>
+<p>ويندوز كمان فيه PowerShell، وهو أقوى من CMD وأقرب لمنطق لينكس. لو هتشتغل على ويندوز في مجال الأمن، تعلمه.</p>
+
+<h3>تثبيت البرامج</h3>
+<p>في ويندوز بتنزّل ملف exe من موقع وتضغط Next. في لينكس بتستخدم مدير حزم. على Ubuntu وDebian:</p>
+<pre>sudo apt update
+sudo apt install nmap wireshark</pre>
+<p>الفايدة إن التحديث والتنزيل من مصدر واحد موثوق، فاحتمال تنزّل برنامج مفخخ أقل. وفي ويندوز 10 و11 فيه كمان أداة <code>winget</code>:</p>
+<pre>winget install Python.Python.3.12</pre>
+
+<h3>الصلاحيات في لينكس بمثال</h3>
+<p>لو كتبت <code>ls -l</code> هتشوف سطور زي ده:</p>
+<pre>-rwxr-xr-- 1 ahmed users 1204 Dec 8 notes.sh</pre>
+<p>أول حرف نوع الملف (شرطة يعني ملف عادي). بعده تلات مجموعات: صاحب الملف (<code>rwx</code> يقرا ويكتب وينفذ)، والمجموعة (<code>r-x</code> تقرا وتنفذ بس)، وباقي الناس (<code>r--</code> تقرا بس). لو عايز تدي نفسك صلاحية تنفيذ على سكربت:</p>
+<pre>chmod +x notes.sh
+./notes.sh</pre>
+<p>ده من أهم المفاهيم الأمنية، لأن أغلب مشاكل الأذونات الغلط بتتحول لثغرة. ملف إعدادات فيه باسورد وصلاحيته مفتوحة لكل المستخدمين، مثال حقيقي بيتكرر كتير.</p>
+
+<h3>الفرق في طريقة التفكير</h3>
+<p>في ويندوز غالبًا بتدوس على زرار وتشوف النتيجة. في لينكس بتكتب أمر وتشوف النتيجة، وتقدر تربط أوامر ببعض بالرمز <code>|</code>. مثال: عدد الملفات في فولدر:</p>
+<pre>ls | wc -l</pre>
+<p>أو عدد الاتصالات المفتوحة على جهازك:</p>
+<pre>ss -tun | wc -l</pre>
+<p>ربط الأوامر ببعض هو اللي بيخلي مستخدم لينكس سريع في الشغل المتكرر، وهو نفسه أساس السكربتات اللي بتكتبها بعد كده.</p>
+
+<h3>الأمان: حقيقة وخرافة</h3>
+<p>مش حقيقي إن لينكس "مفيهوش فيروسات". هو بيتعرض لهجمات أقل على أجهزة المستخدمين لأن أغلب البرمجيات الخبيثة موجهة لويندوز لأنه الأكتر انتشارًا. لكن سيرفرات لينكس بتتهاجم طول الوقت. وكمان مش حقيقي إن ويندوز "مخترق دايمًا". نظام محدّث ومعاه تحقق بخطوتين وحساب غير مدير للاستخدام اليومي بيقلل أغلب المشاكل.</p>
+<p>الفرق الحقيقي في سلوكك انت: اللي بيثبت برامج مكركة من أي موقع هيتصاب على أي نظام.</p>
+
+<h3>أنهي واحد تتعلمه للأمن السيبراني</h3>
+<p>الاتنين، بس بالترتيب ده:</p>
+<ul>
+<li><b>لينكس:</b> لأن أغلب أدوات الاختبار والسيرفرات عليه.</li>
+<li><b>ويندوز:</b> لأن أغلب أجهزة الشركات عليه، وأغلب الهجمات الحقيقية بتحصل على أجهزة ويندوز وActive Directory. محلل الأمن لازم يعرف يقرا Event Viewer ويفهم الصلاحيات في ويندوز.</li>
+</ul>
+
+<h3>إزاي تجرب لينكس من غير ما تمسح ويندوز</h3>
+<p>عندك تلات طرق، من الأسهل للأصعب:</p>
+<ul>
+<li><b>WSL2:</b> يشغّل لينكس جوه ويندوز. في PowerShell بصلاحية مدير اكتب <code>wsl --install</code> وأعد التشغيل. بيثبتلك Ubuntu. مناسب للأوامر والبرمجة.</li>
+<li><b>جهاز افتراضي (VirtualBox):</b> بتشغّل لينكس كامل بواجهته في نافذة. أحسن للتمرين الأمني والمعامل. محتاج 8 جيجا رام على الأقل عشان يكون الشغل مريح.</li>
+<li><b>Dual boot:</b> تثبيت الاتنين جنب بعض. ده اللي أنصح المبتدئين ما يبدؤوش بيه، لأن غلطة في التقسيم ممكن تمسح بياناتك.</li>
+</ul>
+<p>لو هتجرب dual boot برضه، خد نسخة احتياطية كاملة الأول.</p>
+
+<h3>أنهي توزيعة لينكس تبدأ بيها</h3>
+<p>ابدأ بـ <b>Ubuntu</b>. فيه توثيق كتير وأي مشكلة هتقابلها حد حلها قبلك. بعد كام شهور، جرّب <b>Kali Linux</b> أو <b>Parrot</b> كجهاز اختبار منفصل. Kali مش نظام للاستخدام اليومي، هو مصمم عشان أدوات الأمن، فخليه في جهاز افتراضي.</p>
+
+<h3>إيه اللي هتلاحظه في أول أسبوع</h3>
+<p>أول حاجة هتفاجئك إن الباسورد مش بيظهر لما تكتبه في الطرفية (حتى مفيش نجوم). ده طبيعي، اكتبه واضغط Enter. تاني حاجة إن مفيش رسالة "تم" لما أمر ينجح. لو الأمر اشتغل من غير ما يطبع حاجة، يبقى نجح. الرسالة بتظهر بس لو في مشكلة. اتعود على ده بدل ما تفتكر إن الأمر مش شغال.</p>
+<p>وجرب تعمل بنفسك التمرين الصغير ده في طرفية لينكس:</p>
+<pre>mkdir ~/test-lab
+cd ~/test-lab
+echo "hello" > a.txt
+cat a.txt
+ls -l
+chmod 600 a.txt
+ls -l</pre>
+<p>راقب الفرق في الصلاحيات قبل وبعد <code>chmod 600</code>. بعد الأمر ده بقى الملف يتقرا ويتكتب من صاحبه بس.</p>
+
+<h3>سؤال بيتكرر: ألعاب وبرامج ويندوز</h3>
+<p>لو بتلعب أو بتستخدم برامج زي Photoshop وAutoCAD، هتفضل محتاج ويندوز. وده سبب تاني إن WSL2 أو الجهاز الافتراضي أنسب ليك من إنك تستبدل النظام. تشتغل على ويندوز زي ما انت، وتفتح لينكس جنبه وقت ما تحتاجه.</p>
+
+<h3>أخطاء شائعة</h3>
+<ul>
+<li>تثبيت Kali كنظام أساسي وانت لسه ماتعرفش الأوامر.</li>
+<li>كتابة <code>sudo rm -rf</code> من غير ما تقرا الأمر كويس. اقرا قبل ما تدوس Enter، خصوصًا لو نسخته من النت.</li>
+<li>الشغل كـ root طول الوقت.</li>
+<li>الاعتماد على الأوامر بالحفظ من غير فهم. استخدم <code>man</code> أو <code>--help</code> قبل ما تسأل: مثلًا <code>grep --help</code>.</li>
+</ul>
+
+<h3>خطوة بعد كده</h3>
+<p>لو عايز تتعلم لينكس بشكل منظم، على الموقع كورس <a href="index.html#courses">لينكس وسطر الأوامر</a> للمبتدئين، وتفاصيل باقي الكورسات في <a href="curriculum.html">المنهج</a>. ولو لسه بتبدأ في المجال كله، اقرا <a href="start-cybersecurity-from-zero-egypt.html">إزاي تبدأ في الأمن السيبراني من الصفر</a>. وإن كنت مهتم بالأدوات، <a href="ethical-hacking-tools-2026.html">أدوات الهاكينج الأخلاقي للمبتدئين</a> فيها الأدوات اللي هتستخدمها على لينكس.</p>
+
+      <div class="cta-row"><a class="btn" href="articles.html">كل المقالات</a><a class="btn" href="https://wa.me/201153413619">عندك سؤال؟ كلمني على واتساب</a></div>
+    </article>
+  </div>
+</section>
+</main>
+<footer id="pages">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <b>البغدادي تك</b>
+        <span>al baghdadi tech</span>
+        <div>كورسات تعليمية للأمن السيبراني والبرمجة. المحتوى للأغراض التعليمية والدفاعية فقط.</div>
+      </div>
+      <div>
+        <div class="foot-title">الكورسات</div>
+        <ul class="foot-links">
+          <li><a href="index.html#courses">الكورسات المتاحة</a></li>
+          <li><a href="pay.html">الأسعار والدفع</a></li>
+          <li><a href="curriculum.html">المنهج الكامل</a></li>
+          <li><a href="certificate.html">الشهادة والامتحان</a></li>
+          <li><a href="testimonials.html">آراء الطلاب</a></li>
+          <li><a href="faq.html">أسئلة شائعة</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="foot-title">محتوى مجاني</div>
+        <ul class="foot-links">
+          <li><a href="check.html">افحص هاتفك</a></li>
+          <li><a href="is-my-phone-hacked.html">هل هاتفي مخترق؟</a></li>
+          <li><a href="protect-accounts-10-minutes.html">حماية حساباتك في 10 دقايق</a></li>
+          <li><a href="ethical-hacking-tools-2026.html">أدوات الهكر الأخلاقي 2026</a></li>
+          <li><a href="articles.html">مقالات</a></li>
+          <li><a href="join.html">انضم كمدرّس</a></li>
+          <li><a href="index.html#contact">تواصل</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 البغدادي تك · جميع الحقوق محفوظة</span>
+      <span>تقديم وتصميم: محمد هاني فؤاد عبد الغني</span>
+    </div>
+  </div>
+</footer>
+<script src="pwa.js" defer></script>
+</body>
+</html>
