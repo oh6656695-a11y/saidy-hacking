@@ -8,7 +8,7 @@
   if (window.__bgtChatLoaded) return;
   window.__bgtChatLoaded = 1;
 
-  var API = 'https://script.google.com/macros/s/AKfycbxgIiFKauuwb7YUw9yDCBgxJvot3TGCuHJ6TWv50u8LiW7EbvyGn31_P9tCIx8gUd4-/exec';
+  var API = 'https://script.google.com/macros/s/AKfycbxfmyQ5iKMuC4_LMo-gdsOGJ4OSiBtXVke4432IEH38NtEshUquPnv-LO3UjzjMgU8/exec';
   var WA = '01153413619';
   var WAURL = 'https://wa.me/201153413619';
 
