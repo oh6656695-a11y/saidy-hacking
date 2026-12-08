@@ -58,3 +58,15 @@
   });
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', inject); else inject();
 })();
+
+/* ===== تحميل ويدجت مساعد البغدادي تك على كل صفحات الموقع ===== */
+(function () {
+  try {
+    if (document.querySelector('script[data-bgt-chat]')) return;
+    var s = document.createElement('script');
+    s.src = 'chat.js';
+    s.defer = true;
+    s.setAttribute('data-bgt-chat', '1');
+    document.head.appendChild(s);
+  } catch (e) {}
+})();

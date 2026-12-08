@@ -1,6 +1,6 @@
 /* مساعدات مشتركة: API + جلسة الطالب (رقم الواتساب + كود التفعيل) */
 (function () {
-  var EXEC = "https://script.google.com/macros/s/AKfycbxIjJIDsKqTqgoG2Fk8km4ScCfjCetD_N1d7-_9ANGdejOcPyMkMvW-V3R71hwqIVlf/exec";
+  var EXEC = "https://script.google.com/macros/s/AKfycbySN0tDkJ_8tcV5joEzjU0fSzX-DbrXE5ck4G8pThGdTyAJhv-qF7aeuBIpbjH2HpKO/exec";
   var SK = 'bg_acct_v1';
   var BG = window.BG = {};
   BG.api = function (body) {
