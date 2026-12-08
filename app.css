@@ -31,10 +31,17 @@
 .stats3 div{background:var(--wash);border:1px solid var(--line);border-radius:var(--radius-sm);padding:10px;text-align:center}
 .stats3 b{display:block;font-family:var(--mono);font-size:1.25rem}
 .stats3 span{font-size:.78rem;color:var(--muted)}
-.tcard{display:flex;flex-direction:column;gap:6px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:22px;transition:.15s}
+.tcard{display:flex;flex-direction:row;align-items:flex-start;gap:16px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:22px;transition:.15s}
 .tcard:hover{border-color:var(--line-2);box-shadow:var(--shadow)}
 .tcard h3{font-size:1.08rem}
 .tcard p{font-size:.92rem;color:var(--ink-soft);line-height:1.8}
+.tcard .tphoto{flex:0 0 76px;width:76px;height:76px;border-radius:50%;overflow:hidden;background:var(--accent-wash);color:var(--accent);display:grid;place-items:center;font-weight:700;font-size:1.7rem;border:1px solid #CFE3D7}
+.tcard .tphoto img{width:100%;height:100%;object-fit:cover;display:block}
+.tcard .tbody{flex:1;min-width:0;display:flex;flex-direction:column;gap:8px}
+.tcard .tbody .meta{display:flex;gap:6px;flex-wrap:wrap}
+.tcard .trate{display:flex;align-items:center;gap:6px;font-size:.88rem;color:var(--ink-soft)}
+.tcard .tmore{font-size:.88rem;font-weight:700;color:var(--accent)}
+@media(max-width:560px){.tcard{flex-direction:column;align-items:center;text-align:center}.tcard .tbody{align-items:center}.tcard .tbody .meta{justify-content:center}}
 .avatar{width:54px;height:54px;border-radius:50%;background:var(--accent-wash);color:var(--accent);display:grid;place-items:center;font-weight:700;font-size:1.3rem;border:1px solid #CFE3D7}
 .stars{color:#C98A12;letter-spacing:2px;direction:ltr;display:inline-block}
 .rev{border-bottom:1px solid var(--line);padding:14px 0}

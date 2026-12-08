@@ -114,17 +114,39 @@ gtag('config', 'G-FD4Q44883E');
   var box=document.getElementById('tList');
   BG.api({type:'pub',what:'teachers'}).then(function(o){
     if(!o||!o.ok){box.innerHTML='<div class="empty">مش قادر أحمّل المدرّسين دلوقتي. جرّب تاني بعد شوية.</div>';return}
-    if(!o.teachers.length){box.innerHTML='<div class="tempty">'
-      +'<span class="ico" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.4"/><path d="M3.4 19.2c0-3.1 2.5-5.6 5.6-5.6s5.6 2.5 5.6 5.6"/><circle cx="17.2" cy="9.6" r="2.6"/><path d="M15.6 14.4c2.7-.4 5 1.7 5 4.4"/></svg></span>'
-      +'<h3>قريبًا: أول المدرّسين بينضموا هنا</h3>'
-      +'<p>هنعرض هنا نبذة كل مدرّس وكورساته وآراء الطلبة اللي اتعلموا منه. عندك خبرة في الأمن السيبراني أو البرمجة وبتحب تشاركها؟</p>'
-      +'<a class="btn" href="join.html">قدّم كمدرّس</a>'
-      +'</div>';return}
+    if(!o.teachers.length){
+      box.innerHTML='<div class="tempty">'
+        +'<span class="ico" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.4"/><path d="M3.4 19.2c0-3.1 2.5-5.6 5.6-5.6s5.6 2.5 5.6 5.6"/><circle cx="17.2" cy="9.6" r="2.6"/><path d="M15.6 14.4c2.7-.4 5 1.7 5 4.4"/></svg></span>'
+        +'<h3>بنستقبل مدرّدين دلوقتي</h3>'
+        +'<p>أول ما يبقى عندنا مدرّس معتمد هيظهر هنا بملفه الكامل: صورته، تخصصه، سنوات خبرته، كورساته على الموقع، وتقييم الطلبة. عندك خبرة في الأمن السيبراني أو البرمجة وبتحب تشاركها؟</p>'
+        +'<a class="btn" href="join.html">قدّم كمدرّس</a>'
+        +'</div>';return;
+    }
     box.innerHTML=o.teachers.map(function(t){
-      var ini=BG.esc((t.name||'؟').trim().charAt(0));
-      return '<a class="tcard" href="teacher.html?t='+encodeURIComponent(t.id)+'"><div class="avatar">'+ini+'</div><h3>'+BG.esc(t.name)+'</h3>'
-       +'<div class="meta"><span class="chip">'+BG.esc(t.specialty)+'</span><span class="chip">'+t.years+' سنين خبرة</span>'+(t.courses?'<span class="chip price">'+t.courses+' كورس</span>':'')+'</div>'
-       +'<p>'+BG.esc(t.bio)+'</p></a>';
+      var name=String(t.name||'').trim();
+      var ini=BG.esc(name.charAt(0)||'؟');
+      var photo=t.photo||t.image||t.img||t.avatar||'';
+      var courses=t.courses;
+      var list=Array.isArray(courses)?courses.filter(function(c){return String(c||'').trim()}):[];
+      var nCourses=list.length||(Number(courses)||0);
+      var rating=Number(t.rating||t.avg||t.rating_avg||0)||0;
+      var reviews=Number(t.reviews_count||t.reviewsCount||t.reviews||0)||0;
+      var head=photo
+        ?'<div class="tphoto"><img src="'+BG.esc(photo)+'" alt="'+BG.esc(name)+'" loading="lazy" width="76" height="76"></div>'
+        :'<div class="tphoto" aria-hidden="true">'+ini+'</div>';
+      var meta='<div class="meta">'
+        +(t.specialty?'<span class="chip">'+BG.esc(t.specialty)+'</span>':'')
+        +(t.years?'<span class="chip">'+t.years+' سنين خبرة</span>':'')
+        +'</div>'
+        +(list.length?'<div class="meta">'+list.slice(0,2).map(function(c){return '<span class="chip">'+BG.esc(String(c))+'</span>'}).join('')+(list.length>2?'<span class="chip price">+'+(list.length-2)+' كورس</span>':'')+'</div>'
+          :(nCourses?'<div class="meta"><span class="chip price">'+nCourses+' كورس</span></div>':''));
+      var rate=(rating>0)
+        ?'<div class="trate"><span class="stars">'+BG.stars(Math.round(rating))+'</span><span>'+rating.toFixed(1)+(reviews?' ('+reviews+' تقييم)':'')+'</span></div>'
+        :'';
+      return '<a class="tcard" href="teacher.html?t='+encodeURIComponent(t.id)+'">'+head
+        +'<div class="tbody"><h3>'+BG.esc(name)+'</h3>'+meta+rate
+        +(t.bio?'<p>'+BG.esc(t.bio)+'</p>':'')
+        +'<span class="tmore">شوف الملف كامل ←</span></div></a>';
     }).join('');
   }).catch(function(){box.innerHTML='<div class="empty">مش قادر أوصل للسيرفر دلوقتي.</div>'});
 })();
