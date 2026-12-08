@@ -259,7 +259,7 @@ gtag('config', 'G-FD4Q44883E');
 
 <form id="gateForm">
   <div class="q"><h3><span class="qn">01</span>كود التفعيل</h3>
-    <input id="actCode" maxlength="20" autocomplete="off" placeholder="SH-XXXX-XXXX" style="width:100%;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px;color:var(--text);font-family:var(--mono);direction:ltr;text-align:center;letter-spacing:2px">
+    <input id="actCode" maxlength="20" autocomplete="off" placeholder="اكتب كود التفعيل" style="width:100%;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px;color:var(--text);font-family:var(--mono);direction:ltr;text-align:center;letter-spacing:2px">
   </div>
   <div class="q"><h3><span class="qn">02</span>رقم الواتساب اللي في الطلب</h3>
     <input id="actPhone" maxlength="20" inputmode="numeric" autocomplete="off" placeholder="01xxxxxxxxx" style="width:100%;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px;color:var(--text);font-family:var(--mono);direction:ltr;text-align:center;letter-spacing:2px">
@@ -682,7 +682,7 @@ var LOGO = "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAQDAwQDAwQEB
     e.preventDefault();
     var code = document.getElementById('actCode').value.trim().toUpperCase();
     var phone = digits(document.getElementById('actPhone').value);
-    if (!/^(SH-[A-Z0-9]{4}-[A-Z0-9]{4}|[0-9]{4,10})$/.test(code)) { say(gMsg, 'صيغة الكود غلط. شكله SH-XXXX-XXXX.', 'err'); return; }
+    if (!/^(SH-[A-Z0-9]{4}-[A-Z0-9]{4}|[0-9]{4,10})$/.test(code)) { say(gMsg, 'صيغة الكود غلط. راجع الكود اللي وصلك.', 'err'); return; }
     if (!/^01[0-9]{9}$/.test(phone)) { say(gMsg, 'اكتب رقم الواتساب كامل: 11 رقم يبدأ بـ01.', 'err'); return; }
     login(code, phone, gBtn);
   });
