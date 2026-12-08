@@ -12,10 +12,6 @@
   var WA = '01153413619';
   var WAURL = 'https://wa.me/201153413619';
 
-  var page = (location.pathname.split('/').pop() || 'index.html').toLowerCase();
-  var HIDDEN = ['certificate.html', 'course.html'];
-  if (HIDDEN.indexOf(page) >= 0) return;
-
   var VID_KEY = 'bgt_visitor_v1';
   var HIST_KEY = 'bgt_chat_v1';
   var GREET = 'أهلًا بيك في البغدادي تك 👋 أنا المساعد الآلي للموقع. اسألني عن الكورسات وأسعارها، إزاي تشتري وتفعّل، الشهادة والتحقق منها، أو الانضمام كمدرّس.';
@@ -89,7 +85,8 @@
     '.bgt-send:disabled{opacity:.55;cursor:default}',
     '.bgt-foot{font-size:.7rem;color:var(--muted,#6C7B73);text-align:center;padding:0 10px 9px;background:var(--surface,#fff);flex-shrink:0}',
     '.bgt-foot a{color:var(--accent,#0C6B4F)}',
-    '@media(max-width:560px){.bgt-panel{inset-inline:0;bottom:0;width:100%;height:80vh;height:80dvh;border-radius:18px 18px 0 0;border-bottom:0}.bgt-fab{inset-inline-end:12px;bottom:78px;width:52px;height:52px}}'
+    '@media(max-width:560px){.bgt-panel{inset-inline:0;bottom:0;width:100%;height:80vh;height:80dvh;border-radius:18px 18px 0 0;border-bottom:0}.bgt-fab{inset-inline-end:12px;bottom:78px;width:52px;height:52px}}',
+    '@media print{.bgt-fab,.bgt-panel{display:none!important}}'
   ].join('\n');
 
   function el(tag, cls, txt) {
