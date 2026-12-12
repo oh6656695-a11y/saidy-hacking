@@ -1,0 +1,508 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0B1512">
+<meta name="robots" content="noindex,nofollow">
+<title>مشاركة شاشة — البغدادي تك</title>
+<style>
+  :root{
+    --bg:#0B1512; --panel:#111f1a; --panel2:#16261f; --line:#254138;
+    --txt:#F2F6F4; --dim:#9DB2A9; --acc:#3DDC97; --acc-d:#1f9c6a; --warn:#FFB84D; --bad:#FF6B6B;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0;height:100%}
+  body{
+    background:var(--bg); color:var(--txt);
+    font-family:"Segoe UI",Tahoma,"Noto Kufi Arabic",Arial,sans-serif;
+    -webkit-text-size-adjust:100%;
+  }
+  .wrap{max-width:720px;margin:0 auto;padding:20px 16px 40px;min-height:100%}
+  h1{font-size:26px;margin:8px 0 6px;line-height:1.35}
+  p.lead{color:var(--dim);margin:0 0 22px;font-size:15px;line-height:1.7}
+  .brand{display:flex;align-items:center;gap:8px;color:var(--dim);font-size:13px;margin-bottom:10px}
+  .dot{width:9px;height:9px;border-radius:50%;background:var(--acc);display:inline-block}
+  button{font-family:inherit}
+  .btn{
+    display:block;width:100%;border:0;border-radius:14px;padding:18px 20px;
+    font-size:19px;font-weight:700;cursor:pointer;transition:transform .08s ease,filter .15s ease;
+    background:var(--acc);color:#04120C;
+  }
+  .btn:active{transform:scale(.99)}
+  .btn:disabled{opacity:.5;cursor:not-allowed}
+  .btn.ghost{background:transparent;color:var(--txt);border:1.5px solid var(--line);font-size:16px;padding:14px}
+  .btn.danger{background:var(--bad);color:#200404}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px;margin:16px 0}
+  .status{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--dim);margin:14px 0 0}
+  .status b{color:var(--txt);font-weight:600}
+  .pill{font-size:12px;padding:4px 10px;border-radius:999px;background:var(--panel2);border:1px solid var(--line);color:var(--dim)}
+  .pill.live{color:#04120C;background:var(--acc);border-color:var(--acc);font-weight:700}
+  .code{
+    direction:ltr;text-align:center;letter-spacing:.42em;font-weight:800;
+    font-size:44px;padding:16px 8px 16px 8px;border-radius:14px;
+    background:var(--panel2);border:1px dashed var(--line);color:var(--acc);
+    font-family:ui-monospace,Menlo,Consolas,monospace;user-select:all;
+  }
+  .lbl{font-size:13px;color:var(--dim);margin:0 0 8px}
+  .linkrow{display:flex;gap:8px;margin-top:6px}
+  .linkrow input{
+    flex:1;min-width:0;background:var(--panel2);border:1px solid var(--line);border-radius:12px;
+    color:var(--txt);padding:14px 12px;font-size:14px;direction:ltr;text-align:left;
+  }
+  .linkrow button{
+    border:0;border-radius:12px;background:var(--acc);color:#04120C;font-weight:700;
+    padding:0 18px;font-size:15px;cursor:pointer;white-space:nowrap;
+  }
+  .preview{position:relative;background:#000;border-radius:14px;overflow:hidden;margin-top:16px;border:1px solid var(--line)}
+  .preview video{display:block;width:100%;max-height:240px;object-fit:contain;background:#000}
+  .preview .tag{position:absolute;top:8px;right:8px;font-size:11px;background:#000a;color:#fff;padding:3px 8px;border-radius:999px}
+  .topbar{position:sticky;top:0;z-index:5;display:flex;gap:8px;align-items:center;justify-content:space-between;
+    padding:10px 0;background:linear-gradient(var(--bg) 70%,transparent)}
+  .topbar .btn{margin:0;width:auto;padding:11px 18px;font-size:15px;border-radius:12px}
+  .hint{font-size:13px;color:var(--dim);line-height:1.7;margin-top:14px}
+  .err{color:var(--bad);font-size:14px;margin-top:12px;line-height:1.6}
+  .sep{height:1px;background:var(--line);margin:22px 0}
+  .smallrow{display:flex;gap:8px;margin-top:8px}
+  .smallrow input{
+    flex:1;min-width:0;background:var(--panel2);border:1px solid var(--line);border-radius:12px;color:var(--txt);
+    padding:13px 12px;font-size:16px;text-align:center;letter-spacing:.2em;text-transform:uppercase;direction:ltr;
+  }
+  .smallrow button{border:0;border-radius:12px;background:var(--panel2);color:var(--txt);border:1px solid var(--line);
+    font-weight:700;padding:0 16px;font-size:15px;cursor:pointer}
+  /* viewer */
+  #v-watch{position:fixed;inset:0;background:#000;display:flex;flex-direction:column}
+  #v-watch .vbar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;background:#0d0d0d;border-bottom:1px solid #1c1c1c}
+  #v-watch .vbar .t{font-size:13px;color:#9aa;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  #v-watch .vbar button{border:0;border-radius:10px;padding:9px 14px;font-size:14px;font-weight:700;cursor:pointer;background:#222;color:#fff}
+  #v-watch .vbar button.close{background:var(--bad);color:#200404}
+  #v-watch .stage{flex:1;position:relative;display:flex;align-items:center;justify-content:center;min-height:0}
+  #v-watch video{width:100%;height:100%;object-fit:contain;background:#000}
+  .center{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px;text-align:center}
+  .center h2{font-size:20px;margin:0}
+  .center p{color:var(--dim);font-size:14px;line-height:1.7;margin:0;max-width:420px}
+  .center .btn{max-width:320px}
+  .bigplay{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:#000a;cursor:pointer}
+  .bigplay span{background:var(--acc);color:#04120C;font-weight:800;padding:16px 28px;border-radius:14px;font-size:17px}
+  [hidden]{display:none !important}
+  @media (max-width:420px){ .code{font-size:34px;letter-spacing:.3em} h1{font-size:22px} }
+</style>
+</head>
+<body>
+
+<!-- ===== صفحة البداية (المشارك) ===== -->
+<div class="wrap" id="v-start">
+  <div class="brand"><span class="dot"></span> البغدادي تك — مشاركة شاشة</div>
+  <h1>شارك شاشتك في ثانية</h1>
+  <p class="lead">دوس الزرار، المتصفح هيسألك تشارك إيه، وبعدها يطلعلك كود ولينك. ابعت اللينك لأي حد وهو يشوف شاشتك لايف من التليفون أو الكمبيوتر.</p>
+
+  <button class="btn" id="btn-start">ابدأ المشاركة</button>
+  <div class="err" id="start-err" hidden></div>
+
+  <p class="hint">المشاركة مابتشتغلش غير بعد ما تدوس وتختار بنفسك من نافذة المتصفح. مفيش تسجيل ومفيش تخزين، وأي وقت تدوس «إيقاف» كل حاجة بتقفل فورًا.</p>
+
+  <div class="sep"></div>
+
+  <p class="lbl">عندك كود من حد؟ اكتبه هنا واتفرج على شاشته</p>
+  <div class="smallrow">
+    <input id="join-code" maxlength="6" inputmode="latin" autocomplete="off" placeholder="ABC123" aria-label="الكود">
+    <button id="btn-join">اتفرج</button>
+  </div>
+</div>
+
+<!-- ===== المشاركة شغالة ===== -->
+<div class="wrap" id="v-share" hidden>
+  <div class="topbar">
+    <span class="pill" id="share-pill">مستني</span>
+    <button class="btn danger" id="btn-stop">إيقاف المشاركة</button>
+  </div>
+
+  <p class="lbl">الكود</p>
+  <div class="code" id="code">------</div>
+
+  <p class="lbl" style="margin-top:18px">اللينك — ابعته لأي حد</p>
+  <div class="linkrow">
+    <input id="link" readonly dir="ltr">
+    <button id="btn-copy">نسخ</button>
+  </div>
+
+  <div class="status"><span id="share-status">بنشتغل…</span></div>
+
+  <div class="preview">
+    <video id="own-video" muted autoplay playsinline></video>
+    <span class="tag">شاشتك</span>
+  </div>
+
+  <p class="hint">سيب الصفحة دي مفتوحة. أول ما حد يفتح اللينك هتشوف «متصل» هنا، وهو هيشوف شاشتك. لو قفلت الصفحة أو دُست إيقاف، المشاركة بتخلص والكود بيبطل.</p>
+</div>
+
+<!-- ===== المشاهد ===== -->
+<div id="v-watch" hidden>
+  <div class="vbar">
+    <span class="t" id="watch-status">جاهز</span>
+    <button id="btn-mute" hidden>الصوت</button>
+    <button class="close" id="btn-close">اقفل</button>
+  </div>
+  <div class="stage">
+    <video id="remote-video" autoplay playsinline></video>
+
+    <div class="center" id="watch-start">
+      <h2>هتتفرج على شاشة اللي بعتلك اللينك</h2>
+      <p>مفيش كاميرا ومفيش مايك. لو مش عايز، اقفل الصفحة وخلاص.</p>
+      <button class="btn" id="btn-watch">شوف الشاشة</button>
+    </div>
+
+    <div class="center" id="watch-wait" hidden>
+      <h2>بنوصّل…</h2>
+      <p>لو أخد وقت، اتأكد إن اللي بيشارك لسه فاتح الصفحة والكود صح.</p>
+    </div>
+
+    <div class="center" id="watch-end" hidden>
+      <h2 id="end-title">انتهت المشاركة</h2>
+      <p id="end-text">اللي كان بيشارك قفل الشاشة.</p>
+    </div>
+
+    <div class="bigplay" id="tap-play" hidden><span>دوس لتشغيل الصوت والصورة</span></div>
+  </div>
+</div>
+
+<script src="peerjs.min.js"></script>
+<script>
+(function(){
+  'use strict';
+
+  var PREFIX = 'mhshare-';
+  var ALPHABET = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'; // 32 حرف، من غير اللي بيتلخبط
+  var ICE = {iceServers:[
+    {urls:['stun:stun.l.google.com:19302','stun:stun1.l.google.com:19302']},
+    {urls:'stun:global.stun.twilio.com:3478'}
+  ]};
+
+  function $(s){ return document.querySelector(s); }
+  var views = {start:$('#v-start'), share:$('#v-share'), watch:$('#v-watch')};
+  function show(name){
+    Object.keys(views).forEach(function(k){ views[k].hidden = (k !== name); });
+    document.body.style.overflow = (name === 'watch') ? 'hidden' : '';
+  }
+
+  function newCode(){
+    var a = new Uint8Array(6), s = '', i;
+    crypto.getRandomValues(a);
+    for(i=0;i<6;i++){ s += ALPHABET[a[i] % ALPHABET.length]; }
+    return s;
+  }
+
+  var peerjsReady = (typeof Peer !== 'undefined');
+
+  /* ============ المشارك ============ */
+  var peer=null, call=null, conn=null, stream=null, code=null, starting=false;
+
+  function setShareStatus(txt, live){
+    $('#share-status').textContent = txt;
+    var p = $('#share-pill');
+    p.textContent = live ? 'متصل' : 'مستني';
+    p.className = 'pill' + (live ? ' live' : '');
+  }
+
+  function demoStream(){
+    var c = document.createElement('canvas');
+    c.width = 1280; c.height = 720;
+    var ctx = c.getContext('2d');
+    setInterval(function(){
+      ctx.fillStyle = '#0B1512'; ctx.fillRect(0,0,1280,720);
+      ctx.fillStyle = '#3DDC97';
+      ctx.font = 'bold 90px monospace'; ctx.textAlign = 'center';
+      ctx.fillText('TEST ' + new Date().toLocaleTimeString('en-GB'), 640, 340);
+      ctx.font = '40px monospace'; ctx.fillStyle = '#9DB2A9';
+      ctx.fillText('canvas demo stream', 640, 420);
+    }, 200);
+    return c.captureStream(15);
+  }
+
+  async function getStream(){
+    if(new URLSearchParams(location.search).get('demo') === '1'){ return demoStream(); }
+    if(!navigator.mediaDevices || !navigator.mediaDevices.getDisplayMedia){
+      var e = new Error('unsupported'); e.name = 'UnsupportedError'; throw e;
+    }
+    var base = {video:{frameRate:{ideal:30,max:30}}};
+    try{
+      return await navigator.mediaDevices.getDisplayMedia({video:base.video, audio:true});
+    }catch(err){
+      if(err && (err.name === 'TypeError' || err.name === 'NotSupportedError')){
+        return await navigator.mediaDevices.getDisplayMedia({video:base.video, audio:false});
+      }
+      throw err;
+    }
+  }
+
+  function startError(msg){
+    var el = $('#start-err');
+    if(!msg){ el.hidden = true; el.textContent=''; return; }
+    el.textContent = msg; el.hidden = false;
+  }
+
+  async function startShare(){
+    if(starting) return;
+    starting = true;
+    startError('');
+    var btn = $('#btn-start');
+    btn.disabled = true; btn.textContent = 'بنفتح نافذة المشاركة…';
+
+    if(!peerjsReady){
+      startError('الصفحة مش قادرة تحمّل مكتبة الاتصال. جرّب تعمل تحديث للصفحة.');
+      btn.disabled = false; btn.textContent = 'ابدأ المشاركة'; starting = false; return;
+    }
+
+    var s;
+    try{
+      s = await getStream();
+    }catch(err){
+      var n = (err && err.name) || '';
+      if(n === 'UnsupportedError'){
+        startError('المتصفح ده مش بيدعم مشاركة الشاشة من صفحة ويب. استخدم كروم أو إيدج على كمبيوتر.');
+      }else if(n === 'NotAllowedError'){
+        startError('مشاركة الشاشة اتلغت. دوس تاني لو غيرت رأيك.');
+      }else{
+        startError('حصلت مشكلة وانت بتختار الشاشة: ' + (n || err));
+      }
+      btn.disabled = false; btn.textContent = 'ابدأ المشاركة'; starting = false; return;
+    }
+
+    stream = s;
+    var vt = s.getVideoTracks()[0];
+    if(vt){ vt.addEventListener('ended', function(){ stopShare('انتهت المشاركة من المتصفح.'); }); }
+
+    code = newCode();
+    $('#code').textContent = code;
+    $('#link').value = location.origin + location.pathname.replace(/[^/]*$/, '') + '#w=' + code;
+    $('#own-video').srcObject = s;
+    show('share');
+    btn.disabled = false; btn.textContent = 'ابدأ المشاركة'; starting = false;
+
+    openPeer(1);
+  }
+
+  function openPeer(attempt){
+    if(peer){ try{ peer.destroy(); }catch(e){} }
+    peer = new Peer(PREFIX + code, {config:ICE});
+
+    peer.on('open', function(){
+      setShareStatus('مستني حد يفتح اللينك…', false);
+    });
+
+    peer.on('error', function(err){
+      var t = (err && err.type) || '';
+      if(t === 'unavailable-id' && attempt < 3){
+        code = newCode();
+        $('#code').textContent = code;
+        $('#link').value = location.origin + location.pathname.replace(/[^/]*$/, '') + '#w=' + code;
+        openPeer(attempt + 1);
+        return;
+      }
+      if(t === 'peer-unavailable') return; // مشاهد مش موجود
+      if(t === 'network' || t === 'server-error' || t === 'socket-error'){
+        setShareStatus('مشكلة في سيرفر التعارف. بنحاول تاني…', false);
+        setTimeout(function(){ if(stream) openPeer(attempt + 1); }, 4000);
+        return;
+      }
+      setShareStatus('خطأ: ' + (t || 'unknown'), false);
+    });
+
+    peer.on('connection', function(c){
+      if(conn){
+        try{ c.send({t:'busy'}); }catch(e){}
+        setTimeout(function(){ try{ c.close(); }catch(e){} }, 400);
+        return;
+      }
+      conn = c;
+      c.on('open', function(){
+        setShareStatus('متصل — بيشوف شاشتك دلوقتي', true);
+        try{ call = peer.call(c.peer, stream); }catch(e){}
+      });
+      c.on('data', function(d){ if(d && d.t === 'bye'){ dropViewer('المشاهد قفل.'); } });
+      c.on('close', function(){ dropViewer('المشاهد قفل. اللينك لسه شغال.'); });
+      c.on('error', function(){ dropViewer('المشاهد قفل. اللينك لسه شغال.'); });
+    });
+  }
+
+  function dropViewer(msg){
+    if(call){ try{ call.close(); }catch(e){} call = null; }
+    conn = null;
+    setShareStatus(msg, false);
+  }
+
+  function stopShare(msg){
+    if(conn){
+      try{ conn.send({t:'bye'}); }catch(e){}
+      try{ conn.close(); }catch(e){}
+      conn = null;
+    }
+    if(call){ try{ call.close(); }catch(e){} call = null; }
+    if(stream){
+      stream.getTracks().forEach(function(t){ try{ t.stop(); }catch(e){} });
+      stream = null;
+    }
+    if(peer){ try{ peer.destroy(); }catch(e){} peer = null; }
+    $('#own-video').srcObject = null;
+    code = null;
+    show('start');
+    $('#btn-start').disabled = false;
+    $('#btn-start').textContent = 'ابدأ المشاركة';
+    setShareStatus('', false);
+    if(msg){ startError(msg); }
+  }
+
+  /* ============ المشاهد ============ */
+  var vpeer=null, vcall=null, vconn=null, watchTimer=null, connected=false;
+
+  function setWatchStatus(t){ $('#watch-status').textContent = t; }
+
+  function watchEnded(title, text){
+    connected = false;
+    clearTimeout(watchTimer);
+    $('#watch-start').hidden = true;
+    $('#watch-wait').hidden = true;
+    $('#watch-end').hidden = false;
+    if(title) $('#end-title').textContent = title;
+    if(text) $('#end-text').textContent = text;
+    $('#remote-video').srcObject = null;
+    $('#btn-mute').hidden = true;
+    setWatchStatus('مقفول');
+    teardownViewer();
+  }
+
+  function teardownViewer(){
+    if(vcall){ try{ vcall.close(); }catch(e){} vcall = null; }
+    if(vconn){ try{ vconn.close(); }catch(e){} vconn = null; }
+    if(vpeer){ try{ vpeer.destroy(); }catch(e){} vpeer = null; }
+  }
+
+  function connectWatch(c){
+    if(!peerjsReady){
+      watchEnded('الصفحة مش قادرة تحمّل مكتبة الاتصال', 'جرّب تحديث الصفحة أو متصفح تاني.');
+      return;
+    }
+    $('#watch-start').hidden = true;
+    $('#watch-wait').hidden = false;
+    setWatchStatus('بنوصّل…');
+
+    vpeer = new Peer(undefined, {config:ICE});
+
+    vpeer.on('call', function(cl){
+      vcall = cl;
+      cl.answer();
+      cl.on('stream', function(st){
+        var v = $('#remote-video');
+        v.srcObject = st;
+        connected = true;
+        clearTimeout(watchTimer);
+        $('#watch-wait').hidden = true;
+        $('#watch-end').hidden = true;
+        $('#btn-mute').hidden = false;
+        setWatchStatus('شغال ✓');
+        var pr = v.play();
+        if(pr && pr.catch){ pr.catch(function(){ $('#tap-play').hidden = false; }); }
+      });
+      cl.on('close', function(){ watchEnded('انتهت المشاركة', 'اللي كان بيشارك قفل الشاشة.'); });
+    });
+
+    vpeer.on('open', function(){
+      vconn = vpeer.connect(PREFIX + c, {reliable:true});
+
+      vconn.on('open', function(){
+        setWatchStatus('متصل — بنستنى الشاشة…');
+      });
+
+      vconn.on('data', function(d){
+        if(d && d.t === 'bye'){ watchEnded('انتهت المشاركة', 'اللي كان بيشارك قفل الشاشة.'); }
+        if(d && d.t === 'busy'){ watchEnded('المشاركة مشغولة', 'فيه حد تاني متصل دلوقتي. جرّب بعد شوية.'); }
+      });
+
+      vconn.on('close', function(){
+        if(!connected){ watchEnded('انتهت المشاركة', 'اللي كان بيشارك قفل الشاشة.'); }
+      });
+
+    });
+
+    vpeer.on('error', function(err){
+      var t = (err && err.type) || '';
+      if(t === 'peer-unavailable'){
+        watchEnded('الكود غلط أو المشاركة اتقفلت', 'اتأكد من الكود، أو إن اللي بيشارك لسه فاتح صفحته.');
+      }else if(t === 'network' || t === 'server-error' || t === 'socket-error'){
+        watchEnded('مشكلة في الاتصال', 'سيرفر التعارف مش راضي يرد. جرّب تحديث الصفحة.');
+      }else{
+        watchEnded('حصلت مشكلة', (t || 'unknown'));
+      }
+    });
+
+    watchTimer = setTimeout(function(){
+      if(!connected){ setWatchStatus('لسه بنحاول… لو مفيش حاجة، اتأكد إن اللي بيشارك لسه فاتح الصفحة.'); }
+    }, 12000);
+  }
+
+  /* ============ التوجيه ============ */
+  function init(){
+    var m = location.hash.match(/w=([A-Za-z0-9]{4,12})/);
+    var q = new URLSearchParams(location.search).get('c');
+    var incoming = (m ? m[1] : (q || '')).toUpperCase();
+
+    $('#btn-start').addEventListener('click', startShare);
+    $('#btn-stop').addEventListener('click', function(){ stopShare(''); });
+
+    $('#btn-copy').addEventListener('click', async function(){
+      var input = $('#link');
+      try{
+        await navigator.clipboard.writeText(input.value);
+        $('#btn-copy').textContent = 'اتنسخ ✓';
+        setTimeout(function(){ $('#btn-copy').textContent = 'نسخ'; }, 1800);
+      }catch(e){
+        input.select(); input.setSelectionRange(0, 999);
+        $('#btn-copy').textContent = 'دوس Ctrl+C';
+        setTimeout(function(){ $('#btn-copy').textContent = 'نسخ'; }, 3000);
+      }
+    });
+
+    $('#btn-join').addEventListener('click', function(){
+      var v = ($('#join-code').value || '').trim().toUpperCase().replace(/[^A-Z0-9]/g,'');
+      if(v.length < 4){ $('#join-code').focus(); return; }
+      location.hash = '#w=' + v;
+      location.reload();
+    });
+    $('#join-code').addEventListener('keydown', function(e){ if(e.key === 'Enter'){ $('#btn-join').click(); } });
+
+    if(incoming){
+      show('watch');
+      $('#watch-code') && ($('#watch-code').textContent = incoming);
+      $('#btn-watch').addEventListener('click', function(){
+        $('#btn-watch').disabled = true;
+        connectWatch(incoming);
+      });
+      $('#btn-close').addEventListener('click', function(){
+        if(vconn){ try{ vconn.send({t:'bye'}); }catch(e){} }
+        teardownViewer();
+        watchEnded('قفلت المشاهدة', 'تقدر تقفل الصفحة.');
+        $('#watch-start').hidden = true;
+        $('#watch-wait').hidden = true;
+      });
+      $('#btn-mute').addEventListener('click', function(){
+        var v = $('#remote-video');
+        v.muted = !v.muted;
+        $('#btn-mute').textContent = v.muted ? 'شغّل الصوت' : 'اكتم الصوت';
+      });
+      $('#tap-play').addEventListener('click', function(){
+        var v = $('#remote-video');
+        v.muted = false;
+        v.play().catch(function(){});
+        $('#tap-play').hidden = true;
+      });
+    }else{
+      show('start');
+    }
+  }
+
+  if(document.readyState === 'loading'){ document.addEventListener('DOMContentLoaded', init); }
+  else { init(); }
+})();
+</script>
+</body>
+</html>
