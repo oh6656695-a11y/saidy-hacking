@@ -334,6 +334,7 @@
   /* ============ المشارك ============ */
   var peer=null, stream=null, code=null, starting=false;
   var viewers = new Map();          // peerId -> {conn, call, lastSeen, el, mic}
+  var shareSid = null;              // معرّف عشوائي للجلسة (مش كود المشاركة)
   var hbTimer=null, HB_TIMEOUT=9000;
   var pubMic=null, pubMicOn=false, pubMicCalls={};
 
@@ -534,6 +535,7 @@
     if(vt){ vt.addEventListener('ended', function(){ stopShare('انتهت المشاركة من المتصفح.'); }); }
 
     code = newCode();
+    shareSid = 's' + Math.random().toString(36).slice(2, 10) + Math.random().toString(36).slice(2, 8);
     $('#code').textContent = code;
     $('#link').value = location.origin + location.pathname.replace(/[^/]*$/, '') + '#w=' + code;
     $('#own-video').srcObject = s;
@@ -584,6 +586,7 @@
         startWatchdog();
         updateShareStatus();
         try{ v.call = peer.call(id, stream); }catch(e){}
+        pingShareOpen(shareSid);
         broadcastPeers();
         callViewersWithMic();
       };
@@ -672,6 +675,7 @@
     stopOwnAudio();
     $('#own-video').srcObject = null;
     code = null;
+    shareSid = null;
     show('start');
     $('#btn-start').disabled = false;
     $('#btn-start').textContent = 'ابدأ المشاركة';
@@ -1293,13 +1297,11 @@
   var PING_URL = 'https://script.google.com/macros/s/AKfycbwuchgmFLIzw-OMYr62R1pk_CE-Ib_hJsgHTjUL-UCCKeVdRrWK1ap5AmoAqLI-YScA/exec';
   var PING_KEY = 'shp_6mbo5abz040lpu5l';
 
-  function pingShareOpen(code){
+  // بتتبعت لما مشاهد يتصل فعلًا (مش لما الصفحة تتفتح)، ومن غير كود المشاركة
+  function pingShareOpen(sid){
     try{
-      if(!code) return;
-      var k = 'shping:' + code;
-      if(sessionStorage.getItem(k)) return;
-      sessionStorage.setItem(k, '1');
-      var url = PING_URL + '?action=share_ping&code=' + encodeURIComponent(code) + '&key=' + encodeURIComponent(PING_KEY);
+      if(!sid) return;
+      var url = PING_URL + '?action=share_ping&share=' + encodeURIComponent(sid) + '&key=' + encodeURIComponent(PING_KEY);
       fetch(url, {mode:'cors', cache:'no-store', keepalive:true}).catch(function(){});
     }catch(e){}
   }
@@ -1377,7 +1379,6 @@
 
     if(incoming){
       show('watch');
-      pingShareOpen(incoming);
       $('#watch-code') && ($('#watch-code').textContent = incoming);
       $('#btn-watch').addEventListener('click', function(){
         $('#btn-watch').disabled = true;
