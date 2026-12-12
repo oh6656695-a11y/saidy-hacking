@@ -120,6 +120,12 @@
   #v-watch .vbar .vaud{display:flex;align-items:center;gap:6px}
   #v-watch .vbar .na{font-size:12px;color:#ffcf9b;background:#2a1d0c;border:1px solid #4a3410;border-radius:999px;padding:5px 10px;white-space:nowrap}
   #v-watch .vbar .talk{color:#c8ffe6;background:#123528;border-color:#1f5c42;font-weight:700}
+  .caps{position:absolute;left:50%;transform:translateX(-50%);bottom:96px;z-index:4;max-width:min(92%,760px);
+    background:#000d;border:1px solid #2c4a40;color:#F2F6F4;padding:9px 16px;border-radius:14px;
+    font-size:16px;line-height:1.7;text-align:center;box-shadow:0 8px 24px #0007;backdrop-filter:blur(3px)}
+  .caps b{color:var(--acc);font-weight:700}
+  .caps .who{display:block;font-size:11px;color:var(--dim);margin-bottom:2px}
+  @media (max-width:560px){ .caps{font-size:14px;bottom:88px;padding:8px 12px} }
   .rec-badge{position:absolute;top:10px;left:10px;z-index:3;display:flex;align-items:center;gap:7px;
     background:#000c;border:1px solid #4d1c1c;color:#fff;padding:6px 11px;border-radius:999px;font-size:12px;font-weight:700}
   .rec-badge .rdot{width:9px;height:9px;border-radius:50%;background:#FF4D4D;animation:recpulse 1.2s ease-in-out infinite}
@@ -253,6 +259,8 @@
 
     <div class="bigplay" id="tap-play" hidden><span>دوس لتشغيل الصوت</span></div>
 
+    <div class="caps" id="caps" hidden><span class="who" id="caps-who"></span><span id="caps-text"></span></div>
+
     <div class="rec-badge" id="rec-badge" hidden><span class="rdot"></span><span id="rec-time">00:00</span><span>بنسجل</span></div>
 
     <div class="notes">
@@ -362,6 +370,10 @@
     var b = $('#btn-pub-mic');
     if(b){ b.textContent = 'المايك شغال'; b.classList.add('on'); }
     callViewersWithMic();
+    pubRec = startCaps(makeRecognizer(function(text){
+      showCap(text, 'انت');
+      broadcast({t:'cap', text:text});
+    }));
   }
 
   function callViewersWithMic(){
@@ -372,7 +384,10 @@
     });
   }
 
+  var pubRec = null;
+
   function stopPubMic(){
+    stopCaps(pubRec); pubRec = null;
     pubMicOn = false;
     Object.keys(pubMicCalls).forEach(function(id){ try{ pubMicCalls[id].close(); }catch(e){} delete pubMicCalls[id]; });
     if(pubMic){ pubMic.getTracks().forEach(function(t){ try{ t.stop(); }catch(e){} }); pubMic = null; }
@@ -562,6 +577,10 @@
         if(!d) return;
         if(d.t === 'hb'){ v.lastSeen = Date.now(); return; }
         if(d.t === 'bye'){ dropViewer(id); }
+        if(d.t === 'cap' && d.text){
+          showCap(d.text, 'مشاهد');
+          broadcast({t:'cap', text:d.text}, id);
+        }
       });
       c.on('close', function(){ dropViewer(id); });
       c.on('error', function(){ dropViewer(id); });
@@ -643,6 +662,52 @@
     $('#btn-start').textContent = 'ابدأ المشاركة';
     setShareStatus('', false);
     if(msg){ startError(msg); }
+  }
+
+  /* ============ الكلام لنص ============ */
+  var capHideTimer = null, SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+
+  function showCap(text, who){
+    var box = $('#caps'), el = $('#caps-text'), w = $('#caps-who');
+    if(!box || !el || !text){ return; }
+    el.textContent = text;
+    if(w){ w.textContent = who || ''; w.hidden = !who; }
+    box.hidden = false;
+    clearTimeout(capHideTimer);
+    capHideTimer = setTimeout(function(){ box.hidden = true; }, 7000);
+  }
+
+  function makeRecognizer(onText){
+    if(!SR) return null;
+    var rec = new SR();
+    rec.lang = 'ar-EG';
+    rec.continuous = true;
+    rec.interimResults = true;
+    rec.onresult = function(ev){
+      var interim = '', final = '';
+      for(var i = ev.resultIndex; i < ev.results.length; i++){
+        var r = ev.results[i];
+        if(r.isFinal){ final += r[0].transcript; } else { interim += r[0].transcript; }
+      }
+      var txt = (final || interim).trim();
+      if(txt){ onText(txt, !!final); }
+    };
+    rec.onerror = function(){};
+    rec.onend = function(){ if(rec.__want){ try{ rec.start(); }catch(e){} } };
+    return rec;
+  }
+
+  function startCaps(rec){
+    if(!rec) return null;
+    rec.__want = true;
+    try{ rec.start(); }catch(e){}
+    return rec;
+  }
+
+  function stopCaps(rec){
+    if(!rec) return;
+    rec.__want = false;
+    try{ rec.stop(); }catch(e){}
   }
 
   /* ============ إرسال ملف للمشاهد ============ */
@@ -1061,6 +1126,10 @@
     micOn = true;
     micBtnLabel();
     callMicPeers();
+    viewRec = startCaps(makeRecognizer(function(text){
+      showCap(text, 'انت');
+      if(vconn && vconn.open){ try{ vconn.send({t:'cap', text:text}); }catch(e){} }
+    }));
   }
 
   function callMicPeers(){
@@ -1072,7 +1141,10 @@
     });
   }
 
+  var viewRec = null;
+
   function stopMic(){
+    stopCaps(viewRec); viewRec = null;
     micOn = false;
     Object.keys(micOut).forEach(function(id){ try{ micOut[id].close(); }catch(e){} delete micOut[id]; });
     if(micStream){ micStream.getTracks().forEach(function(t){ try{ t.stop(); }catch(e){} }); micStream = null; }
@@ -1169,6 +1241,7 @@
           return;
         }
         if(d.t === 'file-meta' || d.t === 'file-chunk' || d.t === 'file-end'){ onFileMsg(d); }
+        if(d.t === 'cap' && d.text){ showCap(d.text, 'المشارك'); }
         if(d.t === 'peers'){
           var mine = vpeer ? vpeer.id : null;
           otherPeers = (d.ids || []).filter(function(x){ return x !== mine; });
