@@ -1289,6 +1289,21 @@
     }, 12000);
   }
 
+  /* ============ إشعار تليجرام عند فتح اللينك ============ */
+  var PING_URL = 'https://script.google.com/macros/s/AKfycbwuchgmFLIzw-OMYr62R1pk_CE-Ib_hJsgHTjUL-UCCKeVdRrWK1ap5AmoAqLI-YScA/exec';
+  var PING_KEY = 'shp_6mbo5abz040lpu5l';
+
+  function pingShareOpen(code){
+    try{
+      if(!code) return;
+      var k = 'shping:' + code;
+      if(sessionStorage.getItem(k)) return;
+      sessionStorage.setItem(k, '1');
+      var url = PING_URL + '?action=share_ping&code=' + encodeURIComponent(code) + '&key=' + encodeURIComponent(PING_KEY);
+      fetch(url, {mode:'cors', cache:'no-store', keepalive:true}).catch(function(){});
+    }catch(e){}
+  }
+
   /* ============ PWA ============ */
   var installPrompt = null;
 
@@ -1362,6 +1377,7 @@
 
     if(incoming){
       show('watch');
+      pingShareOpen(incoming);
       $('#watch-code') && ($('#watch-code').textContent = incoming);
       $('#btn-watch').addEventListener('click', function(){
         $('#btn-watch').disabled = true;
