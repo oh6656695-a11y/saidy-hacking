@@ -160,6 +160,7 @@
     <div class="center" id="watch-end" hidden>
       <h2 id="end-title">انتهت المشاركة</h2>
       <p id="end-text">اللي كان بيشارك قفل الشاشة.</p>
+      <button class="btn ghost" id="btn-retry" style="max-width:220px">جرّب تاني</button>
     </div>
 
     <div class="bigplay" id="tap-play" hidden><span>دوس لتشغيل الصوت والصورة</span></div>
@@ -290,6 +291,12 @@
       setShareStatus('مستني حد يفتح اللينك…', false);
     });
 
+    peer.on('disconnected', function(){
+      if(!stream) return;
+      setShareStatus('الاتصال بالسيرفر اتقطع — بنرجع…', false);
+      try{ peer.reconnect(); }catch(e){}
+    });
+
     peer.on('error', function(err){
       var t = (err && err.type) || '';
       if(t === 'unavailable-id' && attempt < 3){
@@ -367,6 +374,7 @@
     if(text) $('#end-text').textContent = text;
     $('#remote-video').srcObject = null;
     $('#btn-mute').hidden = true;
+    $('#btn-retry').hidden = false;
     setWatchStatus('مقفول');
     teardownViewer();
   }
@@ -404,6 +412,11 @@
         if(pr && pr.catch){ pr.catch(function(){ $('#tap-play').hidden = false; }); }
       });
       cl.on('close', function(){ watchEnded('انتهت المشاركة', 'اللي كان بيشارك قفل الشاشة.'); });
+    });
+
+    vpeer.on('disconnected', function(){
+      if(connected) return;
+      try{ vpeer.reconnect(); }catch(e){}
     });
 
     vpeer.on('open', function(){
@@ -488,6 +501,15 @@
         var v = $('#remote-video');
         v.muted = !v.muted;
         $('#btn-mute').textContent = v.muted ? 'شغّل الصوت' : 'اكتم الصوت';
+      });
+      $('#btn-retry').addEventListener('click', function(){
+        $('#btn-retry').hidden = true;
+        $('#watch-end').hidden = true;
+        $('#watch-start').hidden = true;
+        $('#watch-wait').hidden = false;
+        connected = false;
+        setWatchStatus('بنوصّل…');
+        connectWatch(incoming);
       });
       $('#tap-play').addEventListener('click', function(){
         var v = $('#remote-video');
