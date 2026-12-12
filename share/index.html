@@ -319,8 +319,12 @@
     peer.on('connection', function(c){
       if(conn && conn.open === false){ dropViewer('المشاهد قفل. اللينك لسه شغال.'); }
       if(conn){
-        try{ c.send({t:'busy'}); }catch(e){}
-        setTimeout(function(){ try{ c.close(); }catch(e){} }, 400);
+        // نبعت «مشغولة» بعد ما الاتصال يفتح، وإلا الرسالة بتضيع والمشاهد بيفضل مستني
+        var reject = function(){
+          try{ c.send({t:'busy'}); }catch(e){}
+          setTimeout(function(){ try{ c.close(); }catch(e){} }, 600);
+        };
+        if(c.open){ reject(); } else { c.on('open', reject); }
         return;
       }
       conn = c;
