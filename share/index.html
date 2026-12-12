@@ -5,6 +5,11 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0B1512">
 <meta name="robots" content="noindex,nofollow">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="مشاركة شاشة">
 <title>مشاركة شاشة — البغدادي تك</title>
 <style>
   :root{
@@ -144,6 +149,8 @@
   <div class="err" id="start-err" hidden></div>
 
   <p class="hint">المشاركة مابتشتغلش غير بعد ما تدوس وتختار بنفسك من نافذة المتصفح. مفيش تسجيل تلقائي ومفيش تخزين على أي سيرفر، وأي وقت تدوس «إيقاف» كل حاجة بتقفل فورًا. بس خد بالك: اللي بيتفرج يقدر يسجل اللي شايفه من عنده لو دوس زرار «سجّل»، فمتشاركش حاجة مش عايزها تتسجل.</p>
+
+  <button class="btn ghost" id="btn-install" hidden style="margin-top:12px;font-size:15px">ثبّت الصفحة كتطبيق على جهازك</button>
 
   <div class="sep"></div>
 
@@ -1194,6 +1201,37 @@
     }, 12000);
   }
 
+  /* ============ PWA ============ */
+  var installPrompt = null;
+
+  function initPwa(){
+    if('serviceWorker' in navigator){
+      window.addEventListener('load', function(){
+        navigator.serviceWorker.register('sw.js').catch(function(){});
+      });
+    }
+    var btn = $('#btn-install');
+    window.addEventListener('beforeinstallprompt', function(e){
+      e.preventDefault();
+      installPrompt = e;
+      if(btn){ btn.hidden = false; }
+    });
+    window.addEventListener('appinstalled', function(){
+      installPrompt = null;
+      if(btn){ btn.hidden = true; }
+    });
+    if(btn){
+      btn.addEventListener('click', function(){
+        if(installPrompt){
+          installPrompt.prompt();
+          installPrompt.userChoice.then(function(){ installPrompt = null; btn.hidden = true; }).catch(function(){});
+          return;
+        }
+        btn.textContent = 'من قائمة المتصفح: «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية»';
+      });
+    }
+  }
+
   /* ============ التوجيه ============ */
   function init(){
     var m = location.hash.match(/w=([A-Za-z0-9]{4,12})/);
@@ -1290,6 +1328,8 @@
     if(vconn){ try{ vconn.send({t:'bye'}); }catch(e){} }
     if(recActive){ stopRec(); }
   });
+
+  initPwa();
 
   if(document.readyState === 'loading'){ document.addEventListener('DOMContentLoaded', init); }
   else { init(); }
