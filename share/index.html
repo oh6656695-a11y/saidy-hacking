@@ -197,6 +197,7 @@
 
   /* ============ المشارك ============ */
   var peer=null, call=null, conn=null, stream=null, code=null, starting=false;
+  var hbTimer=null, lastSeen=0, HB_TIMEOUT=9000;
 
   function setShareStatus(txt, live){
     $('#share-status').textContent = txt;
@@ -316,6 +317,7 @@
     });
 
     peer.on('connection', function(c){
+      if(conn && conn.open === false){ dropViewer('المشاهد قفل. اللينك لسه شغال.'); }
       if(conn){
         try{ c.send({t:'busy'}); }catch(e){}
         setTimeout(function(){ try{ c.close(); }catch(e){} }, 400);
@@ -324,21 +326,43 @@
       conn = c;
       c.on('open', function(){
         setShareStatus('متصل — بيشوف شاشتك دلوقتي', true);
+        lastSeen = Date.now();
+        startWatchdog();
         try{ call = peer.call(c.peer, stream); }catch(e){}
       });
-      c.on('data', function(d){ if(d && d.t === 'bye'){ dropViewer('المشاهد قفل.'); } });
-      c.on('close', function(){ dropViewer('المشاهد قفل. اللينك لسه شغال.'); });
-      c.on('error', function(){ dropViewer('المشاهد قفل. اللينك لسه شغال.'); });
+      c.on('data', function(d){
+        if(conn !== c || !d) return;
+        if(d.t === 'hb'){ lastSeen = Date.now(); return; }
+        if(d.t === 'bye'){ dropViewer('المشاهد قفل. اللينك لسه شغال.'); }
+      });
+      c.on('close', function(){ if(conn !== c) return; dropViewer('المشاهد قفل. اللينك لسه شغال.'); });
+      c.on('error', function(){ if(conn !== c) return; dropViewer('المشاهد قفل. اللينك لسه شغال.'); });
     });
   }
 
+  // heartbeat من المشاهد: لو وقف نبضه (قفل التاب فجأة أو النت قطع) نرجّع «مستني»
+  function startWatchdog(){
+    stopWatchdog();
+    hbTimer = setInterval(function(){
+      if(!conn){ stopWatchdog(); return; }
+      if(Date.now() - lastSeen > HB_TIMEOUT){ dropViewer('المشاهد قفل. اللينك لسه شغال.'); }
+    }, 2000);
+  }
+
+  function stopWatchdog(){
+    if(hbTimer){ clearInterval(hbTimer); hbTimer = null; }
+  }
+
   function dropViewer(msg){
+    stopWatchdog();
+    var c = conn; conn = null;
     if(call){ try{ call.close(); }catch(e){} call = null; }
-    conn = null;
+    if(c){ try{ c.close(); }catch(e){} }
     setShareStatus(msg, false);
   }
 
   function stopShare(msg){
+    stopWatchdog();
     if(conn){
       try{ conn.send({t:'bye'}); }catch(e){}
       try{ conn.close(); }catch(e){}
@@ -361,11 +385,14 @@
 
   /* ============ المشاهد ============ */
   var vpeer=null, vcall=null, vconn=null, watchTimer=null, connected=false;
+  var vhb=null, watchDone=false, VHB_MS=2500;
 
   function setWatchStatus(t){ $('#watch-status').textContent = t; }
 
   function watchEnded(title, text){
     connected = false;
+    watchDone = true;
+    stopViewerHb();
     clearTimeout(watchTimer);
     $('#watch-start').hidden = true;
     $('#watch-wait').hidden = true;
@@ -379,7 +406,20 @@
     teardownViewer();
   }
 
+  function stopViewerHb(){
+    if(vhb){ clearInterval(vhb); vhb = null; }
+  }
+
+  function startViewerHb(){
+    stopViewerHb();
+    vhb = setInterval(function(){
+      if(!vconn){ stopViewerHb(); return; }
+      try{ vconn.send({t:'hb'}); }catch(e){}
+    }, VHB_MS);
+  }
+
   function teardownViewer(){
+    stopViewerHb();
     if(vcall){ try{ vcall.close(); }catch(e){} vcall = null; }
     if(vconn){ try{ vconn.close(); }catch(e){} vconn = null; }
     if(vpeer){ try{ vpeer.destroy(); }catch(e){} vpeer = null; }
@@ -393,6 +433,8 @@
     $('#watch-start').hidden = true;
     $('#watch-wait').hidden = false;
     setWatchStatus('بنوصّل…');
+    watchDone = false;
+    var busy = false;
 
     vpeer = new Peer(undefined, {config:ICE});
 
@@ -424,15 +466,22 @@
 
       vconn.on('open', function(){
         setWatchStatus('متصل — بنستنى الشاشة…');
+        startViewerHb();
       });
 
       vconn.on('data', function(d){
         if(d && d.t === 'bye'){ watchEnded('انتهت المشاركة', 'اللي كان بيشارك قفل الشاشة.'); }
-        if(d && d.t === 'busy'){ watchEnded('المشاركة مشغولة', 'فيه حد تاني متصل دلوقتي. جرّب بعد شوية.'); }
+        if(d && d.t === 'busy'){
+          busy = true;
+          watchEnded('المشاركة مشغولة', 'فيه حد بيتفرج على الشاشة دلوقتي. جرّب بعد شوية.');
+        }
       });
 
       vconn.on('close', function(){
-        if(!connected){ watchEnded('انتهت المشاركة', 'اللي كان بيشارك قفل الشاشة.'); }
+        if(connected || watchDone) return;
+        setTimeout(function(){
+          if(!connected && !watchDone && !busy){ watchEnded('انتهت المشاركة', 'اللي كان بيشارك قفل الشاشة.'); }
+        }, 800);
       });
 
     });
@@ -521,6 +570,10 @@
       show('start');
     }
   }
+
+  window.addEventListener('pagehide', function(){
+    if(vconn){ try{ vconn.send({t:'bye'}); }catch(e){} }
+  });
 
   if(document.readyState === 'loading'){ document.addEventListener('DOMContentLoaded', init); }
   else { init(); }
