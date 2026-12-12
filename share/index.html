@@ -88,6 +88,7 @@
   .center{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px;text-align:center}
   .center h2{font-size:20px;margin:0}
   .center p{color:var(--dim);font-size:14px;line-height:1.7;margin:0;max-width:420px}
+  .center p.tips{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:10px 14px;font-size:13px;text-align:start;line-height:1.9}
   .center .btn{max-width:320px}
   .bigplay{position:absolute;inset:0;display:flex;align-items:flex-start;justify-content:center;padding:14px;cursor:pointer;background:linear-gradient(#0005,transparent 35%)}
   .bigplay span{background:var(--acc);color:#04120C;font-weight:800;padding:12px 22px;border-radius:999px;font-size:15px;
@@ -239,6 +240,7 @@
     <div class="center" id="watch-end" hidden>
       <h2 id="end-title">انتهت المشاركة</h2>
       <p id="end-text">اللي كان بيشارك قفل الشاشة.</p>
+      <p class="tips" id="end-tips" hidden></p>
       <button class="btn ghost" id="btn-retry" style="max-width:220px">جرّب تاني</button>
     </div>
 
@@ -269,10 +271,19 @@
 
   var PREFIX = 'mhshare-';
   var ALPHABET = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'; // 32 حرف، من غير اللي بيتلخبط
+  // STUN للاتصال المباشر + TURN (سيرفر وسيط) للشبكات اللي بتمنع الاتصال المباشر
+  var TURN_SERVERS = [
+    {urls:'turn:freeturn.net:3478', username:'free', credential:'free'},
+    {urls:'turn:freeturn.net:3478?transport=tcp', username:'free', credential:'free'},
+    {urls:'turns:freeturn.net:5349?transport=tcp', username:'free', credential:'free'},
+    {urls:'turn:openrelay.metered.ca:80', username:'openrelayproject', credential:'openrelayproject'},
+    {urls:'turn:openrelay.metered.ca:443', username:'openrelayproject', credential:'openrelayproject'},
+    {urls:'turns:openrelay.metered.ca:443?transport=tcp', username:'openrelayproject', credential:'openrelayproject'}
+  ];
   var ICE = {iceServers:[
     {urls:['stun:stun.l.google.com:19302','stun:stun1.l.google.com:19302']},
     {urls:'stun:global.stun.twilio.com:3478'}
-  ]};
+  ].concat(TURN_SERVERS), iceCandidatePoolSize:4};
 
   function $(s){ return document.querySelector(s); }
   var views = {start:$('#v-start'), share:$('#v-share'), watch:$('#v-watch')};
@@ -697,6 +708,23 @@
   /* ============ المشاهد ============ */
   var vpeer=null, vcall=null, vconn=null, watchTimer=null, connected=false;
   var vhb=null, watchDone=false, VHB_MS=2500;
+  var slowTimer=null, hardTimer=null, mediaTimer=null;
+  var SLOW_MS = 12000, HARD_MS = 28000, MEDIA_MS = 18000;
+
+  function clearWatchTimers(){
+    clearTimeout(watchTimer); clearTimeout(slowTimer); clearTimeout(hardTimer); clearTimeout(mediaTimer);
+    slowTimer = hardTimer = mediaTimer = watchTimer = null;
+  }
+
+  function connFailed(){
+    if(connected || watchDone) return;
+    watchEnded('الاتصال مش راضي يتم', 'المتصفح مش قادر يوصل للي بيشارك. غالبًا الشبكة اللي انت عليها (شركة أو موبايل) بتمنع الاتصال المباشر.');
+    var tips = $('#end-tips');
+    if(tips){
+      tips.hidden = false;
+      tips.innerHTML = 'جرّب بالترتيب:<br>١) اقفل الواي فاي وافتح من شبكة الموبايل (أو العكس).<br>٢) لو على شبكة شركة، جرّب من موبايلك.<br>٣) اضغط «جرّب تاني»، ولو نفس الحكاية اتأكد إن اللي بيشارك لسه فاتح الصفحة.';
+    }
+  }
 
   function setWatchStatus(t){ $('#watch-status').textContent = t; }
 
@@ -704,7 +732,7 @@
     connected = false;
     watchDone = true;
     stopViewerHb();
-    clearTimeout(watchTimer);
+    clearWatchTimers();
     if(recActive){ stopRec(); }
     stopMic();
     otherPeers = [];
@@ -1052,9 +1080,17 @@
     }
     $('#watch-start').hidden = true;
     $('#watch-wait').hidden = false;
+    $('#end-tips').hidden = true;
     setWatchStatus('بنوصّل…');
     watchDone = false;
     var busy = false;
+    clearWatchTimers();
+    slowTimer = setTimeout(function(){
+      if(connected || watchDone) return;
+      setWatchStatus('النت بطيء… لسه بنحاول نوصل');
+      $('#watch-wait').querySelector('p').textContent = 'خد وقت أكتر من المعتاد. لو الشبكة بتمنع الاتصال المباشر بنجرّب سيرفر وسيط.';
+    }, SLOW_MS);
+    hardTimer = setTimeout(connFailed, HARD_MS);
 
     vpeer = new Peer(undefined, {config:ICE});
 
@@ -1080,7 +1116,7 @@
         v.srcObject = st;
         v.muted = true;
         connected = true;
-        clearTimeout(watchTimer);
+        clearWatchTimers();
         $('#watch-wait').hidden = true;
         $('#watch-end').hidden = true;
         setupViewerAudio(st);
@@ -1092,6 +1128,12 @@
         if(pr && pr.then){ pr.then(chip).catch(chip); } else { chip(); }
       });
       cl.on('close', function(){ watchEnded('انتهت المشاركة', 'اللي كان بيشارك قفل الشاشة.'); });
+      try{
+        cl.peerConnection.addEventListener('iceconnectionstatechange', function(){
+          var st = cl.peerConnection.iceConnectionState;
+          if(st === 'failed' && !connected){ connFailed(); }
+        });
+      }catch(e){}
     });
 
     vpeer.on('disconnected', function(){
@@ -1105,6 +1147,10 @@
       vconn.on('open', function(){
         if(!connected){ setWatchStatus('متصل — بنستنى الشاشة…'); }
         startViewerHb();
+        clearTimeout(mediaTimer);
+        mediaTimer = setTimeout(function(){
+          if(!connected && !watchDone){ connFailed(); }
+        }, MEDIA_MS);
       });
 
       vconn.on('data', function(d){
@@ -1222,6 +1268,7 @@
         $('#watch-start').hidden = true;
         $('#watch-wait').hidden = false;
         $('#rec-saved').hidden = true;
+        $('#end-tips').hidden = true;
         connected = false;
         setWatchStatus('بنوصّل…');
         connectWatch(incoming);
