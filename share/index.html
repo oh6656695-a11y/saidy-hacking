@@ -74,16 +74,54 @@
   #v-watch{position:fixed;inset:0;background:#000;display:flex;flex-direction:column}
   #v-watch .vbar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;background:#0d0d0d;border-bottom:1px solid #1c1c1c}
   #v-watch .vbar .t{font-size:13px;color:#9aa;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-  #v-watch .vbar button{border:0;border-radius:10px;padding:9px 14px;font-size:14px;font-weight:700;cursor:pointer;background:#222;color:#fff}
-  #v-watch .vbar button.close{background:var(--bad);color:#200404}
+  #v-watch .vacts{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+  #v-watch .vbar button{border:0;border-radius:10px;padding:9px 14px;font-size:14px;font-weight:700;cursor:pointer;background:#1d1d1d;color:#e9f5ef;transition:background .15s ease,transform .08s ease}
+  #v-watch .vbar button:active{transform:scale(.97)}
+  #v-watch .vbar button.close{background:#1d1d1d;color:#ffb3b3}
+  @media (max-width:560px){
+    #v-watch .vbar{padding:8px 10px;gap:6px}
+    #v-watch .vbar button{padding:8px 11px;font-size:13px}
+    #v-watch .vbar .t{font-size:12px}
+  }
   #v-watch .stage{flex:1;position:relative;display:flex;align-items:center;justify-content:center;min-height:0}
   #v-watch video{width:100%;height:100%;object-fit:contain;background:#000}
   .center{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px;text-align:center}
   .center h2{font-size:20px;margin:0}
   .center p{color:var(--dim);font-size:14px;line-height:1.7;margin:0;max-width:420px}
   .center .btn{max-width:320px}
-  .bigplay{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:#000a;cursor:pointer}
-  .bigplay span{background:var(--acc);color:#04120C;font-weight:800;padding:16px 28px;border-radius:14px;font-size:17px}
+  .bigplay{position:absolute;inset:0;display:flex;align-items:flex-end;justify-content:center;padding:18px;cursor:pointer;background:linear-gradient(transparent 55%,#0006)}
+  .bigplay span{background:var(--acc);color:#04120C;font-weight:800;padding:12px 22px;border-radius:999px;font-size:15px;
+    box-shadow:0 8px 24px #0009;animation:bob 1.8s ease-in-out infinite}
+  @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+  /* ===== مؤشر الصوت ===== */
+  .meter{display:inline-flex;align-items:flex-end;gap:2px;height:15px;width:36px}
+  .meter i{display:block;width:5px;height:15%;border-radius:1px;background:var(--acc);transition:height .09s linear}
+  .meter.silent i{background:#4a6159}
+  .apill{display:inline-flex;align-items:center;gap:7px;font-size:12px;padding:5px 10px;border-radius:999px;
+    background:var(--panel2);border:1px solid var(--line);color:var(--dim);white-space:nowrap}
+  .apill.ok{color:#04120C;background:var(--acc);border-color:var(--acc);font-weight:700}
+  .apill.warn{color:#2a1a00;background:var(--warn);border-color:var(--warn);font-weight:700}
+  .audio-box{margin-top:14px;border:1px solid var(--line);border-radius:14px;padding:12px 14px;background:var(--panel2)}
+  .audio-box .row{display:flex;align-items:center;gap:10px;justify-content:space-between;flex-wrap:wrap}
+  .audio-box p{font-size:12.5px;color:var(--dim);line-height:1.8;margin:9px 0 0}
+  .audio-box p b{color:var(--txt)}
+  /* ===== التسجيل ===== */
+  #v-watch .vbar button.rec{background:#261616;color:#ffd9d9;border:1px solid #5a2323}
+  #v-watch .vbar button.rec.on{background:var(--bad);color:#200404;border-color:var(--bad)}
+  #v-watch .vbar .vaud{display:flex;align-items:center;gap:6px}
+  #v-watch .vbar .na{font-size:12px;color:#ffcf9b;background:#2a1d0c;border:1px solid #4a3410;border-radius:999px;padding:5px 10px;white-space:nowrap}
+  .rec-badge{position:absolute;top:10px;left:10px;z-index:3;display:flex;align-items:center;gap:7px;
+    background:#000c;border:1px solid #4d1c1c;color:#fff;padding:6px 11px;border-radius:999px;font-size:12px;font-weight:700}
+  .rec-badge .rdot{width:9px;height:9px;border-radius:50%;background:#FF4D4D;animation:recpulse 1.2s ease-in-out infinite}
+  @keyframes recpulse{0%,100%{opacity:1}50%{opacity:.2}}
+  .rec-note{position:absolute;bottom:56px;left:10px;right:10px;z-index:3;display:flex;gap:10px;align-items:center;flex-wrap:wrap;
+    background:#000d;border:1px solid #25414a;color:#dff3f6;padding:9px 12px;border-radius:12px;font-size:12.5px}
+  .rec-note a{color:var(--acc);font-weight:700;text-decoration:none;border-bottom:1px solid var(--acc)}
+  .rec-note .x{margin-inline-start:auto;background:transparent;border:0;color:#9aa;font-size:16px;cursor:pointer;padding:0 4px}
+  .file-note{position:absolute;bottom:10px;left:10px;right:10px;z-index:3;display:flex;gap:10px;align-items:center;flex-wrap:wrap;
+    background:#000d;border:1px solid #3c2f6a;color:#e6e0ff;padding:9px 12px;border-radius:12px;font-size:12.5px}
+  .file-note a{color:var(--acc);font-weight:700;text-decoration:none;border-bottom:1px solid var(--acc)}
+  .file-note .x{margin-inline-start:auto;background:transparent;border:0;color:#9aa;font-size:16px;cursor:pointer;padding:0 4px}
   [hidden]{display:none !important}
   @media (max-width:420px){ .code{font-size:34px;letter-spacing:.3em} h1{font-size:22px} }
 </style>
@@ -99,7 +137,7 @@
   <button class="btn" id="btn-start">ابدأ المشاركة</button>
   <div class="err" id="start-err" hidden></div>
 
-  <p class="hint">المشاركة مابتشتغلش غير بعد ما تدوس وتختار بنفسك من نافذة المتصفح. مفيش تسجيل ومفيش تخزين، وأي وقت تدوس «إيقاف» كل حاجة بتقفل فورًا.</p>
+  <p class="hint">المشاركة مابتشتغلش غير بعد ما تدوس وتختار بنفسك من نافذة المتصفح. مفيش تسجيل تلقائي ومفيش تخزين على أي سيرفر، وأي وقت تدوس «إيقاف» كل حاجة بتقفل فورًا. بس خد بالك: اللي بيتفرج يقدر يسجل اللي شايفه من عنده لو دوس زرار «سجّل»، فمتشاركش حاجة مش عايزها تتسجل.</p>
 
   <div class="sep"></div>
 
@@ -133,22 +171,47 @@
     <span class="tag">شاشتك</span>
   </div>
 
+  <div class="audio-box" id="share-audio">
+    <div class="row">
+      <span class="apill" id="audio-pill">بنتحقق من الصوت…</span>
+      <span class="meter silent" id="own-meter" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+    </div>
+    <p id="audio-tip">لو بتشارك <b>تاب</b> (مش الشاشة كلها)، علّم على <b>«Share tab audio»</b> جوه نافذة المتصفح قبل ما تدوس مشاركة. صوت النظام اللي بيطلع من برامج جهازك <b>مش بيتشارك على لينكس</b> — لو عايز الناس تسمع حاجة، شغّلها من التاب وشارك التاب نفسه.</p>
+  </div>
+
   <p class="hint">سيب الصفحة دي مفتوحة. أول ما حد يفتح اللينك هتشوف «متصل» هنا، وهو هيشوف شاشتك. لو قفلت الصفحة أو دُست إيقاف، المشاركة بتخلص والكود بيبطل.</p>
+
+  <div class="audio-box">
+    <div class="row">
+      <span class="lbl" style="margin:0">ملف للمشاهد</span>
+    </div>
+    <button class="btn ghost" id="btn-send-file" style="margin-top:10px;font-size:15px;padding:13px">ابعت ملف للمشاهد</button>
+    <input type="file" id="file-input" hidden>
+    <p id="send-status" hidden style="color:var(--acc);font-weight:700;margin-top:10px"></p>
+    <p>الملف بيمشي على نفس الاتصال المباشر بينك وبين المشاهد، ومش بيتخزن على أي سيرفر — بس بيوصل لجهازه وممكن يحفظه.</p>
+  </div>
 </div>
 
 <!-- ===== المشاهد ===== -->
 <div id="v-watch" hidden>
   <div class="vbar">
     <span class="t" id="watch-status">جاهز</span>
-    <button id="btn-mute" hidden>الصوت</button>
-    <button class="close" id="btn-close">اقفل</button>
+    <div class="vacts">
+      <span class="vaud" id="v-audio" hidden>
+        <span class="meter" id="v-meter" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+        <button id="btn-mute" title="كتم الصوت">اكتم</button>
+      </span>
+      <span class="na" id="v-noaudio" hidden>مفيش صوت</span>
+      <button class="rec" id="btn-rec" hidden>● سجّل</button>
+      <button class="close" id="btn-close">اقفل</button>
+    </div>
   </div>
   <div class="stage">
     <video id="remote-video" autoplay playsinline></video>
 
     <div class="center" id="watch-start">
       <h2>هتتفرج على شاشة اللي بعتلك اللينك</h2>
-      <p>مفيش كاميرا ومفيش مايك. لو مش عايز، اقفل الصفحة وخلاص.</p>
+      <p>مفيش كاميرا ومفيش مايك. لو مش عايز، اقفل الصفحة وخلاص. لو اللي بيشارك باعت الصوت هتلاقي مؤشر صوت فوق، وتقدر تكتمه أو تسجل اللي شايفه.</p>
       <button class="btn" id="btn-watch">شوف الشاشة</button>
     </div>
 
@@ -163,7 +226,21 @@
       <button class="btn ghost" id="btn-retry" style="max-width:220px">جرّب تاني</button>
     </div>
 
-    <div class="bigplay" id="tap-play" hidden><span>دوس لتشغيل الصوت والصورة</span></div>
+    <div class="bigplay" id="tap-play" hidden><span>دوس لتشغيل الصوت</span></div>
+
+    <div class="rec-badge" id="rec-badge" hidden><span class="rdot"></span><span id="rec-time">00:00</span><span>بنسجل</span></div>
+
+    <div class="rec-note" id="rec-saved" hidden>
+      <span>التسجيل اتحفظ على جهازك <span id="rec-size"></span></span>
+      <a id="rec-link" href="#" download>نزّله تاني</a>
+      <button class="x" id="rec-close" title="اقفل">×</button>
+    </div>
+
+    <div class="file-note" id="file-note" hidden>
+      <span id="file-text">بيستقبل ملف…</span>
+      <a id="file-link" href="#" download hidden>نزّل الملف</a>
+      <button class="x" id="file-close" title="اقفل">×</button>
+    </div>
   </div>
 </div>
 
@@ -237,6 +314,60 @@
     }
   }
 
+  /* ============ صوت المشارك (مؤشر محلي) ============ */
+  var ownAC = null, ownAn = null, ownRAF = null;
+
+  function barsOf(host){ return host ? host.querySelectorAll('i') : []; }
+
+  function drawBars(bars, level){
+    for(var b=0;b<bars.length;b++){
+      var h = 15 + level * 85 * ((b+1)/bars.length);
+      bars[b].style.height = Math.round(h) + '%';
+    }
+  }
+
+  function stopOwnAudio(){
+    if(ownRAF){ cancelAnimationFrame(ownRAF); ownRAF = null; }
+    if(ownAC){ try{ ownAC.close(); }catch(e){} ownAC = null; }
+    ownAn = null;
+  }
+
+  function setupOwnAudio(s){
+    var at = s.getAudioTracks();
+    var pill = $('#audio-pill'), tip = $('#audio-tip'), meter = $('#own-meter');
+    stopOwnAudio();
+    if(!at.length){
+      pill.className = 'apill warn';
+      pill.textContent = 'مفيش صوت متشارك';
+      meter.className = 'meter silent';
+      drawBars(barsOf(meter), 0);
+      tip.innerHTML = 'المشاركة دلوقتي <b>من غير صوت</b>. اقفل المشاركة وابدأ من تاني، ولو بتشارك تاب علّم على <b>«Share tab audio»</b> جوه نافذة المتصفح. صوت النظام نفسه مش بيتشارك على لينكس.';
+      return;
+    }
+    pill.className = 'apill ok';
+    pill.textContent = 'الصوت متشارك ✓';
+    meter.className = 'meter';
+    tip.innerHTML = 'الصوت داخل مع الشاشة. لو الشرايط دي مش بتتحرك وانت بتشغل صوت، يبقى الصوت مش واصل فعلًا — علّم على <b>«Share tab audio»</b> وابدأ من جديد. صوت النظام مش بيتشارك على لينكس.';
+    try{
+      ownAC = new (window.AudioContext || window.webkitAudioContext)();
+      var src = ownAC.createMediaStreamSource(new MediaStream(at));
+      ownAn = ownAC.createAnalyser(); ownAn.fftSize = 512;
+      src.connect(ownAn);
+      var buf = new Uint8Array(ownAn.frequencyBinCount);
+      var bars = barsOf(meter);
+      var tick = function(){
+        if(!ownAn){ return; }
+        ownAn.getByteFrequencyData(buf);
+        var sum = 0, i;
+        for(i=0;i<buf.length;i++){ sum += buf[i] * buf[i]; }
+        drawBars(bars, Math.min(1, Math.sqrt(sum / buf.length) / 255 * 3.2));
+        ownRAF = requestAnimationFrame(tick);
+      };
+      if(ownAC.state === 'suspended'){ ownAC.resume().catch(function(){}); }
+      tick();
+    }catch(e){}
+  }
+
   function startError(msg){
     var el = $('#start-err');
     if(!msg){ el.hidden = true; el.textContent=''; return; }
@@ -271,6 +402,7 @@
     }
 
     stream = s;
+    setupOwnAudio(s);
     var vt = s.getVideoTracks()[0];
     if(vt){ vt.addEventListener('ended', function(){ stopShare('انتهت المشاركة من المتصفح.'); }); }
 
@@ -378,6 +510,7 @@
       stream = null;
     }
     if(peer){ try{ peer.destroy(); }catch(e){} peer = null; }
+    stopOwnAudio();
     $('#own-video').srcObject = null;
     code = null;
     show('start');
@@ -385,6 +518,59 @@
     $('#btn-start').textContent = 'ابدأ المشاركة';
     setShareStatus('', false);
     if(msg){ startError(msg); }
+  }
+
+  /* ============ إرسال ملف للمشاهد ============ */
+  var sending = false;
+
+  function humanSize(n){
+    if(n >= 1048576) return (n/1048576).toFixed(1) + ' ميجا';
+    if(n >= 1024) return Math.round(n/1024) + ' كيلو';
+    return n + ' بايت';
+  }
+
+  function setSendStatus(txt, ok){
+    var el = $('#send-status');
+    if(!el) return;
+    if(!txt){ el.hidden = true; el.textContent = ''; return; }
+    el.hidden = false;
+    el.textContent = txt;
+    el.style.color = (ok === false) ? 'var(--warn)' : 'var(--acc)';
+  }
+
+  async function sendFile(file){
+    if(sending) return;
+    if(!conn || !conn.open){ setSendStatus('مفيش حد متصل دلوقتي — ابعت الملف لما المشاهد يفتح الشاشة.', false); return; }
+    sending = true;
+    var CHUNK = 64 * 1024;
+    var id = 'f' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+    var name = file.name || 'file';
+    var total = file.size;
+    var off = 0, seq = 0;
+    try{
+      conn.send({t:'file-meta', id:id, name:name, size:total, mime:file.type || 'application/octet-stream'});
+      while(off < total){
+        if(!conn || !conn.open){ throw new Error('closed'); }
+        var dc = conn.dataChannel;
+        while(dc && dc.bufferedAmount > 4 * 1024 * 1024){
+          await new Promise(function(r){ setTimeout(r, 60); });
+          if(!conn || !conn.open){ throw new Error('closed'); }
+        }
+        var buf = await file.slice(off, Math.min(off + CHUNK, total)).arrayBuffer();
+        conn.send({t:'file-chunk', id:id, seq:seq++, data:new Uint8Array(buf)});
+        off += buf.byteLength;
+        setSendStatus('بيبعت «' + name + '» (' + humanSize(total) + ') — ' + Math.round(off / total * 100) + '%');
+      }
+      conn.send({t:'file-end', id:id});
+      setSendStatus('«' + name + '» وصل للمشاهد ✓');
+      setTimeout(function(){ if(!sending){ setSendStatus(''); } }, 8000);
+    }catch(e){
+      setSendStatus('الملف مكمّلش — اتأكد إن المشاهد لسه متصل وجرّب تاني.', false);
+    }finally{
+      sending = false;
+      var inp = $('#file-input');
+      if(inp){ inp.value = ''; }
+    }
   }
 
   /* ============ المشاهد ============ */
@@ -398,16 +584,232 @@
     watchDone = true;
     stopViewerHb();
     clearTimeout(watchTimer);
+    if(recActive){ stopRec(); }
+    stopViewerAudio();
     $('#watch-start').hidden = true;
     $('#watch-wait').hidden = true;
     $('#watch-end').hidden = false;
     if(title) $('#end-title').textContent = title;
     if(text) $('#end-text').textContent = text;
     $('#remote-video').srcObject = null;
-    $('#btn-mute').hidden = true;
+    $('#v-audio').hidden = true;
+    $('#v-noaudio').hidden = true;
+    $('#btn-rec').hidden = true;
     $('#btn-retry').hidden = false;
     setWatchStatus('مقفول');
     teardownViewer();
+  }
+
+  /* ============ صوت المشاهد + التسجيل ============ */
+  var vAC = null, vAn = null, vRAF = null;
+  var rec = null, recChunks = [], recTimer = null, recT0 = 0, recURL = null, recActive = false;
+  var inFile = null, fileURL = null;
+
+  function stopViewerAudio(){
+    if(vRAF){ cancelAnimationFrame(vRAF); vRAF = null; }
+    if(vAC){ try{ vAC.close(); }catch(e){} vAC = null; }
+    vAn = null;
+  }
+
+  function updateMuteBtn(){
+    var v = $('#remote-video');
+    var b = $('#btn-mute');
+    if(!b) return;
+    b.textContent = v.muted ? 'شغّل الصوت' : 'اكتم';
+    b.title = v.muted ? 'تشغيل الصوت' : 'كتم الصوت';
+    b.style.background = v.muted ? '#3a2020' : '#173a2b';
+    b.style.color = v.muted ? '#ffd9d9' : '#c8ffe6';
+  }
+
+  function setupViewerAudio(st){
+    stopViewerAudio();
+    var at = st.getAudioTracks();
+    var wrap = $('#v-audio'), na = $('#v-noaudio'), meter = $('#v-meter');
+    if(!at.length){
+      wrap.hidden = true;
+      na.hidden = false;
+      setWatchStatus('شغال ✓ — المشاركة من غير صوت');
+      return;
+    }
+    na.hidden = true;
+    wrap.hidden = false;
+    setWatchStatus('شغال ✓');
+    updateMuteBtn();
+    try{
+      vAC = new (window.AudioContext || window.webkitAudioContext)();
+      var src = vAC.createMediaStreamSource(new MediaStream(at));
+      vAn = vAC.createAnalyser(); vAn.fftSize = 512;
+      src.connect(vAn);
+      var buf = new Uint8Array(vAn.frequencyBinCount);
+      var bars = barsOf(meter);
+      var tick = function(){
+        if(!vAn){ return; }
+        vAn.getByteFrequencyData(buf);
+        var sum = 0, i;
+        for(i=0;i<buf.length;i++){ sum += buf[i] * buf[i]; }
+        drawBars(bars, Math.min(1, Math.sqrt(sum / buf.length) / 255 * 3.2));
+        vRAF = requestAnimationFrame(tick);
+      };
+      if(vAC.state === 'suspended'){ vAC.resume().catch(function(){}); }
+      tick();
+    }catch(e){}
+  }
+
+  function pickRecMime(){
+    var list = ['video/webm;codecs=vp9,opus','video/webm;codecs=vp8,opus','video/webm;codecs=h264,opus','video/webm'];
+    for(var i=0;i<list.length;i++){
+      try{ if(window.MediaRecorder && MediaRecorder.isTypeSupported(list[i])) return list[i]; }catch(e){}
+    }
+    return '';
+  }
+
+  function pad2(n){ return (n<10?'0':'') + n; }
+
+  function recStamp(){
+    var d = new Date();
+    return d.getFullYear() + pad2(d.getMonth()+1) + pad2(d.getDate()) + '-' + pad2(d.getHours()) + pad2(d.getMinutes());
+  }
+
+  function updateRecTime(){
+    var s = Math.floor((Date.now() - recT0) / 1000);
+    $('#rec-time').textContent = pad2(Math.floor(s/60)) + ':' + pad2(s%60);
+  }
+
+  function startRec(){
+    var st = $('#remote-video').srcObject;
+    if(!st || recActive) return;
+    if(!window.MediaRecorder){ setWatchStatus('المتصفح ده مش بيدعم التسجيل'); return; }
+    var mime = pickRecMime();
+    try{
+      rec = mime ? new MediaRecorder(st, {mimeType:mime, videoBitsPerSecond:2500000, audioBitsPerSecond:128000})
+                 : new MediaRecorder(st);
+    }catch(e){
+      try{ rec = new MediaRecorder(st); }
+      catch(e2){ setWatchStatus('المتصفح رفض يبدأ التسجيل'); return; }
+    }
+    recChunks = [];
+    rec.ondataavailable = function(ev){ if(ev.data && ev.data.size){ recChunks.push(ev.data); } };
+    rec.onstop = finishRec;
+    try{ rec.start(1000); }catch(e){ setWatchStatus('المتصفح رفض يبدأ التسجيل'); return; }
+    recActive = true;
+    recT0 = Date.now();
+    $('#rec-saved').hidden = true;
+    $('#rec-badge').hidden = false;
+    var b = $('#btn-rec');
+    b.textContent = '■ وقف التسجيل';
+    b.classList.add('on');
+    if(recTimer){ clearInterval(recTimer); }
+    recTimer = setInterval(updateRecTime, 500);
+    updateRecTime();
+    setWatchStatus('بنسجل دلوقتي ●');
+  }
+
+  function stopRec(){
+    if(rec && rec.state !== 'inactive'){ try{ rec.stop(); }catch(e){} }
+    if(recTimer){ clearInterval(recTimer); recTimer = null; }
+    recActive = false;
+    $('#rec-badge').hidden = true;
+    var b = $('#btn-rec');
+    if(b){ b.textContent = '● سجّل'; b.classList.remove('on'); }
+  }
+
+  /* ===== تثبيت مدة ملف الـwebm (كروم بيكتبه من غير Duration) ===== */
+  function idLenOf(first){
+    if(first & 0x80) return 1;
+    if(first & 0x40) return 2;
+    if(first & 0x20) return 3;
+    if(first & 0x10) return 4;
+    return 0;
+  }
+
+  function readVintAt(u8, off){
+    if(off >= u8.length) return null;
+    var first = u8[off], len = 1, mask = 0x80;
+    while(len <= 8 && !(first & mask)){ mask >>= 1; len++; }
+    if(len > 8) return null;
+    var val = (len === 1) ? (first & 0x7f) : (first & (mask - 1));
+    for(var i = 1; i < len; i++){ val = val * 256 + u8[off + i]; }
+    return {val:val, len:len, unknown:val === Math.pow(2, 7 * len) - 1};
+  }
+
+  function encodeVint(n){
+    for(var len = 1; len <= 8; len++){
+      if(n < Math.pow(2, 7 * len) - 1){
+        var out = new Uint8Array(len), v = n, i;
+        for(i = len - 1; i >= 0; i--){ out[i] = v & 0xff; v = Math.floor(v / 256); }
+        out[0] |= (1 << (8 - len));
+        return out;
+      }
+    }
+    return null;
+  }
+
+  function findElement(u8, start, end, id){
+    var off = start, guard = 0;
+    while(off < end && off < u8.length && guard++ < 500000){
+      var l = idLenOf(u8[off]);
+      if(!l) return null;
+      var sz = readVintAt(u8, off + l);
+      if(!sz) return null;
+      var dataStart = off + l + sz.len;
+      var dataEnd = sz.unknown ? end : dataStart + sz.val;
+      var match = true, i;
+      for(i = 0; i < id.length; i++){ if(u8[off + i] !== id[i]){ match = false; break; } }
+      if(match) return {idStart:off, dataStart:dataStart, dataEnd:Math.min(dataEnd, u8.length)};
+      if(dataEnd <= off) return null;
+      off = dataEnd;
+    }
+    return null;
+  }
+
+  async function fixWebmDuration(blob, durationMs){
+    try{
+      if(!durationMs || durationMs < 200) return blob;
+      var u8 = new Uint8Array(await blob.arrayBuffer());
+      var seg = findElement(u8, 0, u8.length, [0x18,0x53,0x80,0x67]);
+      if(!seg) return blob;
+      var info = findElement(u8, seg.dataStart, seg.dataEnd, [0x15,0x49,0xa9,0x66]);
+      if(!info) return blob;
+      if(findElement(u8, info.dataStart, info.dataEnd, [0x44,0x89])) return blob;
+      var payload = u8.subarray(info.dataStart, info.dataEnd);
+      var dur = new Uint8Array(11);
+      dur[0] = 0x44; dur[1] = 0x89; dur[2] = 0x88;
+      new DataView(dur.buffer).setFloat64(3, Math.round(durationMs), false);
+      var sizeBytes = encodeVint(payload.length + 11);
+      if(!sizeBytes) return blob;
+      var head = new Uint8Array(4 + sizeBytes.length);
+      head.set([0x15,0x49,0xa9,0x66], 0);
+      head.set(sizeBytes, 4);
+      return new Blob([u8.subarray(0, info.idStart), head, dur, payload, u8.subarray(info.dataEnd)], {type:blob.type});
+    }catch(e){ return blob; }
+  }
+
+  function finishRec(){
+    var type = (rec && rec.mimeType) || 'video/webm';
+    var blob = new Blob(recChunks, {type:type});
+    var ms = recT0 ? (Date.now() - recT0) : 0;
+    recChunks = [];
+    rec = null;
+    if(!blob.size){ setWatchStatus('التسجيل طلع فاضي — جرّب تاني'); return; }
+    fixWebmDuration(blob, ms).then(function(fixed){ saveRec(fixed); });
+  }
+
+  function saveRec(blob){
+    if(recURL){ try{ URL.revokeObjectURL(recURL); }catch(e){} }
+    recURL = URL.createObjectURL(blob);
+    var name = 'albaghdadi-share-' + recStamp() + '.webm';
+    var a = document.createElement('a');
+    a.href = recURL; a.download = name; a.rel = 'noopener';
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(function(){ a.remove(); }, 1000);
+    var size = blob.size > 1048576 ? (blob.size/1048576).toFixed(1) + ' ميجا'
+                                   : Math.max(1, Math.round(blob.size/1024)) + ' كيلو';
+    $('#rec-link').href = recURL;
+    $('#rec-link').download = name;
+    $('#rec-size').textContent = '(' + size + ')';
+    $('#rec-saved').hidden = false;
+    if(!watchDone){ setWatchStatus('اتسجل ✓ — الملف اتنزّل على جهازك'); }
   }
 
   function stopViewerHb(){
@@ -420,6 +822,53 @@
       if(!vconn){ stopViewerHb(); return; }
       try{ vconn.send({t:'hb'}); }catch(e){}
     }, VHB_MS);
+  }
+
+  function onFileMsg(d){
+    if(d.t === 'file-meta'){
+      inFile = {id:d.id, name:d.name || 'file', size:d.size || 0, mime:d.mime || 'application/octet-stream', parts:[], got:0};
+      fileNote('بيستقبل «' + inFile.name + '» (' + humanSize(inFile.size) + ') — 0%', null);
+      return;
+    }
+    if(!inFile || d.id !== inFile.id) return;
+    if(d.t === 'file-chunk'){
+      var ab = toArrayBuffer(d.data);
+      if(!ab) return;
+      inFile.parts.push(ab);
+      inFile.got += ab.byteLength;
+      var pct = inFile.size ? Math.min(100, Math.round(inFile.got / inFile.size * 100)) : 100;
+      fileNote('بيستقبل «' + inFile.name + '» (' + humanSize(inFile.size) + ') — ' + pct + '%', null);
+      return;
+    }
+    if(d.t === 'file-end'){
+      var name = inFile.name, mime = inFile.mime, parts = inFile.parts;
+      inFile = null;
+      var blob = new Blob(parts, {type:mime});
+      if(fileURL){ try{ URL.revokeObjectURL(fileURL); }catch(e){} }
+      fileURL = URL.createObjectURL(blob);
+      var a = document.createElement('a');
+      a.href = fileURL; a.download = name; a.rel = 'noopener';
+      document.body.appendChild(a);
+      a.click();
+      setTimeout(function(){ a.remove(); }, 1000);
+      fileNote('الملف وصل: «' + name + '» (' + humanSize(blob.size) + ')', {href:fileURL, name:name});
+    }
+  }
+
+  function fileNote(text, link){
+    $('#file-text').textContent = text;
+    var a = $('#file-link');
+    if(link){ a.href = link.href; a.download = link.name; a.hidden = false; }
+    else { a.hidden = true; }
+    $('#file-note').hidden = false;
+  }
+
+  function toArrayBuffer(x){
+    if(!x) return null;
+    if(x instanceof ArrayBuffer) return x;
+    if(ArrayBuffer.isView(x)) return x.buffer.slice(x.byteOffset, x.byteOffset + x.byteLength);
+    if(typeof x === 'object' && typeof x.byteLength === 'number' && x.buffer){ return x.buffer.slice(0, x.byteLength); }
+    return null;
   }
 
   function teardownViewer(){
@@ -448,14 +897,16 @@
       cl.on('stream', function(st){
         var v = $('#remote-video');
         v.srcObject = st;
+        v.muted = true;
         connected = true;
         clearTimeout(watchTimer);
         $('#watch-wait').hidden = true;
         $('#watch-end').hidden = true;
-        $('#btn-mute').hidden = false;
-        setWatchStatus('شغال ✓');
+        setupViewerAudio(st);
+        $('#btn-rec').hidden = !window.MediaRecorder;
+        var chip = function(){ if(st.getAudioTracks().length){ $('#tap-play').hidden = false; } };
         var pr = v.play();
-        if(pr && pr.catch){ pr.catch(function(){ $('#tap-play').hidden = false; }); }
+        if(pr && pr.then){ pr.then(chip).catch(chip); } else { chip(); }
       });
       cl.on('close', function(){ watchEnded('انتهت المشاركة', 'اللي كان بيشارك قفل الشاشة.'); });
     });
@@ -469,16 +920,19 @@
       vconn = vpeer.connect(PREFIX + c, {reliable:true});
 
       vconn.on('open', function(){
-        setWatchStatus('متصل — بنستنى الشاشة…');
+        if(!connected){ setWatchStatus('متصل — بنستنى الشاشة…'); }
         startViewerHb();
       });
 
       vconn.on('data', function(d){
-        if(d && d.t === 'bye'){ watchEnded('انتهت المشاركة', 'اللي كان بيشارك قفل الشاشة.'); }
-        if(d && d.t === 'busy'){
+        if(!d) return;
+        if(d.t === 'bye'){ watchEnded('انتهت المشاركة', 'اللي كان بيشارك قفل الشاشة.'); return; }
+        if(d.t === 'busy'){
           busy = true;
           watchEnded('المشاركة مشغولة', 'فيه حد بيتفرج على الشاشة دلوقتي. جرّب بعد شوية.');
+          return;
         }
+        if(d.t === 'file-meta' || d.t === 'file-chunk' || d.t === 'file-end'){ onFileMsg(d); }
       });
 
       vconn.on('close', function(){
@@ -514,6 +968,15 @@
 
     $('#btn-start').addEventListener('click', startShare);
     $('#btn-stop').addEventListener('click', function(){ stopShare(''); });
+    $('#btn-send-file').addEventListener('click', function(){
+      if(!conn || !conn.open){ setSendStatus('مفيش حد متصل دلوقتي — ابعت الملف لما المشاهد يفتح الشاشة.', false); return; }
+      $('#file-input').click();
+    });
+    $('#file-input').addEventListener('change', function(){
+      var f = this.files && this.files[0];
+      if(f){ sendFile(f); }
+    });
+    $('#file-close').addEventListener('click', function(){ $('#file-note').hidden = true; });
 
     $('#btn-copy').addEventListener('click', async function(){
       var input = $('#link');
@@ -553,13 +1016,22 @@
       $('#btn-mute').addEventListener('click', function(){
         var v = $('#remote-video');
         v.muted = !v.muted;
-        $('#btn-mute').textContent = v.muted ? 'شغّل الصوت' : 'اكتم الصوت';
+        if(!v.muted){ $('#tap-play').hidden = true; }
+        updateMuteBtn();
+        if(!v.muted && vAC && vAC.state === 'suspended'){ vAC.resume().catch(function(){}); }
       });
+      $('#btn-rec').addEventListener('click', function(){
+        if(recActive){ stopRec(); return; }
+        if(vAC && vAC.state === 'suspended'){ vAC.resume().catch(function(){}); }
+        startRec();
+      });
+      $('#rec-close').addEventListener('click', function(){ $('#rec-saved').hidden = true; });
       $('#btn-retry').addEventListener('click', function(){
         $('#btn-retry').hidden = true;
         $('#watch-end').hidden = true;
         $('#watch-start').hidden = true;
         $('#watch-wait').hidden = false;
+        $('#rec-saved').hidden = true;
         connected = false;
         setWatchStatus('بنوصّل…');
         connectWatch(incoming);
@@ -567,6 +1039,8 @@
       $('#tap-play').addEventListener('click', function(){
         var v = $('#remote-video');
         v.muted = false;
+        updateMuteBtn();
+        if(vAC && vAC.state === 'suspended'){ vAC.resume().catch(function(){}); }
         v.play().catch(function(){});
         $('#tap-play').hidden = true;
       });
@@ -577,6 +1051,7 @@
 
   window.addEventListener('pagehide', function(){
     if(vconn){ try{ vconn.send({t:'bye'}); }catch(e){} }
+    if(recActive){ stopRec(); }
   });
 
   if(document.readyState === 'loading'){ document.addEventListener('DOMContentLoaded', init); }
