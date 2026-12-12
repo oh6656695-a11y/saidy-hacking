@@ -89,7 +89,7 @@
   .center h2{font-size:20px;margin:0}
   .center p{color:var(--dim);font-size:14px;line-height:1.7;margin:0;max-width:420px}
   .center .btn{max-width:320px}
-  .bigplay{position:absolute;inset:0;display:flex;align-items:flex-end;justify-content:center;padding:18px;cursor:pointer;background:linear-gradient(transparent 55%,#0006)}
+  .bigplay{position:absolute;inset:0;display:flex;align-items:flex-start;justify-content:center;padding:14px;cursor:pointer;background:linear-gradient(#0005,transparent 35%)}
   .bigplay span{background:var(--acc);color:#04120C;font-weight:800;padding:12px 22px;border-radius:999px;font-size:15px;
     box-shadow:0 8px 24px #0009;animation:bob 1.8s ease-in-out infinite}
   @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
@@ -114,14 +114,15 @@
     background:#000c;border:1px solid #4d1c1c;color:#fff;padding:6px 11px;border-radius:999px;font-size:12px;font-weight:700}
   .rec-badge .rdot{width:9px;height:9px;border-radius:50%;background:#FF4D4D;animation:recpulse 1.2s ease-in-out infinite}
   @keyframes recpulse{0%,100%{opacity:1}50%{opacity:.2}}
-  .rec-note{position:absolute;bottom:56px;left:10px;right:10px;z-index:3;display:flex;gap:10px;align-items:center;flex-wrap:wrap;
-    background:#000d;border:1px solid #25414a;color:#dff3f6;padding:9px 12px;border-radius:12px;font-size:12.5px}
+  .notes{position:absolute;bottom:10px;left:10px;right:10px;z-index:3;display:flex;flex-direction:column;gap:8px}
+  .rec-note{display:flex;gap:10px;align-items:center;flex-wrap:wrap;
+    background:#000e;border:1px solid #25414a;color:#dff3f6;padding:9px 12px;border-radius:12px;font-size:12.5px}
   .rec-note a{color:var(--acc);font-weight:700;text-decoration:none;border-bottom:1px solid var(--acc)}
-  .rec-note .x{margin-inline-start:auto;background:transparent;border:0;color:#9aa;font-size:16px;cursor:pointer;padding:0 4px}
-  .file-note{position:absolute;bottom:10px;left:10px;right:10px;z-index:3;display:flex;gap:10px;align-items:center;flex-wrap:wrap;
-    background:#000d;border:1px solid #3c2f6a;color:#e6e0ff;padding:9px 12px;border-radius:12px;font-size:12.5px}
+  .rec-note .x{margin-inline-start:auto;background:#ffffff14;border:0;color:#cfe;width:26px;height:26px;border-radius:50%;font-size:15px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center}
+  .file-note{display:flex;gap:10px;align-items:center;flex-wrap:wrap;
+    background:#000e;border:1px solid #3c2f6a;color:#e6e0ff;padding:9px 12px;border-radius:12px;font-size:12.5px}
   .file-note a{color:var(--acc);font-weight:700;text-decoration:none;border-bottom:1px solid var(--acc)}
-  .file-note .x{margin-inline-start:auto;background:transparent;border:0;color:#9aa;font-size:16px;cursor:pointer;padding:0 4px}
+  .file-note .x{margin-inline-start:auto;background:#ffffff14;border:0;color:#dcd6ff;width:26px;height:26px;border-radius:50%;font-size:15px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center}
   [hidden]{display:none !important}
   @media (max-width:420px){ .code{font-size:34px;letter-spacing:.3em} h1{font-size:22px} }
 </style>
@@ -230,6 +231,7 @@
 
     <div class="rec-badge" id="rec-badge" hidden><span class="rdot"></span><span id="rec-time">00:00</span><span>بنسجل</span></div>
 
+    <div class="notes">
     <div class="rec-note" id="rec-saved" hidden>
       <span>التسجيل اتحفظ على جهازك <span id="rec-size"></span></span>
       <a id="rec-link" href="#" download>نزّله تاني</a>
@@ -240,6 +242,7 @@
       <span id="file-text">بيستقبل ملف…</span>
       <a id="file-link" href="#" download hidden>نزّل الملف</a>
       <button class="x" id="file-close" title="اقفل">×</button>
+    </div>
     </div>
   </div>
 </div>
