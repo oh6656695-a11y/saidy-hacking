@@ -106,10 +106,14 @@
   .audio-box p{font-size:12.5px;color:var(--dim);line-height:1.8;margin:9px 0 0}
   .audio-box p b{color:var(--txt)}
   /* ===== التسجيل ===== */
+  #v-watch .vbar button.mic{background:#1c2733;color:#cfe6ff;border:1px solid #2d4054}
+  #v-watch .vbar button.mic.on{background:var(--bad);color:#200404;border-color:var(--bad)}
+  #btn-pub-mic.on{background:var(--bad)!important;color:#200404!important;border-color:var(--bad)!important}
   #v-watch .vbar button.rec{background:#261616;color:#ffd9d9;border:1px solid #5a2323}
   #v-watch .vbar button.rec.on{background:var(--bad);color:#200404;border-color:var(--bad)}
   #v-watch .vbar .vaud{display:flex;align-items:center;gap:6px}
   #v-watch .vbar .na{font-size:12px;color:#ffcf9b;background:#2a1d0c;border:1px solid #4a3410;border-radius:999px;padding:5px 10px;white-space:nowrap}
+  #v-watch .vbar .talk{color:#c8ffe6;background:#123528;border-color:#1f5c42;font-weight:700}
   .rec-badge{position:absolute;top:10px;left:10px;z-index:3;display:flex;align-items:center;gap:7px;
     background:#000c;border:1px solid #4d1c1c;color:#fff;padding:6px 11px;border-radius:999px;font-size:12px;font-weight:700}
   .rec-badge .rdot{width:9px;height:9px;border-radius:50%;background:#FF4D4D;animation:recpulse 1.2s ease-in-out infinite}
@@ -180,6 +184,15 @@
     <p id="audio-tip">لو بتشارك <b>تاب</b> (مش الشاشة كلها)، علّم على <b>«Share tab audio»</b> جوه نافذة المتصفح قبل ما تدوس مشاركة. صوت النظام اللي بيطلع من برامج جهازك <b>مش بيتشارك على لينكس</b> — لو عايز الناس تسمع حاجة، شغّلها من التاب وشارك التاب نفسه.</p>
   </div>
 
+  <div class="audio-box">
+    <div class="row">
+      <span class="lbl" style="margin:0">صوتك انت</span>
+      <button class="btn ghost" id="btn-pub-mic" style="margin:0;width:auto;padding:11px 16px;font-size:14px">شغّل المايك</button>
+    </div>
+    <p id="mic-count" hidden style="color:var(--acc);font-weight:700"></p>
+    <p>لما تشغّل المايك، اللي بيتفرجوا هيسمعوك، وانت هتسمع اللي فاتحين مايك عندهم. المايك مش بيتفتح غير لما تدوس انت.</p>
+  </div>
+
   <p class="hint">سيب الصفحة دي مفتوحة. أول ما حد يفتح اللينك هتشوف «متصل» هنا، وهو هيشوف شاشتك. لو قفلت الصفحة أو دُست إيقاف، المشاركة بتخلص والكود بيبطل.</p>
 
   <div class="audio-box">
@@ -197,12 +210,14 @@
 <div id="v-watch" hidden>
   <div class="vbar">
     <span class="t" id="watch-status">جاهز</span>
+    <span class="na talk" id="v-talking" hidden>حد بيتكلم</span>
     <div class="vacts">
       <span class="vaud" id="v-audio" hidden>
         <span class="meter" id="v-meter" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
         <button id="btn-mute" title="كتم الصوت">اكتم</button>
       </span>
       <span class="na" id="v-noaudio" hidden>مفيش صوت</span>
+      <button class="mic" id="btn-mic" hidden>شغّل المايك</button>
       <button class="rec" id="btn-rec" hidden>● سجّل</button>
       <button class="close" id="btn-close">اقفل</button>
     </div>
@@ -276,14 +291,75 @@
   var peerjsReady = (typeof Peer !== 'undefined');
 
   /* ============ المشارك ============ */
-  var peer=null, call=null, conn=null, stream=null, code=null, starting=false;
-  var hbTimer=null, lastSeen=0, HB_TIMEOUT=9000;
+  var peer=null, stream=null, code=null, starting=false;
+  var viewers = new Map();          // peerId -> {conn, call, lastSeen, el, mic}
+  var hbTimer=null, HB_TIMEOUT=9000;
+  var pubMic=null, pubMicOn=false, pubMicCalls={};
 
   function setShareStatus(txt, live){
     $('#share-status').textContent = txt;
     var p = $('#share-pill');
     p.textContent = live ? 'متصل' : 'مستني';
     p.className = 'pill' + (live ? ' live' : '');
+  }
+
+  function broadcast(obj, except){
+    viewers.forEach(function(v, id){
+      if(id === except) return;
+      if(v.conn && v.conn.open){ try{ v.conn.send(obj); }catch(e){} }
+    });
+  }
+
+  function broadcastPeers(){
+    var ids = [];
+    viewers.forEach(function(v, id){ ids.push(id); });
+    broadcast({t:'peers', ids:ids});
+  }
+
+  function updateShareStatus(){
+    var n = viewers.size;
+    if(!n){ setShareStatus('مستني حد يفتح اللينك…', false); return; }
+    setShareStatus('متصل — ' + (n === 1 ? 'مشاهد واحد بيشوف شاشتك دلوقتي' : n + ' مشاهدين بيشوفوا شاشتك دلوقتي'), true);
+  }
+
+  function updateMicCount(){
+    var n = 0;
+    viewers.forEach(function(v){ if(v.mic) n++; });
+    var el = $('#mic-count');
+    if(!el) return;
+    if(!n){ el.hidden = true; el.textContent = ''; return; }
+    el.hidden = false;
+    el.textContent = n === 1 ? 'مشاهد فاتح المايك دلوقتي' : n + ' مشاهدين فاتحين المايك دلوقتي';
+  }
+
+  async function togglePubMic(){
+    if(pubMicOn){ stopPubMic(); return; }
+    try{
+      pubMic = await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true, noiseSuppression:true}, video:false});
+    }catch(e){
+      setSendStatus('المايك مش متاح — اتأكد من إذن المايك في المتصفح', false);
+      return;
+    }
+    pubMicOn = true;
+    var b = $('#btn-pub-mic');
+    if(b){ b.textContent = 'المايك شغال'; b.classList.add('on'); }
+    callViewersWithMic();
+  }
+
+  function callViewersWithMic(){
+    if(!pubMicOn || !peer) return;
+    viewers.forEach(function(v, id){
+      if(pubMicCalls[id]) return;
+      try{ pubMicCalls[id] = peer.call(id, pubMic, {metadata:{t:'mic'}}); }catch(e){}
+    });
+  }
+
+  function stopPubMic(){
+    pubMicOn = false;
+    Object.keys(pubMicCalls).forEach(function(id){ try{ pubMicCalls[id].close(); }catch(e){} delete pubMicCalls[id]; });
+    if(pubMic){ pubMic.getTracks().forEach(function(t){ try{ t.stop(); }catch(e){} }); pubMic = null; }
+    var b = $('#btn-pub-mic');
+    if(b){ b.textContent = 'شغّل المايك'; b.classList.remove('on'); }
   }
 
   function demoStream(){
@@ -452,30 +528,47 @@
     });
 
     peer.on('connection', function(c){
-      if(conn && conn.open === false){ dropViewer('المشاهد قفل. اللينك لسه شغال.'); }
-      if(conn){
-        // نبعت «مشغولة» بعد ما الاتصال يفتح، وإلا الرسالة بتضيع والمشاهد بيفضل مستني
-        var reject = function(){
-          try{ c.send({t:'busy'}); }catch(e){}
-          setTimeout(function(){ try{ c.close(); }catch(e){} }, 600);
-        };
-        if(c.open){ reject(); } else { c.on('open', reject); }
-        return;
-      }
-      conn = c;
-      c.on('open', function(){
-        setShareStatus('متصل — بيشوف شاشتك دلوقتي', true);
-        lastSeen = Date.now();
+      var id = c.peer;
+      var v = {conn:c, call:null, lastSeen:Date.now(), el:null, mic:null};
+      viewers.set(id, v);
+      var ready = function(){
+        v.lastSeen = Date.now();
         startWatchdog();
-        try{ call = peer.call(c.peer, stream); }catch(e){}
-      });
+        updateShareStatus();
+        try{ v.call = peer.call(id, stream); }catch(e){}
+        broadcastPeers();
+        callViewersWithMic();
+      };
+      if(c.open){ ready(); } else { c.on('open', ready); }
       c.on('data', function(d){
-        if(conn !== c || !d) return;
-        if(d.t === 'hb'){ lastSeen = Date.now(); return; }
-        if(d.t === 'bye'){ dropViewer('المشاهد قفل. اللينك لسه شغال.'); }
+        if(!d) return;
+        if(d.t === 'hb'){ v.lastSeen = Date.now(); return; }
+        if(d.t === 'bye'){ dropViewer(id); }
       });
-      c.on('close', function(){ if(conn !== c) return; dropViewer('المشاهد قفل. اللينك لسه شغال.'); });
-      c.on('error', function(){ if(conn !== c) return; dropViewer('المشاهد قفل. اللينك لسه شغال.'); });
+      c.on('close', function(){ dropViewer(id); });
+      c.on('error', function(){ dropViewer(id); });
+    });
+
+    // مايك مشاهد داخل للمشارك: نشغّله هنا ونبلّغ باقي المشاهدين إنه فتح مايك
+    peer.on('call', function(cl){
+      var id = cl.peer;
+      cl.answer();
+      cl.on('stream', function(st){
+        var v = viewers.get(id);
+        if(!v) return;
+        v.mic = st;
+        if(!v.el){ v.el = new Audio(); v.el.autoplay = true; }
+        v.el.srcObject = st;
+        v.el.play().catch(function(){});
+        broadcast({t:'mic-on', id:id}, id);
+        updateMicCount();
+      });
+      cl.on('close', function(){
+        var v = viewers.get(id);
+        if(v && v.el){ try{ v.el.srcObject = null; }catch(e){} }
+        broadcast({t:'mic-off', id:id}, id);
+        updateMicCount();
+      });
     });
   }
 
@@ -483,8 +576,10 @@
   function startWatchdog(){
     stopWatchdog();
     hbTimer = setInterval(function(){
-      if(!conn){ stopWatchdog(); return; }
-      if(Date.now() - lastSeen > HB_TIMEOUT){ dropViewer('المشاهد قفل. اللينك لسه شغال.'); }
+      if(!viewers.size){ stopWatchdog(); return; }
+      viewers.forEach(function(v, id){
+        if(Date.now() - v.lastSeen > HB_TIMEOUT){ dropViewer(id); }
+      });
     }, 2000);
   }
 
@@ -492,22 +587,31 @@
     if(hbTimer){ clearInterval(hbTimer); hbTimer = null; }
   }
 
-  function dropViewer(msg){
-    stopWatchdog();
-    var c = conn; conn = null;
-    if(call){ try{ call.close(); }catch(e){} call = null; }
-    if(c){ try{ c.close(); }catch(e){} }
-    setShareStatus(msg, false);
+  function dropViewer(id){
+    var v = viewers.get(id);
+    if(!v) return;
+    viewers.delete(id);
+    if(v.call){ try{ v.call.close(); }catch(e){} }
+    if(v.conn){ try{ v.conn.close(); }catch(e){} }
+    if(v.el){ try{ v.el.srcObject = null; }catch(e){} }
+    if(pubMicCalls[id]){ try{ pubMicCalls[id].close(); }catch(e){} delete pubMicCalls[id]; }
+    if(!viewers.size){ stopWatchdog(); }
+    broadcastPeers();
+    broadcast({t:'mic-off', id:id}, id);
+    updateShareStatus();
+    updateMicCount();
   }
 
   function stopShare(msg){
     stopWatchdog();
-    if(conn){
-      try{ conn.send({t:'bye'}); }catch(e){}
-      try{ conn.close(); }catch(e){}
-      conn = null;
-    }
-    if(call){ try{ call.close(); }catch(e){} call = null; }
+    stopPubMic();
+    viewers.forEach(function(v){
+      if(v.conn){ try{ v.conn.send({t:'bye'}); }catch(e){} try{ v.conn.close(); }catch(e){} }
+      if(v.call){ try{ v.call.close(); }catch(e){} }
+      if(v.el){ try{ v.el.srcObject = null; }catch(e){} }
+    });
+    viewers.clear();
+    updateMicCount();
     if(stream){
       stream.getTracks().forEach(function(t){ try{ t.stop(); }catch(e){} });
       stream = null;
@@ -541,9 +645,16 @@
     el.style.color = (ok === false) ? 'var(--warn)' : 'var(--acc)';
   }
 
+  function openViewers(){
+    var list = [];
+    viewers.forEach(function(v, id){ if(v.conn && v.conn.open){ list.push(v); } });
+    return list;
+  }
+
   async function sendFile(file){
     if(sending) return;
-    if(!conn || !conn.open){ setSendStatus('مفيش حد متصل دلوقتي — ابعت الملف لما المشاهد يفتح الشاشة.', false); return; }
+    var targets = openViewers();
+    if(!targets.length){ setSendStatus('مفيش حد متصل دلوقتي — ابعت الملف لما المشاهد يفتح الشاشة.', false); return; }
     sending = true;
     var CHUNK = 64 * 1024;
     var id = 'f' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
@@ -551,21 +662,28 @@
     var total = file.size;
     var off = 0, seq = 0;
     try{
-      conn.send({t:'file-meta', id:id, name:name, size:total, mime:file.type || 'application/octet-stream'});
+      targets.forEach(function(v){
+        try{ v.conn.send({t:'file-meta', id:id, name:name, size:total, mime:file.type || 'application/octet-stream'}); }catch(e){}
+      });
       while(off < total){
-        if(!conn || !conn.open){ throw new Error('closed'); }
-        var dc = conn.dataChannel;
-        while(dc && dc.bufferedAmount > 4 * 1024 * 1024){
+        var live = openViewers();
+        if(!live.length){ throw new Error('closed'); }
+        var busy = false;
+        live.forEach(function(v){ if(v.conn.dataChannel && v.conn.dataChannel.bufferedAmount > 4 * 1024 * 1024){ busy = true; } });
+        while(busy){
           await new Promise(function(r){ setTimeout(r, 60); });
-          if(!conn || !conn.open){ throw new Error('closed'); }
+          live = openViewers();
+          if(!live.length){ throw new Error('closed'); }
+          busy = false;
+          live.forEach(function(v){ if(v.conn.dataChannel && v.conn.dataChannel.bufferedAmount > 4 * 1024 * 1024){ busy = true; } });
         }
         var buf = await file.slice(off, Math.min(off + CHUNK, total)).arrayBuffer();
-        conn.send({t:'file-chunk', id:id, seq:seq++, data:new Uint8Array(buf)});
+        live.forEach(function(v){ try{ v.conn.send({t:'file-chunk', id:id, seq:seq++, data:new Uint8Array(buf)}); }catch(e){} });
         off += buf.byteLength;
         setSendStatus('بيبعت «' + name + '» (' + humanSize(total) + ') — ' + Math.round(off / total * 100) + '%');
       }
-      conn.send({t:'file-end', id:id});
-      setSendStatus('«' + name + '» وصل للمشاهد ✓');
+      openViewers().forEach(function(v){ try{ v.conn.send({t:'file-end', id:id}); }catch(e){} });
+      setSendStatus('«' + name + '» وصل لـ' + targets.length + (targets.length === 1 ? ' مشاهد ✓' : ' مشاهدين ✓'));
       setTimeout(function(){ if(!sending){ setSendStatus(''); } }, 8000);
     }catch(e){
       setSendStatus('الملف مكمّلش — اتأكد إن المشاهد لسه متصل وجرّب تاني.', false);
@@ -588,6 +706,8 @@
     stopViewerHb();
     clearTimeout(watchTimer);
     if(recActive){ stopRec(); }
+    stopMic();
+    otherPeers = [];
     stopViewerAudio();
     $('#watch-start').hidden = true;
     $('#watch-wait').hidden = true;
@@ -605,6 +725,13 @@
 
   /* ============ صوت المشاهد + التسجيل ============ */
   var vAC = null, vAn = null, vRAF = null;
+  var watchCode = null, micStream = null, micOn = false, otherPeers = [], micOut = {}, micInEls = {}, talkCount = 0;
+
+  function setTalking(delta){
+    talkCount = Math.max(0, talkCount + delta);
+    var el = $('#v-talking');
+    if(el){ el.hidden = talkCount === 0; }
+  }
   var rec = null, recChunks = [], recTimer = null, recT0 = 0, recURL = null, recActive = false;
   var inFile = null, fileURL = null;
 
@@ -881,7 +1008,44 @@
     if(vpeer){ try{ vpeer.destroy(); }catch(e){} vpeer = null; }
   }
 
+  function micBtnLabel(){
+    var b = $('#btn-mic');
+    if(!b) return;
+    b.textContent = micOn ? 'المايك شغال' : 'شغّل المايك';
+    b.classList.toggle('on', micOn);
+  }
+
+  async function toggleMic(){
+    if(micOn){ stopMic(); return; }
+    try{
+      micStream = await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true, noiseSuppression:true}, video:false});
+    }catch(e){
+      setWatchStatus('المايك مش متاح — اتأكد من إذن المايك في المتصفح');
+      return;
+    }
+    micOn = true;
+    micBtnLabel();
+    callMicPeers();
+  }
+
+  function callMicPeers(){
+    if(!micOn || !vpeer || !watchCode) return;
+    var targets = [PREFIX + watchCode].concat(otherPeers);
+    targets.forEach(function(id){
+      if(micOut[id]) return;
+      try{ micOut[id] = vpeer.call(id, micStream, {metadata:{t:'mic'}}); }catch(e){}
+    });
+  }
+
+  function stopMic(){
+    micOn = false;
+    Object.keys(micOut).forEach(function(id){ try{ micOut[id].close(); }catch(e){} delete micOut[id]; });
+    if(micStream){ micStream.getTracks().forEach(function(t){ try{ t.stop(); }catch(e){} }); micStream = null; }
+    micBtnLabel();
+  }
+
   function connectWatch(c){
+    watchCode = c;
     if(!peerjsReady){
       watchEnded('الصفحة مش قادرة تحمّل مكتبة الاتصال', 'جرّب تحديث الصفحة أو متصفح تاني.');
       return;
@@ -895,6 +1059,20 @@
     vpeer = new Peer(undefined, {config:ICE});
 
     vpeer.on('call', function(cl){
+      if(cl.metadata && cl.metadata.t === 'mic'){
+        cl.answer();
+        cl.on('stream', function(st){
+          if(!micInEls[cl.peer]){ micInEls[cl.peer] = new Audio(); setTalking(1); }
+          var el = micInEls[cl.peer];
+          el.autoplay = true;
+          el.srcObject = st;
+          el.play().catch(function(){});
+        });
+        cl.on('close', function(){
+          if(micInEls[cl.peer]){ micInEls[cl.peer].srcObject = null; delete micInEls[cl.peer]; setTalking(-1); }
+        });
+        return;
+      }
       vcall = cl;
       cl.answer();
       cl.on('stream', function(st){
@@ -907,6 +1085,8 @@
         $('#watch-end').hidden = true;
         setupViewerAudio(st);
         $('#btn-rec').hidden = !window.MediaRecorder;
+        $('#btn-mic').hidden = false;
+        micBtnLabel();
         var chip = function(){ if(st.getAudioTracks().length){ $('#tap-play').hidden = false; } };
         var pr = v.play();
         if(pr && pr.then){ pr.then(chip).catch(chip); } else { chip(); }
@@ -936,6 +1116,11 @@
           return;
         }
         if(d.t === 'file-meta' || d.t === 'file-chunk' || d.t === 'file-end'){ onFileMsg(d); }
+        if(d.t === 'peers'){
+          var mine = vpeer ? vpeer.id : null;
+          otherPeers = (d.ids || []).filter(function(x){ return x !== mine; });
+          callMicPeers();
+        }
       });
 
       vconn.on('close', function(){
@@ -971,6 +1156,7 @@
 
     $('#btn-start').addEventListener('click', startShare);
     $('#btn-stop').addEventListener('click', function(){ stopShare(''); });
+    $('#btn-pub-mic').addEventListener('click', togglePubMic);
     $('#btn-send-file').addEventListener('click', function(){
       if(!conn || !conn.open){ setSendStatus('مفيش حد متصل دلوقتي — ابعت الملف لما المشاهد يفتح الشاشة.', false); return; }
       $('#file-input').click();
@@ -1023,7 +1209,8 @@
         updateMuteBtn();
         if(!v.muted && vAC && vAC.state === 'suspended'){ vAC.resume().catch(function(){}); }
       });
-      $('#btn-rec').addEventListener('click', function(){
+      $('#btn-mic').addEventListener('click', toggleMic);
+    $('#btn-rec').addEventListener('click', function(){
         if(recActive){ stopRec(); return; }
         if(vAC && vAC.state === 'suspended'){ vAC.resume().catch(function(){}); }
         startRec();
